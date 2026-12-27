@@ -580,6 +580,36 @@
     line-height: 1.72;
     color: var(--ink-soft);
   }
+  .qna-a-text.qna-a-lead { padding-bottom: 10px; }
+  .qna-a-list {
+    margin: 0;
+    padding: 0 14px 12px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.66;
+    color: var(--ink-soft);
+  }
+  .qna-a-list li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .qna-a-list li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .qna-a-list li strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
   .qna-more {
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.10);
@@ -847,7 +877,7 @@
   <section class="card hidden" id="room-qna">
     <div>
       <h2 class="sec-serif">보험 Q&A</h2>
-      <p class="sec-desc">많이 여쭤보시는 질문 일곱 가지를 차분히 정리했어요. 궁금한 질문을 누르면 답변이 펼쳐집니다.</p>
+      <p class="sec-desc">많이 여쭤보시는 질문 여덟 가지를 차분히 정리했어요. 궁금한 질문을 누르면 답변이 펼쳐집니다.</p>
     </div>
     <div class="qna-list">
       <div class="qna-item open">
@@ -911,6 +941,27 @@
         </button>
         <div class="qna-a" id="qna-a7" role="region" aria-labelledby="qna-q7">
           <div class="qna-a-inner"><p class="qna-a-text">네, 가능합니다. 보험금 청구권은 상법상 사고일(진단일·진료일 등 청구 사유가 발생한 날)로부터 3년 이내까지 청구할 수 있습니다. 예전에 병원 치료나 검사를 받고 바빠서 놓친 내역이 있더라도 3년이 지나지 않았다면 영수증과 진료비 세부내역서 등을 준비해 청구하실 수 있으니 함께 확인해 드립니다.</p></div>
+        </div>
+      </div>
+      <div class="qna-item">
+        <button class="qna-q" type="button" id="qna-q8" aria-expanded="false" aria-controls="qna-a8">
+          <span class="qna-q-text"><span class="qna-tag">Q8</span>해지하면 손해인 예전 보험·특약이 있나요?</span>
+          <span class="qna-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="qna-a" id="qna-a8" role="region" aria-labelledby="qna-q8">
+          <div class="qna-a-inner">
+            <p class="qna-a-text qna-a-lead">아래 시기의 보험이나 특약을 갖고 계신다면, 해지하기 전에 반드시 증권을 먼저 확인해 보시는 것이 좋습니다.</p>
+            <ul class="qna-a-list">
+              <li><strong>2003년 이전 대형회사 여성전용보험</strong> — 지금보다 보장 범위가 넓고 조건이 유리한 경우가 많습니다.</li>
+              <li><strong>2007년 이전 생명보험사 1~3종 수술</strong> — 현재 1~5종 체계보다 분류가 넓어 수술비 수령에 유리한 편입니다.</li>
+              <li><strong>2007년 4월 이전 암진단금</strong> — 소액암 분리 전 기준이라 일반암과 같은 한도로 보장되는 경우가 많습니다.</li>
+              <li><strong>2007년 7월 30일 이전 상해의료비 특약</strong> — 자기부담금 부담이 거의 없던 유리한 조건의 특약입니다.</li>
+              <li><strong>2009년 8월 이전 가족생활배상책임</strong> — 자기부담금 없이 보장되던 시기라 유지 가치가 높습니다.</li>
+              <li><strong>2020년~2022년 암진단금</strong> — 유사암 한도 등 조건이 좋았던 시기 상품이 많습니다.</li>
+              <li><strong>2024년 11월 단종된 상해질병치료비</strong> — 단종되어 현재는 같은 조건으로 다시 가입하기 어렵습니다.</li>
+            </ul>
+            <p class="qna-a-text qna-a-close">해당 시기의 증권을 보유하고 계시다면 무작정 해지하지 마시고 기존 보장을 살리는 방향으로 점검해 보세요.</p>
+          </div>
         </div>
       </div>
     </div>
