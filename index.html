@@ -641,6 +641,21 @@
     line-height: 1.5;
     color: var(--ink-faint);
   }
+  .share-url {
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-align: center;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    user-select: text;
+    -webkit-user-select: text;
+    cursor: text;
+  }
   .share-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -895,6 +910,7 @@
     </div>
     <div class="share-box">
       <div class="share-title">주변 분께도 알려주고 싶다면</div>
+      <div class="share-url" id="share-url">https://hyodang1214-prog.github.io/oninsure/</div>
       <div class="share-grid">
         <button class="btn btn-soft" id="btn-share" type="button">링크 공유</button>
         <button class="btn btn-soft" id="btn-copy" type="button">링크 복사</button>
@@ -1194,7 +1210,7 @@
     const done = () => showShareStatus("링크가 복사되었어요!");
     const fallback = () => {
       if (copyWithExecCommand()) done();
-      else showShareStatus("주소를 길게 눌러 복사해 주세요: " + SHARE_URL, true);
+      else showShareStatus("위 주소를 길게 눌러 복사해 주세요.", true);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(SHARE_URL).then(done).catch(fallback);
