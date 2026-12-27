@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>온인슈어 · 이효정 팀장</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --ink: #F8FAFC;
+    --ink-soft: rgba(248, 250, 252, 0.82);
+    --ink-faint: rgba(248, 250, 252, 0.60);
+    --glass: rgba(15, 23, 42, 0.62);
+    --glass-strong: rgba(15, 23, 42, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --seal: #B8422B;
+    --seal-border: #E5B976;
+    --gold: #E5B976;
+    --accent: #60A5FA;
+    --accent-soft: rgba(96, 165, 250, 0.20);
+    --good: #4ADE80;
+    --good-soft: rgba(74, 222, 128, 0.18);
+    --warn: #FBBF24;
+    --warn-soft: rgba(251, 191, 36, 0.18);
+    --urgent: #F87171;
+    --urgent-soft: rgba(248, 113, 113, 0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    color: var(--ink);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    background: #0F172A;
+  }
+
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    background: #0F172A url("lounge_bg.png") center / cover no-repeat;
+    z-index: 0;
+  }
+  .bg-vignette {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 15, 28, 0.42) 0%,
+      rgba(10, 15, 28, 0.30) 45%,
+      rgba(10, 15, 28, 0.72) 100%
+    );
+    z-index: 1;
+  }
+
+  .glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.85;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Seal */
+  .seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--seal);
+    border: 1.5px solid rgba(255, 232, 194, 0.65);
+    color: #FFF7EB;
+    font-family: Hahmlet, serif;
+    font-size: 21px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(184, 66, 43, 0.40);
+  }
+  .seal-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+
+  /* Entry Screen (Onbuda-style) */
+  .entry {
+    position: relative;
+    z-index: 2;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(44px + env(safe-area-inset-top)) 22px calc(44px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .entry-top {
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
+  .entry-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: auto 0;
+  }
+  .entry-title {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  }
+  .entry-sub {
+    margin: 0;
+    font-size: 14.5px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.90);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  }
+  .entry-quote {
+    margin: 6px 0 0;
+    max-width: 340px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.78);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  }
+  .entry-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 260px;
+  }
+  .btn-enter {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--seal);
+    border: 1.5px solid var(--seal-border);
+    color: #FFF7EB;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 120ms ease, opacity 120ms ease;
+  }
+  .btn-enter:active { transform: scale(0.97); }
+  .btn-enter-sub {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.46);
+    color: rgba(255, 255, 255, 0.90);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Lounge Screen */
+  .lounge {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-name {
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-top: 2px;
+  }
+  .btn-ghost {
+    appearance: none;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Room Navigation */
+  .room-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .room-nav::-webkit-scrollbar { display: none; }
+  .room-tab {
+    appearance: none;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(12px);
+    transition: all 140ms ease;
+  }
+  .room-tab.active {
+    background: var(--seal);
+    border-color: var(--seal-border);
+    color: #FFF7EB;
+  }
+
+  /* Glass Card */
+  .card {
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 20px;
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sec-serif {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .sec-desc {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Quiz */
+  .prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .prog-track {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 999px;
+    transition: width 220ms ease;
+  }
+  .q-num {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+  .q-title {
+    margin: 6px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .q-hint {
+    margin: 6px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 120ms ease, background 140ms ease, border-color 140ms ease;
+  }
+  .opt-btn:active { transform: scale(0.985); }
+  .opt-btn.selected {
+    background: rgba(229, 185, 118, 0.18);
+    border-color: var(--gold);
+  }
+  .opt-sub {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-faint);
+    margin-top: 3px;
+  }
+
+  /* Result */
+  .score-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .pill {
+    display: inline-flex;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .pill-good { background: var(--good-soft); color: var(--good); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-urgent { background: var(--urgent-soft); color: var(--urgent); }
+
+  .point-item {
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .point-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+  .point-body {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* 4 Pillars Rooms */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .pillar-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    font: inherit;
+    padding: 14px;
+    border-radius: 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 82px;
+  }
+  .pillar-btn.active {
+    background: rgba(229, 185, 118, 0.16);
+    border-color: var(--gold);
+  }
+  .pillar-name { font-size: 15px; font-weight: 700; }
+  .pillar-tag { font-size: 12px; color: var(--ink-faint); }
+
+  .pillar-detail {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    line-height: 1.65;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  /* Daily Wisdom */
+  .wisdom-box {
+    padding: 22px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(229, 185, 118, 0.35);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wisdom-quote {
+    font-family: Hahmlet, serif;
+    font-size: 19px;
+    line-height: 1.65;
+    color: #FFF7EB;
+  }
+  .wisdom-note {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Buttons & Links */
+  button.btn, a.btn {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .btn-seal {
+    background: var(--seal);
+    border: 1px solid var(--seal-border);
+    color: #FFF7EB;
+  }
+  .btn-soft {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--ink);
+  }
+  .cta-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 520px) {
+    .cta-grid { grid-template-columns: 1.35fr 1fr; }
+  }
+
+  .hidden { display: none !important; }
+  .foot-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.5;
+    margin: 4px 0 0;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+    <symbol id="glyph-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="glyph-check-circle" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="glyph-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </defs>
+</svg>
+<div class="bg-layer"></div>
+<div class="bg-vignette"></div>
+
+<!-- 1. Atmospheric Entry Screen -->
+<section class="entry" id="entry-screen">
+  <div class="entry-top">(주)글로벌금융판매 · IFK총괄 K-Star지사</div>
+
+  <div class="entry-center">
+    <div class="seal" aria-hidden="true">保</div>
+    <h1 class="entry-title">온인슈어</h1>
+    <p class="entry-sub">OnInsure · 이효정 팀장의 온라인 보장 라운지</p>
+    <p class="entry-quote">복잡한 보험 이야기를 내려놓고, 잠깐 숨을 고르듯<br>나와 가족의 보장을 차분히 돌아보는 곳이에요.</p>
+  </div>
+
+  <div class="entry-actions">
+    <button class="btn-enter" id="btn-enter">들어가기</button>
+    <button class="btn-enter-sub" id="btn-enter-quiz">1분 보장 자가진단 바로 시작</button>
+  </div>
+</section>
+
+<!-- 2. Lounge Screen -->
+<main class="lounge hidden" id="lounge-screen">
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="seal seal-sm" aria-hidden="true">保</div>
+      <div>
+        <div class="brand-name">온인슈어</div>
+        <div class="brand-sub">한 번의 인연, 평생의 든든함 · 이효정 팀장</div>
+      </div>
+    </div>
+    <button class="btn-ghost" id="btn-back-entry">첫 화면</button>
+  </header>
+
+  <nav class="room-nav" aria-label="온인슈어 라운지 메뉴">
+    <button class="room-tab active" data-room="quiz">🧭 1분 자가진단</button>
+    <button class="room-tab" data-room="pillars">🏛️ 4대 보장 안내실</button>
+    <button class="room-tab" data-room="wisdom">🕊️ 오늘의 보장 한마디</button>
+    <button class="room-tab" data-room="ask">💬 팀장님께 물어보기</button>
+  </nav>
+
+  <!-- Room 1: 1-Min Self Checkup -->
+  <section class="card" id="room-quiz">
+    <div id="quiz-body">
+      <div>
+        <div class="prog-row">
+          <span>보장 건강 체크</span>
+          <span id="prog-text">1 / 5</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill" id="prog-fill" style="width:20%;"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="q-num" id="q-num">Q1</div>
+        <h2 class="q-title" id="q-title"></h2>
+        <p class="q-hint" id="q-hint"></p>
+      </div>
+
+      <div class="opt-list" id="opt-list" style="margin-top:16px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+        <button class="btn btn-soft" id="btn-prev" style="min-height:42px;padding:0 14px;">이전</button>
+        <span style="font-size:12.5px;color:var(--ink-faint);">항목을 누르면 다음으로 넘어가요</span>
+      </div>
+    </div>
+
+    <div id="result-body" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="score-box">
+        <div>
+          <span class="pill" id="res-pill">점검 권장</span>
+          <div style="font-size:17px;font-weight:700;margin-top:8px;" id="res-headline"></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:30px;font-weight:800;"><span id="res-score">0</span><span style="font-size:14px;color:var(--ink-faint);margin-left:2px;">점</span></div>
+          <div style="font-size:11.5px;color:var(--ink-faint);">100점 만점</div>
+        </div>
+      </div>
+
+      <div id="res-points" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <button class="btn btn-soft" id="btn-retry" style="width:100%;">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+        처음부터 다시 진단하기
+      </button>
+    </div>
+  </section>
+
+  <!-- Room 2: 4 Pillars Guide -->
+  <section class="card hidden" id="room-pillars">
+    <div>
+      <h2 class="sec-serif">보장 4대 안내실</h2>
+      <p class="sec-desc">어려운 약관 말 대신, 꼭 알아야 할 핵심만 30초 분량으로 담아 두었어요.</p>
+    </div>
+    <div class="pillar-grid" id="pillar-grid"></div>
+    <div class="pillar-detail" id="pillar-detail"></div>
+  </section>
+
+  <!-- Room 3: Daily Wisdom -->
+  <section class="card hidden" id="room-wisdom">
+    <div>
+      <h2 class="sec-serif">오늘의 보장 한마디</h2>
+      <p class="sec-desc">보험을 고르기 전에 먼저 떠올려 보면 좋은 기준들이에요.</p>
+    </div>
+    <div class="wisdom-box">
+      <div class="wisdom-quote" id="wisdom-quote"></div>
+      <div class="wisdom-note" id="wisdom-note"></div>
+    </div>
+    <button class="btn btn-soft" id="btn-next-wisdom" style="width:100%;">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+      다른 한마디 보기
+    </button>
+  </section>
+
+  <!-- Room 4: Ask Consultant -->
+  <section class="card hidden" id="room-ask">
+    <div>
+      <h2 class="sec-serif">이효정 팀장에게 편하게 여쭤보세요</h2>
+      <p class="sec-desc">새로운 가입 권유보다, 지금 갖고 계신 보험이 내 삶에 잘 맞는지 함께 살펴보는 것부터 시작합니다.</p>
+    </div>
+    <div class="point-item">
+      <div class="point-title">자주 여쭤보시는 질문</div>
+      <div class="point-body">• 증권 사진만 찍어 보내도 중복 특약을 봐주시나요? → 네, 불필요한 특약과 빈틈만 딱 짚어 드려요.<br>• 꼭 새 보험에 가입해야 하나요? → 아니요, 기존 보장을 최대한 지키면서 효율을 높이는 방향을 먼저 찾습니다.</div>
+    </div>
+  </section>
+
+  <!-- Persistent Consultant CTA -->
+  <section class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-size:16.5px;font-weight:700;">이효정 팀장 · 1:1 보장 라운지</div>
+        <div style="font-size:12.5px;color:var(--ink-faint);margin-top:2px;">(주)글로벌금융판매 IFK총괄 K-Star지사</div>
+      </div>
+      <span class="pill" style="background:rgba(229,185,118,0.20);color:var(--gold);">무료 점검</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(229,185,118,0.28);">
+      <div class="seal seal-sm" aria-hidden="true">保</div>
+      <div style="font-size:13px;line-height:1.5;color:var(--ink-soft);">
+        <strong style="color:#FFF7EB;">保 (지킬 보)</strong> · 소중한 사람과 삶을 지키고 보호한다는 마음으로 함께합니다.
+      </div>
+    </div>
+    <div class="cta-grid">
+      <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+        1분 무료 상담 신청하기
+      </a>
+      <a class="btn btn-soft" href="tel:010-8543-8031">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+        010-8543-8031
+      </a>
+    </div>
+  </section>
+
+  <p class="foot-note">온인슈어(OnInsure) · 본 안내와 자가진단은 이해를 돕기 위한 참고용이며, 실제 보장은 가입 약관과 증권 기준으로 정확히 안내해 드립니다.</p>
+</main>
+
+<script>
+(function() {
+  const entryScreen = document.getElementById("entry-screen");
+  const loungeScreen = document.getElementById("lounge-screen");
+
+  function openLounge(room) {
+    entryScreen.classList.add("hidden");
+    loungeScreen.classList.remove("hidden");
+    switchRoom(room || "quiz");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  document.getElementById("btn-enter").addEventListener("click", () => openLounge("quiz"));
+  document.getElementById("btn-enter-quiz").addEventListener("click", () => openLounge("quiz"));
+  document.getElementById("btn-back-entry").addEventListener("click", () => {
+    loungeScreen.classList.add("hidden");
+    entryScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  // Room switching
+  const roomTabs = document.querySelectorAll(".room-tab");
+  const rooms = ["quiz", "pillars", "wisdom", "ask"];
+  function switchRoom(name) {
+    roomTabs.forEach(t => t.classList.toggle("active", t.dataset.room === name));
+    rooms.forEach(r => document.getElementById("room-" + r).classList.toggle("hidden", r !== name));
+  }
+  roomTabs.forEach(t => t.addEventListener("click", () => switchRoom(t.dataset.room)));
+
+  // Quiz
+  const QUESTIONS = [
+    {
+      title: "실손보험과 3대 진단비(암·뇌·심장)의 기본 틀이 갖춰져 있나요?",
+      hint: "모든 보험의 뼈대가 되는 기본 의료비와 큰 병 대비 상태를 떠올려 보세요.",
+      options: [
+        { label: "네, 실손과 3대 진단비 모두 균형 있게 있어요", sub: "기본 보장이 탄탄한 편이에요", score: 20, tag: "good" },
+        { label: "실손만 있거나, 일부 진단비가 빠져 있어요", sub: "보장 빈틈이 있을 것 같아요", score: 10, tag: "warn" },
+        { label: "무엇이 들어 있는지 정확히 모르겠어요", sub: "전체 증권 점검이 필요해요", score: 5, tag: "urgent" }
+      ]
+    },
+    {
+      title: "매달 나가는 총 보험료, 현재 생활비 대비 부담스럽진 않으신가요?",
+      hint: "보통 가구 소득의 7~10% 안팎을 적정선으로 보는 경우가 많아요.",
+      options: [
+        { label: "부담 없이 적당한 수준으로 유지하고 있어요", sub: "소득 대비 무리가 없어요", score: 20, tag: "good" },
+        { label: "조금 버겁지만 뭘 줄여야 할지 모르겠어요", sub: "중복·과잉 특약 정리가 필요해요", score: 8, tag: "warn" },
+        { label: "만기나 해지를 고민할 만큼 부담이 커요", sub: "보장 유지하면서 다이어트가 필요해요", score: 5, tag: "urgent" }
+      ]
+    },
+    {
+      title: "내 보험의 '갱신형' 비중과 납입 완료 시점을 알고 계신가요?",
+      hint: "초기 보험료는 싸 보여도 나이가 들수록 오르는 갱신형 특약이 숨어 있을 수 있어요.",
+      options: [
+        { label: "비갱신 위주이고, 은퇴 전 납입이 끝나요", sub: "노후 보험료 걱정이 적어요", score: 20, tag: "good" },
+        { label: "갱신형이 섞여 있긴 한데 비중은 잘 몰라요", sub: "향후 인상 폭 확인이 필요해요", score: 10, tag: "warn" },
+        { label: "갱신형인지 비갱신형인지 확인해 본 적 없어요", sub: "만기·납입 구조 점검이 필요해요", score: 6, tag: "urgent" }
+      ]
+    },
+    {
+      title: "최근 3~5년 사이 가족 구성이나 생활 변화에 맞춰 보험을 점검하셨나요?",
+      hint: "결혼, 출산, 자녀 성장, 이직, 부모님 노후 등에 따라 필요한 보장이 달라져요.",
+      options: [
+        { label: "네, 변화에 맞게 최근에 한 번 정리했어요", sub: "현재 상황에 딱 맞게 유지 중이에요", score: 20, tag: "good" },
+        { label: "예전에 가입한 뒤로 한 번도 손보지 않았어요", sub: "현재 생활과 맞지 않을 수 있어요", score: 8, tag: "warn" },
+        { label: "가족 전체 보험을 한눈에 정리해 본 적이 없어요", sub: "가족 단위 균형 점검이 필요해요", score: 6, tag: "urgent" }
+      ]
+    },
+    {
+      title: "지금 보험 점검을 받으신다면 가장 기대하는 변화는 무엇인가요?",
+      hint: "선택하신 항목을 바탕으로 맞춤 상담 포인트를 정리해 드려요.",
+      options: [
+        { label: "빈틈없는 3대 질병·의료비 보장 완성하기", sub: "부족한 보장 채우기", score: 20, tag: "fill" },
+        { label: "불필요한 특약 정리해서 월 보험료 줄이기", sub: "가성비·효율 높이기", score: 20, tag: "diet" },
+        { label: "나와 가족 보험을 한눈에 이해하고 정리하기", sub: "전체 구조 파악하기", score: 20, tag: "overview" }
+      ]
+    }
+  ];
+
+  let idx = 0;
+  const answers = new Array(QUESTIONS.length).fill(null);
+
+  function renderQuestion() {
+    const q = QUESTIONS[idx];
+    document.getElementById("prog-text").textContent = (idx + 1) + " / " + QUESTIONS.length;
+    document.getElementById("prog-fill").style.width = (((idx + 1) / QUESTIONS.length) * 100) + "%";
+    document.getElementById("q-num").textContent = "Q" + (idx + 1);
+    document.getElementById("q-title").textContent = q.title;
+    document.getElementById("q-hint").textContent = q.hint;
+    document.getElementById("btn-prev").style.visibility = idx === 0 ? "hidden" : "visible";
+
+    const optList = document.getElementById("opt-list");
+    optList.innerHTML = "";
+    q.options.forEach((opt, oi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn" + (answers[idx] === oi ? " selected" : "");
+      const left = document.createElement("div");
+      left.textContent = opt.label;
+      if (opt.sub) {
+        const sub = document.createElement("span");
+        sub.className = "opt-sub";
+        sub.textContent = opt.sub;
+        left.appendChild(sub);
+      }
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("class", "glyph");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.innerHTML = '<use href="#glyph-chevron-right"></use>';
+      btn.append(left, arrow);
+      btn.addEventListener("click", () => {
+        answers[idx] = oi;
+        if (idx < QUESTIONS.length - 1) {
+          idx += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+      optList.appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    let total = 0;
+    answers.forEach((ai, qi) => {
+      const opt = QUESTIONS[qi].options[ai];
+      total += opt ? opt.score : 0;
+    });
+    const pill = document.getElementById("res-pill");
+    const headline = document.getElementById("res-headline");
+    document.getElementById("res-score").textContent = total;
+    pill.className = "pill";
+    if (total >= 80) {
+      pill.classList.add("pill-good");
+      pill.textContent = "보장 관리 양호";
+      headline.textContent = "전반적으로 잘 챙기고 계세요!";
+    } else if (total >= 56) {
+      pill.classList.add("pill-warn");
+      pill.textContent = "보장 점검 권장";
+      headline.textContent = "놓치기 쉬운 1~2가지만 확인하면 딱 좋아요";
+    } else {
+      pill.classList.add("pill-urgent");
+      pill.textContent = "핵심 점검 필요";
+      headline.textContent = "지금 한 번 정리하시면 훨씬 든든해져요";
+    }
+
+    const points = [];
+    if (QUESTIONS[0].options[answers[0]].tag !== "good") {
+      points.push({ title: "기초 보장 축(실손 · 3대 진단비) 점검", body: "실손은 병원비를 보전하고, 암·뇌·심장 진단비는 치료 중 생활비와 신약 비용을 막아줍니다. 두 축의 균형을 확인해 보세요." });
+    } else {
+      points.push({ title: "기초 보장 축 구성 양호", body: "실손과 3대 진단비의 큰 틀은 잘 잡혀 있어요. 현재 치료비 기준에 한도가 맞는지만 가볍게 확인하시면 됩니다." });
+    }
+    if (QUESTIONS[1].options[answers[1]].tag !== "good") {
+      points.push({ title: "월 보험료 적정성 · 중복 특약 다이어트", body: "보험은 끝까지 유지할 수 있어야 힘이 됩니다. 중복 담보만 걷어내도 핵심 보장은 지키며 월 지출을 줄일 수 있어요." });
+    }
+    if (QUESTIONS[2].options[answers[2]].tag !== "good") {
+      points.push({ title: "갱신형 비중 · 만기 및 납입 구조 확인", body: "갱신형 특약은 나이가 들수록 부담이 커질 수 있습니다. 언제까지 내고 언제까지 보장받는지 구조를 짚어 보세요." });
+    }
+    if (QUESTIONS[3].options[answers[3]].tag !== "good") {
+      points.push({ title: "가족 · 생활 변화에 맞춘 업데이트", body: "과거에 가입한 보험이 현재 가족 구성과 맞는지 한 표로 정리해 보면 빈틈이 한눈에 보입니다." });
+    }
+    points.push({ title: "희망 방향: " + QUESTIONS[4].options[answers[4]].label, body: "아래 '1분 무료 상담 신청하기'로 연락처를 남겨 주시면 기존 보험 해지 없이 핵심만 차근차근 짚어 드릴게요." });
+
+    const resPoints = document.getElementById("res-points");
+    resPoints.innerHTML = "";
+    points.forEach(p => {
+      const box = document.createElement("div");
+      box.className = "point-item";
+      const t = document.createElement("div");
+      t.className = "point-title";
+      t.textContent = "• " + p.title;
+      const b = document.createElement("div");
+      b.className = "point-body";
+      b.textContent = p.body;
+      box.append(t, b);
+      resPoints.appendChild(box);
+    });
+
+    document.getElementById("quiz-body").classList.add("hidden");
+    document.getElementById("result-body").classList.remove("hidden");
+  }
+
+  document.getElementById("btn-prev").addEventListener("click", () => {
+    if (idx > 0) { idx -= 1; renderQuestion(); }
+  });
+  document.getElementById("btn-retry").addEventListener("click", () => {
+    idx = 0; answers.fill(null);
+    document.getElementById("result-body").classList.add("hidden");
+    document.getElementById("quiz-body").classList.remove("hidden");
+    renderQuestion();
+  });
+
+  // 4 Pillars
+  const PILLARS = [
+    { name: "실손의료비", tag: "병원비 기본 방패", body: "실손은 내가 실제로 낸 병원비를 돌려받는 가장 기본이 되는 보험이에요. 다만 4세대 기준 통원 한도(1회 20~25만 원)나 비급여 할증 구조 때문에, 큰 병의 고액 약값까지 실손 하나만 믿기는 어렵습니다." },
+    { name: "암 · 표적항암", tag: "통원 신약 대비", body: "요즘 암 치료는 입원보다 통원 약물치료 비중이 훨씬 높아요. 그래서 입원비보다 '진단비'와 '표적·면역항암 치료비'가 생활비와 고액 약제비를 지켜주는 핵심 역할을 합니다." },
+    { name: "뇌 · 심장 2대 질환", tag: "범위가 핵심", body: "같은 뇌·심장 보험이라도 '뇌출혈·급성심근경색'만 보장하는 옛날 특약인지, 범위가 훨씬 넓은 '뇌혈관질환·허혈성심장질환'인지에 따라 실제 보장 확률이 크게 달라집니다." },
+    { name: "갱신 · 세액공제", tag: "유지력 & 절세", body: "초기 보험료가 싸 보이는 갱신형은 은퇴 후 부담이 될 수 있어 비갱신과의 균형이 중요해요. 또 보장성보험료 연 100만 원 한도(12%) 세액공제는 매년 12월 31일 실제 납입분까지 반영됩니다." }
+  ];
+  let activePillar = 0;
+  function renderPillars() {
+    const grid = document.getElementById("pillar-grid");
+    grid.innerHTML = "";
+    PILLARS.forEach((p, pi) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pillar-btn" + (pi === activePillar ? " active" : "");
+      const n = document.createElement("span"); n.className = "pillar-name"; n.textContent = p.name;
+      const t = document.createElement("span"); t.className = "pillar-tag"; t.textContent = p.tag;
+      btn.append(n, t);
+      btn.addEventListener("click", () => { activePillar = pi; renderPillars(); });
+      grid.appendChild(btn);
+    });
+    document.getElementById("pillar-detail").textContent = PILLARS[activePillar].body;
+  }
+
+  // Daily Wisdom
+  const WISDOMS = [
+    { q: "“좋은 보험은 가장 비싼 보험이 아니라, 위기의 순간에 끝까지 유지되고 있는 보험입니다.”", n: "매달 부담 없이 낼 수 있는 보험료 선을 지키는 것이 가장 먼저예요." },
+    { q: "“가입할 때의 조건보다, 실제로 아플 때 청구되는 기준을 먼저 확인하세요.”", n: "진단비 범위와 면책·감액 기간을 미리 알아두면 당황할 일이 줄어듭니다." },
+    { q: "“기존 보험을 무조건 깨기 전에, 무엇이 겹치고 무엇이 비었는지부터 한 표로 펼쳐 보세요.”", n: "잘 유지해 온 좋은 특약은 살리고, 부족한 부분만 채우는 것이 가장 현명합니다." }
+  ];
+  let wIdx = 0;
+  function renderWisdom() {
+    document.getElementById("wisdom-quote").textContent = WISDOMS[wIdx].q;
+    document.getElementById("wisdom-note").textContent = WISDOMS[wIdx].n;
+  }
+  document.getElementById("btn-next-wisdom").addEventListener("click", () => {
+    wIdx = (wIdx + 1) % WISDOMS.length;
+    renderWisdom();
+  });
+
+  renderQuestion();
+  renderPillars();
+  renderWisdom();
+})();
+</script>
+</body>
+</html>
