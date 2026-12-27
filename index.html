@@ -935,37 +935,42 @@
     outline: none;
   }
   #lounge-map:focus-visible { box-shadow: inset 0 0 0 3px var(--gold); }
+  .map-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 4px;
+  }
+  .map-cta-hint {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+  .map-cta.has-action .map-cta-hint { display: none; }
   .map-action-pill {
-    position: absolute;
-    left: 10px;
-    bottom: 10px;
-    z-index: 3;
     appearance: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
     border: 1.5px solid #FFF3D6;
     background: linear-gradient(180deg, #C24A31, #A63A24);
     color: #FFF7EB;
     font: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
-    min-height: 38px;
-    padding: 0 14px;
+    min-height: 40px;
+    padding: 0 16px;
     border-radius: 999px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
     white-space: nowrap;
-    max-width: calc(100% - 108px);
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(6px);
-    transition: opacity 160ms ease, transform 160ms ease, background 120ms ease;
   }
-  .map-action-pill.show {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
+  .map-action-pill.show { display: inline-flex; }
   .map-action-pill:active { background: linear-gradient(180deg, #A63A24, #8E2F1C); }
   .map-action-pill:focus-visible { outline: 2px solid #FFF7EB; outline-offset: 2px; }
   .dpad {
@@ -1008,6 +1013,15 @@
   .dpad-left { grid-column: 1; grid-row: 2; }
   .dpad-right { grid-column: 3; grid-row: 2; }
   .dpad-down { grid-column: 2; grid-row: 3; }
+  @media (max-width: 420px) {
+    .dpad {
+      right: 5px;
+      bottom: 5px;
+      grid-template-columns: repeat(3, 24px);
+      grid-template-rows: repeat(3, 24px);
+    }
+    .dpad-btn { font-size: 8.5px; border-radius: 7px; }
+  }
 
   .hidden { display: none !important; }
   .foot-note {
@@ -1084,13 +1098,16 @@
     </div>
     <div class="map-wrap" id="map-wrap">
       <canvas id="lounge-map" width="720" height="540" tabindex="0" role="application" aria-label="카페 라운지 맵. 캐릭터를 움직여 다섯 개 공간을 둘러볼 수 있습니다."></canvas>
-      <button class="map-action-pill" id="map-action-pill" type="button" aria-hidden="true" tabindex="-1"></button>
       <div class="dpad" id="dpad" role="group" aria-label="캐릭터 이동 방향">
         <button class="dpad-btn dpad-up" type="button" data-dir="up" aria-label="위로 이동">▲</button>
         <button class="dpad-btn dpad-left" type="button" data-dir="left" aria-label="왼쪽으로 이동">◀</button>
         <button class="dpad-btn dpad-right" type="button" data-dir="right" aria-label="오른쪽으로 이동">▶</button>
         <button class="dpad-btn dpad-down" type="button" data-dir="down" aria-label="아래로 이동">▼</button>
       </div>
+    </div>
+    <div class="map-cta" id="map-cta">
+      <span class="map-cta-hint" id="map-cta-hint">공간에 가까이 가면 열 수 있어요</span>
+      <button class="map-action-pill" id="map-action-pill" type="button" aria-hidden="true" tabindex="-1"></button>
     </div>
   </section>
 
@@ -1861,16 +1878,16 @@
 
   /* ---------- 2D Café Lounge Map ---------- */
   const LW = 360, LH = 270;
-  const MAP_FONT = '700 11.5px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
-  const CHAR_SCALE = 0.88;
+  const MAP_FONT = '700 14px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
+  const CHAR_SCALE = 1.0;
   const WALK_SPEED = 104;
   const SPAWN = { x: 178, y: 146 };
   const ZONES = [
     { id: "quiz", room: "quiz", emoji: "🧮", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [44, 22, 116, 68], labelY: 34.5, stand: { x: 102, y: 94 }, accent: "#D98A3E" },
     { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [218, 22, 118, 68], labelY: 34.5, stand: { x: 277, y: 94 }, accent: "#6E9C8B" },
     { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [246, 104, 94, 64], labelY: 115.5, stand: { x: 232, y: 140 }, accent: "#C96F4A" },
-    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [18, 174, 112, 66], labelY: 185.5, stand: { x: 84, y: 166 }, accent: "#C9A24B" },
-    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [136, 184, 110, 68], labelY: 194.5, stand: { x: 162, y: 172 }, accent: "#B8422B" }
+    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [14, 174, 108, 66], labelY: 185.5, stand: { x: 88, y: 166 }, accent: "#C9A24B" },
+    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [141, 184, 108, 68], labelY: 194.5, stand: { x: 132, y: 178 }, accent: "#B8422B" }
   ];
 
   const canvas = document.getElementById("lounge-map");
@@ -2107,133 +2124,133 @@
 
     // Z3: 보험 Q&A armchair + side table
     ctx.fillStyle = "rgba(72, 42, 16, 0.15)";
-    ell(ctx, 300, 160.5, 23, 5); ctx.fill();
-    ell(ctx, 262, 156.5, 11, 3); ctx.fill();
+    ell(ctx, 300, 162.5, 23, 5); ctx.fill();
+    ell(ctx, 262, 158.5, 11, 3); ctx.fill();
     ctx.fillStyle = "#8C5A33";
-    rr(ctx, 260.4, 142, 3.2, 13.5, 1.4); ctx.fill();
+    rr(ctx, 260.4, 144, 3.2, 13.5, 1.4); ctx.fill();
     ctx.fillStyle = "#E9C08D";
-    ell(ctx, 262, 139.5, 11, 4.6); ctx.fill();
+    ell(ctx, 262, 141.5, 11, 4.6); ctx.fill();
     ctx.strokeStyle = "#A9713F"; ctx.lineWidth = 0.8;
-    ell(ctx, 262, 139.5, 11, 4.6); ctx.stroke();
+    ell(ctx, 262, 141.5, 11, 4.6); ctx.stroke();
     ctx.fillStyle = "#FFFDF8";
-    rr(ctx, 259, 133.6, 6, 4.8, 1.2); ctx.fill();
+    rr(ctx, 259, 135.6, 6, 4.8, 1.2); ctx.fill();
     ctx.strokeStyle = "#D8C9B4"; ctx.lineWidth = 0.35;
-    rr(ctx, 259, 133.6, 6, 4.8, 1.2); ctx.stroke();
+    rr(ctx, 259, 135.6, 6, 4.8, 1.2); ctx.stroke();
     ctx.fillStyle = "#8C5A33";
-    ell(ctx, 262, 133.8, 2.4, 0.8); ctx.fill();
+    ell(ctx, 262, 135.8, 2.4, 0.8); ctx.fill();
     ctx.fillStyle = "#B96544";
-    rr(ctx, 283, 124, 34, 22, 9); ctx.fill();
+    rr(ctx, 283, 126, 34, 22, 9); ctx.fill();
     ctx.strokeStyle = "#8F4A30"; ctx.lineWidth = 0.8;
-    rr(ctx, 283, 124, 34, 22, 9); ctx.stroke();
+    rr(ctx, 283, 126, 34, 22, 9); ctx.stroke();
     ctx.fillStyle = "#C9704C";
-    rr(ctx, 279, 137, 42, 20, 7); ctx.fill();
+    rr(ctx, 279, 139, 42, 20, 7); ctx.fill();
     ctx.strokeStyle = "#8F4A30"; ctx.lineWidth = 0.8;
-    rr(ctx, 279, 137, 42, 20, 7); ctx.stroke();
+    rr(ctx, 279, 139, 42, 20, 7); ctx.stroke();
     ctx.fillStyle = "#F6E3C4";
-    rr(ctx, 286, 138.5, 28, 9.5, 4); ctx.fill();
+    rr(ctx, 286, 140.5, 28, 9.5, 4); ctx.fill();
     ctx.fillStyle = "#A95438";
-    rr(ctx, 274, 133, 9, 22, 4.5); ctx.fill();
-    rr(ctx, 317, 133, 9, 22, 4.5); ctx.fill();
+    rr(ctx, 274, 135, 9, 22, 4.5); ctx.fill();
+    rr(ctx, 317, 135, 9, 22, 4.5); ctx.fill();
 
-    // Z4: 오늘의 한마디 easel board
+    // Z4: 오늘의 한마디 easel board (shifted +8 to center 66)
     ctx.fillStyle = "rgba(72, 42, 16, 0.13)";
-    ell(ctx, 58, 238.5, 26, 3.2); ctx.fill();
+    ell(ctx, 66, 238.5, 26, 3.2); ctx.fill();
     ctx.strokeStyle = "#8C5A33"; ctx.lineWidth = 1.9; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(40, 224); ctx.lineTo(31, 238); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(76, 224); ctx.lineTo(85, 238); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(58, 226); ctx.lineTo(58, 237); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(48, 224); ctx.lineTo(39, 238); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(84, 224); ctx.lineTo(93, 238); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(66, 226); ctx.lineTo(66, 237); ctx.stroke();
     ctx.fillStyle = "#FFF8EC";
-    rr(ctx, 30, 196, 56, 32, 4); ctx.fill();
+    rr(ctx, 38, 196, 56, 32, 4); ctx.fill();
     ctx.strokeStyle = "#B67D4B"; ctx.lineWidth = 1.7;
-    rr(ctx, 30, 196, 56, 32, 4); ctx.stroke();
+    rr(ctx, 38, 196, 56, 32, 4); ctx.stroke();
     ctx.fillStyle = "#E5B976";
     ctx.font = '700 11px Hahmlet, Georgia, serif';
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillText("“", 33.5, 209);
+    ctx.fillText("“", 41.5, 209);
     ctx.strokeStyle = "rgba(122, 90, 64, 0.55)"; ctx.lineWidth = 1.5; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(45, 204.5); ctx.lineTo(79, 204.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(45, 211); ctx.lineTo(73, 211); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(45, 217.5); ctx.lineTo(66, 217.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(53, 204.5); ctx.lineTo(87, 204.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(53, 211); ctx.lineTo(81, 211); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(53, 217.5); ctx.lineTo(74, 217.5); ctx.stroke();
     // little dove perched on the board
     ctx.fillStyle = "#FFFFFF";
     ctx.strokeStyle = "#D9C8B2"; ctx.lineWidth = 0.5;
-    ell(ctx, 74, 204.5, 4.4, 2.6, -0.3); ctx.fill(); ctx.stroke();
+    ell(ctx, 82, 204.5, 4.4, 2.6, -0.3); ctx.fill(); ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(75.2, 203.4);
-    ctx.quadraticCurveTo(71.5, 197.2, 66.0, 198.6);
-    ctx.quadraticCurveTo(70.8, 199.8, 72.8, 204.0);
+    ctx.moveTo(83.2, 203.4);
+    ctx.quadraticCurveTo(79.5, 197.2, 74.0, 198.6);
+    ctx.quadraticCurveTo(78.8, 199.8, 80.8, 204.0);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ell(ctx, 70.2, 202.2, 2.0, 1.85); ctx.fill(); ctx.stroke();
+    ell(ctx, 78.2, 202.2, 2.0, 1.85); ctx.fill(); ctx.stroke();
     ctx.fillStyle = "#E5B976";
-    tri(ctx, 68.4, 202.0, 66.2, 202.8, 68.6, 203.5); ctx.fill();
+    tri(ctx, 76.4, 202.0, 74.2, 202.8, 76.6, 203.5); ctx.fill();
     ctx.fillStyle = "#4A2F1E";
-    ell(ctx, 70.0, 201.8, 0.45, 0.45); ctx.fill();
+    ell(ctx, 78.0, 201.8, 0.45, 0.45); ctx.fill();
 
-    // Z5: 팀장님 상담석 (이효정 팀장 + consultation counter)
+    // Z5: 팀장님 상담석 (이효정 팀장 + consultation counter, center 195)
     ctx.fillStyle = "rgba(72, 42, 16, 0.15)";
-    ell(ctx, 191, 251.5, 36, 3.0); ctx.fill();
+    ell(ctx, 195, 251.5, 36, 3.0); ctx.fill();
     // hair bun + back
     ctx.fillStyle = "#3B2A22";
-    ell(ctx, 198.6, 209.6, 2.7, 2.5); ctx.fill();
-    ell(ctx, 191, 211.5, 6.4, 5.6); ctx.fill();
+    ell(ctx, 202.6, 209.6, 2.7, 2.5); ctx.fill();
+    ell(ctx, 195, 211.5, 6.4, 5.6); ctx.fill();
     // neck
     ctx.fillStyle = "#F1CDB2";
-    rr(ctx, 188.4, 217.5, 5.2, 6.5, 2.2); ctx.fill();
+    rr(ctx, 192.4, 217.5, 5.2, 6.5, 2.2); ctx.fill();
     // blazer shoulders
     ctx.fillStyle = "#B8422B";
-    rr(ctx, 177, 219.7, 28, 12, 6.5); ctx.fill();
+    rr(ctx, 181, 219.7, 28, 12, 6.5); ctx.fill();
     // blouse V
     ctx.fillStyle = "#FFF8EC";
-    tri(ctx, 186.6, 219.7, 191, 227.8, 195.4, 219.7); ctx.fill();
+    tri(ctx, 190.6, 219.7, 195, 227.8, 199.4, 219.7); ctx.fill();
     // gold badge
     ctx.fillStyle = "#E5B976";
-    ell(ctx, 198.2, 223.2, 1.35, 1.35); ctx.fill();
+    ell(ctx, 202.2, 223.2, 1.35, 1.35); ctx.fill();
     // face
     ctx.fillStyle = "#F8DCC5";
-    ell(ctx, 191, 213.2, 5.2, 4.9); ctx.fill();
+    ell(ctx, 195, 213.2, 5.2, 4.9); ctx.fill();
     // bangs
     ctx.fillStyle = "#3B2A22";
     ctx.beginPath();
-    ctx.moveTo(185.6, 212.6);
-    ctx.quadraticCurveTo(187.2, 206.8, 190.8, 208.8);
-    ctx.quadraticCurveTo(194.4, 206.6, 196.4, 212.4);
-    ctx.quadraticCurveTo(193.2, 210.6, 190.9, 211.0);
-    ctx.quadraticCurveTo(188.4, 210.4, 185.6, 212.6);
+    ctx.moveTo(189.6, 212.6);
+    ctx.quadraticCurveTo(191.2, 206.8, 194.8, 208.8);
+    ctx.quadraticCurveTo(198.4, 206.6, 200.4, 212.4);
+    ctx.quadraticCurveTo(197.2, 210.6, 194.9, 211.0);
+    ctx.quadraticCurveTo(192.4, 210.4, 189.6, 212.6);
     ctx.closePath(); ctx.fill();
     // happy eyes
     ctx.strokeStyle = "#3B2A22"; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.arc(188.9, 213.6, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
-    ctx.beginPath(); ctx.arc(193.1, 213.6, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
+    ctx.beginPath(); ctx.arc(192.9, 213.6, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
+    ctx.beginPath(); ctx.arc(197.1, 213.6, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
     // earrings
     ctx.fillStyle = "#E5B976";
-    ell(ctx, 186.0, 215.6, 0.55, 0.55); ctx.fill();
-    ell(ctx, 196.0, 215.6, 0.55, 0.55); ctx.fill();
+    ell(ctx, 190.0, 215.6, 0.55, 0.55); ctx.fill();
+    ell(ctx, 200.0, 215.6, 0.55, 0.55); ctx.fill();
     // cheeks
     ctx.fillStyle = "rgba(240, 140, 120, 0.42)";
-    ell(ctx, 187.4, 215.9, 1.0, 0.6); ctx.fill();
-    ell(ctx, 194.6, 215.9, 1.0, 0.6); ctx.fill();
+    ell(ctx, 191.4, 215.9, 1.0, 0.6); ctx.fill();
+    ell(ctx, 198.6, 215.9, 1.0, 0.6); ctx.fill();
     // smile
     ctx.strokeStyle = "#8A4B3A"; ctx.lineWidth = 0.55;
-    ctx.beginPath(); ctx.arc(191, 215.5, 1.15, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
+    ctx.beginPath(); ctx.arc(195, 215.5, 1.15, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
     // counter top
     ctx.fillStyle = "#E9C08D";
-    rr(ctx, 154, 227.5, 74, 10, 2.5); ctx.fill();
+    rr(ctx, 158, 227.5, 74, 10, 2.5); ctx.fill();
     ctx.strokeStyle = "#A9713F"; ctx.lineWidth = 0.9;
-    rr(ctx, 154, 227.5, 74, 10, 2.5); ctx.stroke();
+    rr(ctx, 158, 227.5, 74, 10, 2.5); ctx.stroke();
     // counter front
     ctx.fillStyle = "#B67D4B";
-    rr(ctx, 156, 236.5, 70, 13, 2); ctx.fill();
+    rr(ctx, 160, 236.5, 70, 13, 2); ctx.fill();
     ctx.strokeStyle = "#8C5A33"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(156, 236.5); ctx.lineTo(226, 236.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(160, 236.5); ctx.lineTo(230, 236.5); ctx.stroke();
     // 保 plaque
     ctx.fillStyle = "#B8422B";
-    rr(ctx, 186.5, 240.2, 9, 8.6, 1.5); ctx.fill();
+    rr(ctx, 190.5, 240.2, 9, 8.6, 1.5); ctx.fill();
     ctx.fillStyle = "#FFF3DC";
     ctx.font = '700 6px Hahmlet, serif';
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("保", 191, 244.8);
+    ctx.fillText("保", 195, 244.8);
     // coffee cups
-    [171, 211].forEach(cx => {
+    [175, 215].forEach(cx => {
       ctx.fillStyle = "rgba(90, 50, 20, 0.16)";
       ell(ctx, cx, 233.6, 4.8, 1.4); ctx.fill();
       ctx.fillStyle = "#FFFDF8";
@@ -2257,50 +2274,50 @@
   }
 
   function drawHostBubble(ctx, t) {
-    const cx = 191;
-    const cy = 163 + Math.sin(t * 2.1) * 1.3;
+    const cx = 195;
+    const cy = 160 + Math.sin(t * 2.1) * 1.3;
     const text = "어서 오세요 ☕";
     ctx.save();
-    ctx.font = '700 8.8px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.font = '700 12px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const tw = ctx.measureText(text).width;
-    const w = tw + 16, h = 18;
+    const w = tw + 16, h = 22;
     // tail
     ctx.beginPath();
-    ctx.moveTo(cx - 4.2, cy + 7.4);
-    ctx.lineTo(cx + 4.2, cy + 7.4);
-    ctx.lineTo(cx + 0.6, cy + 13.5);
+    ctx.moveTo(cx - 4.6, cy + 9.4);
+    ctx.lineTo(cx + 4.6, cy + 9.4);
+    ctx.lineTo(cx + 0.6, cy + 16.5);
     ctx.closePath();
     ctx.fillStyle = "#FFFBF2";
     ctx.strokeStyle = "#D2AE84";
-    ctx.lineWidth = 1.1;
+    ctx.lineWidth = 1.2;
     ctx.fill(); ctx.stroke();
     // bubble
     ctx.shadowColor = "rgba(60, 35, 15, 0.22)";
     ctx.shadowBlur = 4;
     ctx.shadowOffsetY = 1.4;
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 9);
+    rr(ctx, cx - w / 2, cy - h / 2, w, h, 11);
     ctx.fillStyle = "#FFFBF2";
     ctx.fill();
     ctx.shadowColor = "transparent";
     ctx.strokeStyle = "#D2AE84";
-    ctx.lineWidth = 1.1;
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 9);
+    ctx.lineWidth = 1.2;
+    rr(ctx, cx - w / 2, cy - h / 2, w, h, 11);
     ctx.stroke();
     // cover the seam where the tail meets the bubble
     ctx.fillStyle = "#FFFBF2";
-    ctx.fillRect(cx - 3.8, cy + h / 2 - 1.4, 7.6, 2.8);
+    ctx.fillRect(cx - 4.2, cy + h / 2 - 1.5, 8.4, 3.0);
     ctx.fillStyle = "#5B3A22";
-    ctx.fillText(text, cx, cy + 0.6);
+    ctx.fillText(text, cx, cy + 0.8);
     ctx.restore();
   }
 
   function drawSteam(ctx, t) {
-    [171, 211].forEach((cx, i) => {
+    [175, 215].forEach((cx, i) => {
       ctx.save();
       ctx.strokeStyle = "rgba(255, 250, 240, 0.7)";
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1.2;
       ctx.lineCap = "round";
       for (let k = 0; k < 2; k++) {
         const ph = (t * 0.9 + k * 0.5 + i * 0.35) % 1;
@@ -2369,7 +2386,7 @@
       const text = z.emoji + " " + z.label;
       ctx.font = MAP_FONT;
       const tw = ctx.measureText(text).width;
-      const pw = tw + 13, ph = 18;
+      const pw = tw + 16, ph = 21;
       const centerX = z.rect[0] + z.rect[2] / 2;
       const px = centerX - pw / 2;
       const py = z.labelY - ph / 2;
@@ -2377,16 +2394,16 @@
       ctx.shadowColor = near ? "rgba(0, 0, 0, 0.28)" : "rgba(0, 0, 0, 0.14)";
       ctx.shadowBlur = near ? 5 : 3;
       ctx.shadowOffsetY = near ? 1.5 : 1;
-      rr(ctx, px, py, pw, ph, 9);
+      rr(ctx, px, py, pw, ph, 10.5);
       ctx.fillStyle = near ? "#FFF4D9" : "rgba(255, 250, 240, 0.95)";
       ctx.fill();
       ctx.shadowColor = "transparent";
       ctx.strokeStyle = near ? z.accent : "rgba(184, 134, 80, 0.65)";
-      ctx.lineWidth = near ? 1.7 : 1.0;
-      rr(ctx, px, py, pw, ph, 9);
+      ctx.lineWidth = near ? 1.8 : 1.1;
+      rr(ctx, px, py, pw, ph, 10.5);
       ctx.stroke();
       ctx.fillStyle = "#4A2F1E";
-      ctx.fillText(text, centerX, z.labelY + 0.5);
+      ctx.fillText(text, centerX, z.labelY + 0.6);
       ctx.restore();
     });
 
@@ -2498,15 +2515,18 @@
     if (id === nearZoneId) return;
     nearZoneId = id;
     const pill = document.getElementById("map-action-pill");
+    const cta = document.getElementById("map-cta");
     if (id) {
       const z = zoneById(id);
       pill.textContent = z.emoji + " " + z.action;
       pill.dataset.zone = id;
       pill.classList.add("show");
+      cta.classList.add("has-action");
       pill.setAttribute("aria-hidden", "false");
       pill.tabIndex = 0;
     } else {
       pill.classList.remove("show");
+      cta.classList.remove("has-action");
       pill.removeAttribute("data-zone");
       pill.setAttribute("aria-hidden", "true");
       pill.tabIndex = -1;
@@ -2515,7 +2535,9 @@
   function hideActionPill() {
     nearZoneId = null;
     const pill = document.getElementById("map-action-pill");
+    const cta = document.getElementById("map-cta");
     pill.classList.remove("show");
+    cta.classList.remove("has-action");
     pill.removeAttribute("data-zone");
     pill.setAttribute("aria-hidden", "true");
     pill.tabIndex = -1;
