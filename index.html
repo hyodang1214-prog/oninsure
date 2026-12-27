@@ -122,14 +122,27 @@
   }
   .entry-footer {
     margin-top: 28px;
+    max-width: 100%;
+    box-sizing: border-box;
     font-size: 13px;
+    line-height: 1.5;
     letter-spacing: 0.08em;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     color: rgba(255, 255, 255, 0.84);
     background: rgba(15, 23, 42, 0.42);
     border: 1px solid rgba(255, 255, 255, 0.16);
     padding: 6px 14px;
     border-radius: 999px;
     backdrop-filter: blur(8px);
+  }
+  @media (max-width: 380px) {
+    .entry-footer {
+      padding: 6px 10px;
+      letter-spacing: 0.04em;
+    }
   }
   .entry-center {
     display: flex;
@@ -744,7 +757,7 @@
     <button class="btn-enter-sub" id="btn-enter-quiz">1분 보장 자가진단 바로 시작</button>
   </div>
 
-  <div class="entry-footer">(주)글로벌금융판매</div>
+  <div class="entry-footer">(주)글로벌금융판매 · IFK총괄 K-Star지사 · 팀장 이효정</div>
 </section>
 
 <!-- 2. Lounge Screen -->
