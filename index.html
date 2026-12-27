@@ -626,6 +626,39 @@
     .cta-grid { grid-template-columns: 1.35fr 1fr; }
   }
 
+  /* Share */
+  .share-box {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .share-title {
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+  .share-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .share-status {
+    margin: 0;
+    min-height: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--gold);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .share-status.show { opacity: 1; }
+  .share-status.warn { color: var(--ink-soft); }
+
   .hidden { display: none !important; }
   .foot-note {
     text-align: center;
@@ -859,6 +892,14 @@
         <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
         010-8543-8031
       </a>
+    </div>
+    <div class="share-box">
+      <div class="share-title">주변 분께도 알려주고 싶다면</div>
+      <div class="share-grid">
+        <button class="btn btn-soft" id="btn-share" type="button">링크 공유</button>
+        <button class="btn btn-soft" id="btn-copy" type="button">링크 복사</button>
+      </div>
+      <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -1119,6 +1160,63 @@
   renderQuestion();
   renderPillars();
   renderWisdom();
+
+  // Share & copy link
+  const SHARE_URL = "https://hyodang1214-prog.github.io/oninsure/";
+  const shareStatus = document.getElementById("share-status");
+  let shareStatusTimer = null;
+  function showShareStatus(msg, warn) {
+    shareStatus.textContent = msg;
+    shareStatus.classList.toggle("warn", !!warn);
+    shareStatus.classList.add("show");
+    clearTimeout(shareStatusTimer);
+    shareStatusTimer = setTimeout(() => {
+      shareStatus.classList.remove("show");
+    }, 2500);
+  }
+  function copyWithExecCommand() {
+    const ta = document.createElement("textarea");
+    ta.value = SHARE_URL;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, SHARE_URL.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyShareLink() {
+    const done = () => showShareStatus("링크가 복사되었어요!");
+    const fallback = () => {
+      if (copyWithExecCommand()) done();
+      else showShareStatus("주소를 길게 눌러 복사해 주세요: " + SHARE_URL, true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+  document.getElementById("btn-copy").addEventListener("click", copyShareLink);
+  document.getElementById("btn-share").addEventListener("click", () => {
+    if (typeof navigator.share === "function") {
+      navigator.share({
+        title: "온인슈어 · 이효정 팀장",
+        text: "복잡한 보험 이야기를 내려놓고 내 보장을 차분히 돌아보는 곳이에요.",
+        url: SHARE_URL
+      }).catch(err => {
+        if (err && err.name === "AbortError") return;
+        copyShareLink();
+      });
+    } else {
+      copyShareLink();
+    }
+  });
 })();
 </script>
 </body>
