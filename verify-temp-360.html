@@ -23,8 +23,10 @@
   var f = document.getElementById("f1");
   var hp = new URLSearchParams(location.search).get("h");
   if (hp) f.style.height = hp + "px";
+  var lockTop = new URLSearchParams(location.search).get("top") === "1";
   function tick() {
     try {
+      if (lockTop) f.contentWindow.scrollTo(0, 0);
       var d = f.contentDocument;
       var de = d.documentElement;
       var entryHidden = d.getElementById("entry-screen").classList.contains("hidden");
