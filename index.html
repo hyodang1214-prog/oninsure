@@ -392,6 +392,56 @@
   }
   .btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
+  /* Topbar actions + VIP dark-gold BGM toggle */
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .bgm-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(230, 198, 135, 0.55);
+    background: radial-gradient(circle at 32% 24%, rgba(244, 222, 174, 0.28) 0%, rgba(201, 164, 92, 0.16) 48%, rgba(22, 19, 15, 0.72) 100%);
+    color: var(--gold-light);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 120ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .bgm-btn:hover {
+    border-color: rgba(244, 222, 174, 0.80);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.45), 0 0 14px rgba(230, 198, 135, 0.30), 0 4px 10px rgba(0, 0, 0, 0.35);
+  }
+  .bgm-btn:active { transform: scale(0.94); }
+  .bgm-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .bgm-btn .bgm-icon { display: block; pointer-events: none; }
+  .bgm-btn.is-muted {
+    border-color: rgba(230, 198, 135, 0.28);
+    background: rgba(22, 19, 15, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.10);
+  }
+  .bgm-btn.is-muted .bgm-icon { opacity: 0.72; }
+  @media (max-width: 380px) {
+    .topbar { padding: 10px 10px; gap: 8px; }
+    .brand-row { gap: 8px; }
+    .brand-name { font-size: 16px; }
+    .brand-sub { font-size: 11px; }
+    .topbar-actions { gap: 5px; }
+    .bgm-btn { width: 34px; height: 34px; font-size: 14px; }
+    .btn-ghost { min-height: 34px; padding: 0 10px; font-size: 12px; }
+  }
+
   /* Room Navigation */
   .room-nav {
     display: flex;
@@ -1412,6 +1462,7 @@
 </svg>
 <div class="bg-layer"></div>
 <div class="bg-vignette"></div>
+<audio id="lounge-bgm" src="bgm.mp3" loop preload="auto"></audio>
 
 <!-- 1. Atmospheric Entry Screen -->
 <section class="entry" id="entry-screen">
@@ -1465,7 +1516,10 @@
         <div class="brand-sub">이효정 · 라이프 보장 디렉터</div>
       </div>
     </div>
-    <button class="btn-ghost" id="btn-back-entry">첫 화면</button>
+    <div class="topbar-actions">
+      <button type="button" class="bgm-btn" id="bgm-toggle" aria-label="배경음악 끄기" aria-pressed="true" title="배경음악 끄기"><span class="bgm-icon" id="bgm-icon" aria-hidden="true">🔊</span></button>
+      <button class="btn-ghost" id="btn-back-entry">첫 화면</button>
+    </div>
   </header>
 
   <!-- Interactive 2D Cafe Lounge Map -->
@@ -1843,6 +1897,7 @@
   function openLounge(room) {
     entryScreen.classList.add("hidden");
     loungeScreen.classList.remove("hidden");
+    startBgm();
     onEnterLounge(room || "quiz");
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -1850,11 +1905,82 @@
   document.getElementById("btn-enter").addEventListener("click", () => openLounge("quiz"));
   document.getElementById("btn-enter-quiz").addEventListener("click", () => openLounge("quiz"));
   document.getElementById("btn-back-entry").addEventListener("click", () => {
+    stopBgmForEntry();
     onLeaveLounge();
     loungeScreen.classList.add("hidden");
     entryScreen.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "instant" });
   });
+
+  // Background music — calm piano BGM with a topbar toggle
+  const BGM_VOLUME = 0.38;
+  const BGM_MUTE_KEY = "oninsure_bgm_muted";
+  const bgmAudio = document.getElementById("lounge-bgm");
+  const bgmToggle = document.getElementById("bgm-toggle");
+  const bgmIcon = document.getElementById("bgm-icon");
+  let bgmMuted = false;
+  let bgmActive = false;
+  let bgmResumeOnShow = false;
+  try { bgmMuted = sessionStorage.getItem(BGM_MUTE_KEY) === "1"; } catch (e) {}
+  if (bgmAudio) {
+    bgmAudio.volume = BGM_VOLUME;
+    bgmAudio.loop = true;
+  }
+  function updateBgmUi() {
+    if (!bgmToggle) return;
+    const on = !bgmMuted;
+    bgmToggle.classList.toggle("is-muted", !on);
+    bgmToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    bgmToggle.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+    bgmToggle.title = on ? "배경음악 끄기" : "배경음악 켜기";
+    if (bgmIcon) bgmIcon.textContent = on ? "🔊" : "🔇";
+  }
+  function playBgm() {
+    if (!bgmAudio || bgmMuted) return;
+    try {
+      const p = bgmAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch (e) {}
+  }
+  function startBgm() {
+    bgmActive = true;
+    if (!bgmAudio || bgmMuted) return;
+    playBgm();
+  }
+  function stopBgmForEntry() {
+    bgmActive = false;
+    bgmResumeOnShow = false;
+    if (bgmAudio && !bgmAudio.paused) {
+      try { bgmAudio.pause(); } catch (e) {}
+    }
+  }
+  if (bgmToggle) {
+    bgmToggle.addEventListener("click", () => {
+      if (bgmMuted) {
+        bgmMuted = false;
+        try { sessionStorage.removeItem(BGM_MUTE_KEY); } catch (e) {}
+        if (bgmActive) playBgm();
+      } else {
+        bgmMuted = true;
+        try { sessionStorage.setItem(BGM_MUTE_KEY, "1"); } catch (e) {}
+        if (bgmAudio) { try { bgmAudio.pause(); } catch (e) {} }
+      }
+      updateBgmUi();
+    });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!bgmAudio || !bgmActive) return;
+    if (document.hidden) {
+      bgmResumeOnShow = !bgmAudio.paused && !bgmMuted;
+      if (!bgmAudio.paused) { try { bgmAudio.pause(); } catch (e) {} }
+    } else if (bgmResumeOnShow && !bgmMuted) {
+      bgmResumeOnShow = false;
+      playBgm();
+    } else {
+      bgmResumeOnShow = false;
+    }
+  });
+  updateBgmUi();
 
   // Room switching
   const roomTabs = document.querySelectorAll(".room-tab");
