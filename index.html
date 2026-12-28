@@ -806,10 +806,25 @@
     color: var(--ink);
   }
   .btn-soft:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+  .cta-note {
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
   .cta-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+    min-width: 0;
   }
   @media (min-width: 520px) {
     .cta-grid { grid-template-columns: 1.35fr 1fr; }
@@ -1644,9 +1659,12 @@
     </div>
     <div class="qna-more">
       <p class="qna-more-text">찾으시는 질문이 없다면 편하게 물어보세요.</p>
-      <div class="cta-grid">
-        <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">1분 무료 상담 신청하기</a>
-        <a class="btn btn-soft" href="tel:010-8543-8031">전화 연결 010-8543-8031</a>
+      <div class="cta-block">
+        <p class="cta-note">편한 시간과 연락처를 남겨 주시면 따뜻하게 연락드릴게요.</p>
+        <div class="cta-grid">
+          <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">☕ 커피 한잔 하실래요?</a>
+          <a class="btn btn-soft" href="tel:010-8543-8031">전화 연결 010-8543-8031</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1676,6 +1694,13 @@
     <div class="point-item">
       <div class="point-title">자주 여쭤보시는 질문</div>
       <div class="point-body">• 증권 사진만 찍어 보내도 중복 특약을 봐주시나요? → 네, 불필요한 특약과 빈틈만 딱 짚어 드려요.<br>• 꼭 새 보험에 가입해야 하나요? → 아니요, 기존 보장을 최대한 지키면서 효율을 높이는 방향을 먼저 찾습니다.</div>
+    </div>
+    <div class="cta-block">
+      <p class="cta-note">편한 시간과 연락처를 남겨 주시면 따뜻하게 연락드릴게요.</p>
+      <div class="cta-grid">
+        <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">☕ 커피 한잔 하실래요?</a>
+        <a class="btn btn-soft" href="tel:010-8543-8031">전화 연결 010-8543-8031</a>
+      </div>
     </div>
   </section>
 
@@ -1786,15 +1811,15 @@
         <strong style="color:#FFF7EB;">保 (지킬 보)</strong> · 소중한 사람과 삶을 지키고 보호한다는 마음으로 함께합니다.
       </div>
     </div>
-    <div class="cta-grid">
-      <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
-        1분 무료 상담 신청하기
-      </a>
-      <a class="btn btn-soft" href="tel:010-8543-8031">
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
-        010-8543-8031
-      </a>
+    <div class="cta-block">
+      <p class="cta-note">편한 시간과 연락처를 남겨 주시면 따뜻하게 연락드릴게요.</p>
+      <div class="cta-grid">
+        <a class="btn btn-seal" href="https://docs.google.com/forms/d/e/1FAIpQLSfeeTRJrDXYr8O77jHz0-GSAxi_Oq-mS8qaFwW3PkhbvqjFKw/viewform">☕ 커피 한잔 하실래요?</a>
+        <a class="btn btn-soft" href="tel:010-8543-8031">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          010-8543-8031
+        </a>
+      </div>
     </div>
     <div class="share-box">
       <div class="share-title">주변 분께도 알려주고 싶다면</div>
@@ -1997,7 +2022,7 @@
     if (QUESTIONS[3].options[answers[3]].tag !== "good") {
       points.push({ title: "가족 · 생활 변화에 맞춘 업데이트", body: "과거에 가입한 보험이 현재 가족 구성과 맞는지 한 표로 정리해 보면 빈틈이 한눈에 보입니다." });
     }
-    points.push({ title: "희망 방향: " + QUESTIONS[4].options[answers[4]].label, body: "아래 '1분 무료 상담 신청하기'로 연락처를 남겨 주시면 기존 보험 해지 없이 핵심만 차근차근 짚어 드릴게요." });
+    points.push({ title: "희망 방향: " + QUESTIONS[4].options[answers[4]].label, body: "아래 '☕ 커피 한잔 하실래요?' 버튼으로 연락처를 남겨 주시면 기존 보험 해지 없이 핵심만 차근차근 짚어 드릴게요." });
 
     const resPoints = document.getElementById("res-points");
     resPoints.innerHTML = "";
