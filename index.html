@@ -3701,7 +3701,9 @@
       const raw = localStorage.getItem(GB_PENDING_KEY);
       if (!raw) return null;
       const p = JSON.parse(raw);
-      if (p && typeof p.base === "number") return p;
+      if (p && typeof p.base === "number") {
+        return { base: p.base, add: typeof p.add === "number" && p.add > 0 ? p.add : 1 };
+      }
     } catch (e) {}
     return null;
   }
@@ -3718,10 +3720,11 @@
     let base = gbLiveCount !== null ? gbLiveCount : Math.max(GUESTBOOK.baseCount, gbStoredCount());
     const pending = gbReadPending();
     if (pending) {
-      if (gbLiveCount !== null && gbLiveCount > pending.base) {
+      const target = pending.base + pending.add;
+      if (gbLiveCount !== null && gbLiveCount >= target) {
         gbWritePending(null);
-      } else {
-        base += 1;
+      } else if (target > base) {
+        base = target;
       }
     }
     return base;
@@ -3821,8 +3824,13 @@
       gbSubmitting = false;
       if (gbSubmitBtn) { gbSubmitBtn.disabled = false; gbSubmitBtn.textContent = "✍️ 방명록 남기기"; }
       if (ok) {
-        const baseBefore = gbLiveCount !== null ? gbLiveCount : Math.max(GUESTBOOK.baseCount, gbStoredCount());
-        gbWritePending({ base: baseBefore });
+        const liveBase = gbLiveCount !== null ? gbLiveCount : Math.max(GUESTBOOK.baseCount, gbStoredCount());
+        const prevPending = gbReadPending();
+        if (prevPending && prevPending.base <= liveBase) {
+          gbWritePending({ base: prevPending.base, add: prevPending.add + 1 });
+        } else {
+          gbWritePending({ base: liveBase, add: 1 });
+        }
         renderGuestbookCount();
         if (gbForm) gbForm.classList.add("hidden");
         if (gbFallback) gbFallback.classList.add("hidden");
