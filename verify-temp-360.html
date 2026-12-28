@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>verify 360</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #141210; color: #ddd; font: 12px/1.4 monospace; }
+  .wrap { display: flex; flex-direction: column; align-items: center; }
+  #f1 { width: 360px; height: 800px; border: 0; display: block; background: #141210; }
+  #status { width: 360px; padding: 6px 4px; white-space: pre-wrap; word-break: break-all; }
+</style>
+<script>
+  try { localStorage.setItem("oninsure_character_v1", "fox"); } catch (e) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="f1" src="index.html?v=741b292" title="온인슈어 360px 미리보기"></iframe>
+  <div id="status">loading…</div>
+</div>
+<script>
+  var f = document.getElementById("f1");
+  function tick() {
+    try {
+      var d = f.contentDocument;
+      var de = d.documentElement;
+      var entryHidden = d.getElementById("entry-screen").classList.contains("hidden");
+      var loungeHidden = d.getElementById("lounge-screen").classList.contains("hidden");
+      var active = d.querySelector(".room-tab.active");
+      var sw = de.scrollWidth, cw = de.clientWidth;
+      var overflowEls = [];
+      if (entryHidden) {
+        d.querySelectorAll("#lounge-screen *").forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.width && r.right > cw + 0.5) overflowEls.push(el.tagName + "." + (el.className || el.id));
+        });
+      } else {
+        d.querySelectorAll("#entry-screen *").forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.width && r.right > cw + 0.5) overflowEls.push(el.tagName + "." + (el.className || el.id));
+        });
+      }
+      document.getElementById("status").textContent =
+        "cw=" + cw + " sw=" + sw + " ovf=" + (overflowEls.slice(0, 4).join(",") || "none") +
+        "\nentryHidden=" + entryHidden + " loungeHidden=" + loungeHidden + " active=" + (active ? active.textContent.trim() : "-") +
+        "\nchar=" + localStorage.getItem("oninsure_character_v1") +
+        " spotlight=" + d.querySelectorAll(".char-spotlight").length +
+        " badge=" + d.querySelectorAll(".char-pill").length +
+        " oldCards=" + d.querySelectorAll(".char-card,.char-grid,.char-switch").length;
+    } catch (e) {
+      document.getElementById("status").textContent = "err " + e.message;
+    }
+  }
+  setInterval(tick, 600);
+  tick();
+</script>
+</body>
+</html>
