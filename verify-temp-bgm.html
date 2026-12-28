@@ -19,9 +19,24 @@
 <script>
   (function(){
     var f = document.getElementById("f1");
+    var injected = false;
+    function inject(){
+      try {
+        var d = f.contentDocument;
+        if (!d || !d.head || !d.body) return;
+        if (!injected || !d.getElementById("__verify_hide_sb")) {
+          var s = d.createElement("style");
+          s.id = "__verify_hide_sb";
+          s.textContent = "::-webkit-scrollbar{display:none!important} html{scrollbar-width:none!important}";
+          d.head.appendChild(s);
+          injected = true;
+        }
+      } catch(e) {}
+    }
     function r(el){ if(!el) return "-"; var b=el.getBoundingClientRect(); return Math.round(b.left)+","+Math.round(b.top)+" "+Math.round(b.width)+"x"+Math.round(b.height)+" r"+Math.round(b.right); }
     function tick(){
       try {
+        inject();
         var d = f.contentDocument;
         var de = d.documentElement;
         var tb = d.querySelector(".topbar");
