@@ -1016,8 +1016,8 @@
     width: 100%;
     border-radius: 18px;
     overflow: hidden;
-    background: #EFE0C4;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    background: #1C1712;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(230, 198, 135, 0.22);
   }
   #lounge-map {
     display: block;
@@ -1453,10 +1453,10 @@
   </header>
 
   <!-- Interactive 2D Cafe Lounge Map -->
-  <section class="card map-card" aria-label="온실 보타닉 라운지 맵">
+  <section class="card map-card" aria-label="VIP 다크 골드 라운지 맵">
     <div class="map-head">
       <div class="map-head-text">
-        <div class="map-title">🌿 온실 보타닉 라운지 맵</div>
+        <div class="map-title">🥂 VIP 다크 골드 라운지 맵</div>
         <div class="map-sub"><span id="map-char-name">복슬양</span>과 함께 · 원하는 곳을 터치해 둘러보세요</div>
       </div>
       <div class="char-pill" id="char-badge" aria-label="2027 복슬양 동행 중">
@@ -1465,7 +1465,7 @@
       </div>
     </div>
     <div class="map-wrap" id="map-wrap">
-      <canvas id="lounge-map" width="720" height="540" role="img" aria-label="온실 보타닉 라운지 맵. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
+      <canvas id="lounge-map" width="720" height="540" role="img" aria-label="VIP 다크 골드 라운지 맵. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
     </div>
     <div class="map-cta" id="map-cta">
       <span class="map-cta-hint" id="map-cta-hint">공간에 가까이 가면 열 수 있어요</span>
@@ -2135,19 +2135,28 @@
     const BURGUNDY_LO = "#5F1D25";
 
     ctx.save();
+    if (opt.glow) {
+      // dark walnut floor: soft champagne backlight so the cream wool reads crisp
+      const lg = ctx.createRadialGradient(x, y - 14 * scale, 2 * scale, x, y - 14 * scale, 25 * scale);
+      lg.addColorStop(0, "rgba(255, 234, 190, 0.22)");
+      lg.addColorStop(0.55, "rgba(255, 224, 162, 0.10)");
+      lg.addColorStop(1, "rgba(255, 220, 150, 0)");
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.arc(x, y - 14 * scale, 25 * scale, 0, Math.PI * 2); ctx.fill();
+    }
     if (opt.strongShadow) {
-      // crisp contact shadow + soft halo so the cream wool reads clearly on the bright oak floor
+      // crisp contact shadow + soft halo (deep espresso so it reads on the dark walnut floor)
       ctx.save();
       ctx.translate(x, y + 1.3 * scale);
       ctx.scale(1, 0.34);
       const sg = ctx.createRadialGradient(0, 0, 6 * scale, 0, 0, 17 * scale);
-      sg.addColorStop(0, "rgba(88, 58, 30, 0.40)");
-      sg.addColorStop(0.55, "rgba(88, 58, 30, 0.20)");
-      sg.addColorStop(1, "rgba(88, 58, 30, 0)");
+      sg.addColorStop(0, "rgba(16, 10, 5, 0.52)");
+      sg.addColorStop(0.55, "rgba(16, 10, 5, 0.26)");
+      sg.addColorStop(1, "rgba(16, 10, 5, 0)");
       ctx.fillStyle = sg;
       ctx.beginPath(); ctx.arc(0, 0, 17 * scale, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = "rgba(62, 40, 20, 0.34)";
+      ctx.fillStyle = "rgba(10, 6, 3, 0.46)";
       ell(ctx, x, y + 1.0 * scale, 9.8 * scale, 2.5 * scale);
       ctx.fill();
     } else {
@@ -2347,1096 +2356,200 @@
     ctx.restore();
   }
 
-  /* ---------- 2D Café Lounge Map ---------- */
+  /* ---------- 🥂 VIP 다크 골드 일러스트 라운지 맵 ---------- */
   const LW = 360, LH = 270;
   const MAP_FONT = '700 14px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
   const CHAR_SCALE = 1.0;
   const WALK_SPEED = 104;
-  const SPAWN = { x: 178, y: 146 };
+  const SPAWN = { x: 282, y: 135 };
   const ZONES = [
-    { id: "quiz", room: "quiz", emoji: "📋", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [44, 22, 116, 68], labelY: 34.5, stand: { x: 102, y: 94 }, accent: "#D98A3E" },
-    { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [218, 22, 118, 68], labelY: 34.5, stand: { x: 277, y: 94 }, accent: "#6E9C8B" },
-    { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [246, 104, 94, 64], labelY: 115.5, stand: { x: 232, y: 140 }, accent: "#C96F4A" },
-    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [14, 174, 108, 66], labelY: 185.5, stand: { x: 88, y: 166 }, accent: "#C9A24B" },
-    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [141, 184, 108, 68], labelY: 194.5, stand: { x: 132, y: 178 }, accent: "#B8422B" },
-    { id: "fortune", room: "fortune", emoji: "🍀", label: "행운 운세", action: "오늘·신년 운세 열기", rect: [256, 174, 94, 66], labelY: 185.5, stand: { x: 302, y: 248 }, accent: "#5E9E6F" }
+    { id: "quiz", room: "quiz", emoji: "📋", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [112, 72, 56, 55], labelCX: 140, labelY: 44, stand: { x: 163, y: 131 } },
+    { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [223, 33, 90, 88], labelCX: 268, labelY: 24, stand: { x: 262, y: 118 } },
+    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [46, 79, 42, 44], labelCX: 67, labelY: 70, stand: { x: 142, y: 134 } },
+    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [174, 98, 80, 60], labelCX: 214, labelY: 87, stand: { x: 207, y: 146 } },
+    { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [80, 124, 129, 85], labelCX: 145, labelY: 215, stand: { x: 158, y: 195 } },
+    { id: "fortune", room: "fortune", emoji: "🍀", label: "행운 운세", action: "오늘·신년 운세 열기", rect: [246, 148, 58, 51], labelCX: 272, labelY: 213, stand: { x: 228, y: 186 } }
   ];
 
   const canvas = document.getElementById("lounge-map");
   const mainCtx = canvas.getContext("2d");
   const mapWrap = document.getElementById("map-wrap");
-  const bgCanvas = document.createElement("canvas");
   const player = { x: SPAWN.x, y: SPAWN.y, dir: 1, moving: false, phase: 0 };
-  let moveTarget = null;
+  let moveTarget = null;   // 지금 향하는 다음 지점 {x, y}
+  let walkQueue = [];      // 남은 경유지들
+  let walkDone = null;     // 최종 도착 콜백
+  let walkDest = null;     // 최종 목적지 (도착 링 표시용)
   let nearZoneId = null;
+  let hoverZoneId = null;
   let mapRunning = false;
   let mapRaf = null;
   let mapLastTs = 0;
   let mapTime = 0;
   let resizeRaf = 0;
 
-  function drawShield(ctx, cx, cy, s, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(cx - s, cy - s * 0.95);
-    ctx.lineTo(cx + s, cy - s * 0.95);
-    ctx.lineTo(cx + s, cy + s * 0.15);
-    ctx.quadraticCurveTo(cx + s * 0.95, cy + s * 0.85, cx, cy + s * 1.2);
-    ctx.quadraticCurveTo(cx - s * 0.95, cy + s * 0.85, cx - s, cy + s * 0.15);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.88)";
-    ctx.lineWidth = 1.0;
-    ctx.beginPath();
-    ctx.moveTo(cx - s * 0.42, cy + s * 0.05);
-    ctx.lineTo(cx - s * 0.08, cy + s * 0.42);
-    ctx.lineTo(cx + s * 0.45, cy - s * 0.3);
-    ctx.stroke();
-  }
+  /* VIP 라운지 일러스트 (vip_lounge_map.png · 4:3) */
+  const vipMapImg = new Image();
+  let vipMapReady = false;
+  vipMapImg.onload = () => { vipMapReady = true; if (mapRunning) renderScene(mapTime); };
+  vipMapImg.src = "vip_lounge_map.png";
 
-  /* ---------- 2D Botanic Tea Lounge Map (🌿 온실 보타닉 티 라운지) ---------- */
-  function softShadow(ctx, cx, cy, rx, ry, alpha) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(1, ry / rx);
-    const g = ctx.createRadialGradient(0, 0, rx * 0.30, 0, 0, rx);
-    g.addColorStop(0, "rgba(96, 68, 38, " + alpha + ")");
-    g.addColorStop(1, "rgba(96, 68, 38, 0)");
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  }
+  /* ---------- 걷기 경로: 가구 풋프린트를 피해 가는 가시성 그래프 ---------- */
+  const WALK_OBST = [
+    { k: "r", x: 112, y: 72, w: 56, h: 55 },                         // 1분 자가진단 월넛 데스크·체어
+    { k: "e", cx: 110.5, cy: 143, rx: 24, ry: 17 },                  // Q&A 암체어(위)
+    { k: "p", pts: [[127, 152], [153, 146], [181, 170], [154, 187]] }, // Q&A 낮은 티테이블
+    { k: "r", x: 78, y: 156, w: 75, h: 53 },                         // Q&A 체스터필드 소파
+    { k: "e", cx: 187, cy: 185, rx: 23, ry: 23 },                    // Q&A 암체어(아래)
+    { k: "e", cx: 219, cy: 115.5, rx: 27, ry: 13.5 },                // 팀장님 상담 테이블 상판
+    { k: "r", x: 211, y: 122, w: 21, h: 23 },                        // 상담 테이블 받침
+    { k: "e", cx: 193, cy: 117, rx: 19, ry: 21 },                    // 상담 체어(왼쪽)
+    { k: "e", cx: 241, cy: 141, rx: 19, ry: 17 },                    // 상담 체어(오른쪽)
+    { k: "p", pts: [[265, 152], [292, 155], [293, 186], [276, 197], [262, 184], [262, 164]] }, // 행운 운세 테이블
+    { k: "e", cx: 257, cy: 186, rx: 11.5, ry: 12.5 },                // 운세 스툴(왼쪽)
+    { k: "e", cx: 295, cy: 168, rx: 9.5, ry: 11.5 },                 // 운세 스툴(오른쪽)
+    { k: "p", pts: [[223, 0], [360, 0], [360, 122], [313, 122], [223, 90]] } // 4대 보장 책장
+  ];
+  const WALK_NODES = [
+    { x: 163, y: 131 }, { x: 262, y: 118 }, { x: 142, y: 134 }, { x: 158, y: 195 }, { x: 207, y: 146 }, { x: 228, y: 186 },
+    { x: 282, y: 135 }, { x: 264, y: 150 }, { x: 255, y: 167 }, { x: 220, y: 167 }, { x: 187, y: 143 }, { x: 170, y: 212 }, { x: 212, y: 212 }
+  ];
+  /* 클릭으로 걸어갈 수 있는 라운지 바닥 영역 (벽·배경 밖은 무시) */
+  const FLOOR_POLY = [[30, 143], [195, 100], [223, 90], [313, 122], [338, 172], [176, 247], [52, 180]];
+  const WALK_PAD = 1.2;
 
-  // Leaf: pointed oval growing from (x, y) along +x then rotated by rot.
-  function leaf(ctx, x, y, len, wid, rot, fill, vein) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(len * 0.45, -wid, len, 0);
-    ctx.quadraticCurveTo(len * 0.45, wid, 0, 0);
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    if (vein) {
-      ctx.strokeStyle = vein;
-      ctx.lineWidth = 0.45;
-      ctx.beginPath();
-      ctx.moveTo(len * 0.10, 0);
-      ctx.lineTo(len * 0.86, 0);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function drawPot(ctx, cx, baseY, topW, botW, h, body, rim, band) {
-    ctx.fillStyle = body;
-    ctx.beginPath();
-    ctx.moveTo(cx - topW / 2, baseY - h);
-    ctx.lineTo(cx + topW / 2, baseY - h);
-    ctx.lineTo(cx + botW / 2, baseY);
-    ctx.quadraticCurveTo(cx, baseY + 1.6, cx - botW / 2, baseY);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = rim;
-    rr(ctx, cx - topW / 2 - 1.6, baseY - h - 2.2, topW + 3.2, 3.8, 1.7); ctx.fill();
-    if (band) {
-      ctx.fillStyle = band;
-      ctx.fillRect(cx - (topW + botW) / 4 + 0.5, baseY - h * 0.55, (topW + botW) / 2 - 1, 2.2);
-    }
-  }
-
-  // Trailing pothos / ivy vine hanging down from (x0, y0)
-  function drawTrail(ctx, x0, y0, len, dir) {
-    ctx.save();
-    ctx.strokeStyle = "#6E9B63"; ctx.lineWidth = 1.0; ctx.lineCap = "round";
-    let x = x0, y = y0;
-    ctx.beginPath(); ctx.moveTo(x, y);
-    const pts = [];
-    const steps = Math.max(3, Math.round(len / 7));
-    for (let i = 1; i <= steps; i++) {
-      const ny = y0 + (len * i / steps);
-      const nx = x0 + dir * Math.sin(i * 1.15) * 2.2;
-      ctx.quadraticCurveTo(x, (y + ny) / 2, nx, ny);
-      pts.push([nx, ny]);
-      x = nx; y = ny;
-    }
-    ctx.stroke();
-    for (let i = 0; i < pts.length; i++) {
-      const p = pts[i];
-      const side = (i % 2 === 0) ? 1 : -1;
-      const rot = side > 0 ? 0.55 + dir * 0.12 : 2.6 - dir * 0.12;
-      leaf(ctx, p[0], p[1], 5.2, 2.1, rot, i % 2 ? "#6FA86F" : "#8CC08E", null);
-    }
-    leaf(ctx, x, y, 5.4, 2.2, 1.57, "#7FB985", null);
-    ctx.restore();
-  }
-
-  function drawHangingPot(ctx, cx, topY, potY, trailL, trailR) {
-    // ropes up to the glasshouse beam
-    ctx.strokeStyle = "#BE9764"; ctx.lineWidth = 1.0;
-    ctx.beginPath(); ctx.moveTo(cx - 5, topY); ctx.lineTo(cx - 6.6, potY); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx + 5, topY); ctx.lineTo(cx + 6.6, potY); ctx.stroke();
-    // trailing vines behind the pot
-    drawTrail(ctx, cx - 6.6, potY + 1.5, trailL, -1);
-    drawTrail(ctx, cx + 6.6, potY + 1.5, trailR, 1);
-    // pot
-    ctx.fillStyle = "#CF8158";
-    ctx.beginPath();
-    ctx.moveTo(cx - 7.2, potY);
-    ctx.lineTo(cx + 7.2, potY);
-    ctx.quadraticCurveTo(cx + 6.2, potY + 7.6, cx, potY + 8.8);
-    ctx.quadraticCurveTo(cx - 6.2, potY + 7.6, cx - 7.2, potY);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#E09A70";
-    rr(ctx, cx - 8.2, potY - 1.8, 16.4, 3.6, 1.6); ctx.fill();
-    ctx.strokeStyle = "rgba(150, 84, 48, 0.45)"; ctx.lineWidth = 0.5;
-    rr(ctx, cx - 8.2, potY - 1.8, 16.4, 3.6, 1.6); ctx.stroke();
-    // lush foliage spilling out of the pot
-    leaf(ctx, cx - 1.5, potY, 7.4, 2.9, -2.35, "#5E9A63", null);
-    leaf(ctx, cx + 1.5, potY, 7.6, 3.0, -0.78, "#7FB985", null);
-    leaf(ctx, cx, potY - 0.5, 7.0, 2.8, -1.57, "#4E8A5A", null);
-    leaf(ctx, cx - 4.5, potY + 0.6, 6.4, 2.6, -2.75, "#6FA86F", null);
-    leaf(ctx, cx + 4.5, potY + 0.6, 6.4, 2.6, -0.42, "#8CC08E", null);
-  }
-
-  function drawMonstera(ctx, cx, baseY, s) {
-    softShadow(ctx, cx, baseY + 1.5 * s, 16 * s, 4.6 * s, 0.24);
-    const potH = 12 * s;
-    const topY = baseY - potH - 2 * s;
-    ctx.strokeStyle = "#5B8E5C"; ctx.lineWidth = 1.5 * s; ctx.lineCap = "round";
-    const stems = [
-      [cx - 1 * s, topY, cx - 9 * s, topY - 14 * s],
-      [cx + 1 * s, topY, cx + 10 * s, topY - 15 * s],
-      [cx, topY, cx, topY - 20 * s],
-      [cx - 2 * s, topY, cx - 13 * s, topY - 5 * s],
-      [cx + 2 * s, topY, cx + 13 * s, topY - 5 * s]
-    ];
-    stems.forEach(st => {
-      ctx.beginPath(); ctx.moveTo(st[0], st[1]);
-      ctx.quadraticCurveTo((st[0] + st[2]) / 2 + (st[2] < cx ? -2 : 2) * s, (st[1] + st[3]) / 2, st[2], st[3]);
-      ctx.stroke();
-    });
-    leaf(ctx, cx - 9 * s, topY - 14 * s, 15 * s, 5.4 * s, -2.42, "#5E9A63", "rgba(214, 236, 206, 0.6)");
-    leaf(ctx, cx + 10 * s, topY - 15 * s, 15 * s, 5.4 * s, -0.72, "#6FA86F", "rgba(214, 236, 206, 0.6)");
-    leaf(ctx, cx, topY - 20 * s, 16 * s, 5.8 * s, -1.57, "#4E8A5A", "rgba(214, 236, 206, 0.55)");
-    leaf(ctx, cx - 13 * s, topY - 5 * s, 13 * s, 5.0 * s, -2.86, "#7FB985", "rgba(214, 236, 206, 0.55)");
-    leaf(ctx, cx + 13 * s, topY - 5 * s, 13 * s, 5.0 * s, -0.30, "#5E9A63", "rgba(214, 236, 206, 0.55)");
-    leaf(ctx, cx - 4 * s, topY - 2 * s, 12.5 * s, 4.6 * s, -2.05, "#69A26D", null);
-    leaf(ctx, cx + 4 * s, topY - 2 * s, 12.5 * s, 4.6 * s, -1.05, "#69A26D", null);
-    drawPot(ctx, cx, baseY, 17 * s, 12 * s, potH, "#C97B54", "#DD9770", "rgba(255, 238, 214, 0.55)");
-  }
-
-  function drawTallPlant(ctx, cx, baseY, s) {
-    softShadow(ctx, cx, baseY + 1.5 * s, 15 * s, 4.4 * s, 0.22);
-    const potH = 11 * s;
-    const topY = baseY - potH - 1.5 * s;
-    ctx.strokeStyle = "#8A6A45"; ctx.lineWidth = 2.0 * s; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(cx, topY + 2 * s);
-    ctx.quadraticCurveTo(cx - 1.5 * s, topY - 8 * s, cx + 0.5 * s, topY - 16 * s); ctx.stroke();
-    const lv = [
-      [cx + 0.5 * s, topY - 16 * s, 17 * s, 5.2 * s, -1.78, "#4E8A5A"],
-      [cx + 0.5 * s, topY - 15 * s, 18 * s, 5.4 * s, -1.18, "#5E9A63"],
-      [cx + 0.5 * s, topY - 14 * s, 15 * s, 4.9 * s, -2.34, "#6FA86F"],
-      [cx + 0.5 * s, topY - 13 * s, 16 * s, 5.1 * s, -0.76, "#69A26D"],
-      [cx, topY - 6 * s, 14 * s, 4.6 * s, -2.66, "#7FB985"],
-      [cx, topY - 5 * s, 14 * s, 4.6 * s, -0.50, "#5E9A63"]
-    ];
-    lv.forEach(l => leaf(ctx, l[0], l[1], l[2], l[3], l[4], l[5], "rgba(220, 240, 212, 0.5)"));
-    drawPot(ctx, cx, baseY, 14 * s, 10 * s, potH, "#EFE3CA", "#F8F0DF", "rgba(143, 176, 140, 0.65)");
-  }
-
-  function drawSnakePlant(ctx, cx, baseY, s) {
-    softShadow(ctx, cx, baseY + 1 * s, 11 * s, 3.2 * s, 0.22);
-    const potH = 9 * s;
-    const topY = baseY - potH - 1 * s;
-    const blades = [
-      [-4.5, 15, 2.5, -1.86, "#4E8A5A"], [-2, 20, 2.7, -1.70, "#5E9A63"],
-      [0.8, 22.5, 2.9, -1.54, "#4E8A5A"], [3.6, 18, 2.6, -1.36, "#69A26D"],
-      [5.4, 13, 2.3, -1.20, "#7FB985"], [-6, 11, 2.2, -2.02, "#69A26D"]
-    ];
-    blades.forEach(b => leaf(ctx, cx + b[0] * s, topY + 1, b[1] * s, b[2] * s, b[3], b[4], "rgba(214, 238, 200, 0.55)"));
-    drawPot(ctx, cx, baseY, 12 * s, 9 * s, potH, "#DDBE92", "#F0D6AC", "rgba(143, 176, 140, 0.55)");
-  }
-
-  function drawHerbPot(ctx, cx, baseY, s) {
-    softShadow(ctx, cx, baseY + 1 * s, 10 * s, 3 * s, 0.20);
-    const potH = 8 * s;
-    const topY = baseY - potH - 1 * s;
-    const dots = [
-      [-5, -4, 3.6, 2.3, -2.5, "#5E9A63"], [4.5, -5, 3.8, 2.4, -0.7, "#6FA86F"],
-      [0, -9.5, 4.2, 2.5, -1.57, "#4E8A5A"], [-1.5, -3, 3.4, 2.1, -2.1, "#7FB985"],
-      [2.2, -2, 3.4, 2.1, -1.0, "#69A26D"], [6.5, -1, 3.0, 1.9, -0.35, "#7FB985"],
-      [-6.5, -0.5, 3.0, 1.9, -2.8, "#69A26D"], [0.5, -13.5, 3.4, 2.1, -1.35, "#6FA86F"]
-    ];
-    dots.forEach(d => leaf(ctx, cx + d[0] * s, topY + (d[1] + 2) * s, d[2] * s, d[3] * s, d[4], d[5], null));
-    drawPot(ctx, cx, baseY, 11 * s, 8.5 * s, potH, "#D99B74", "#EBB893", null);
-  }
-
-  /* ---------- Sunlit oak plank floor ---------- */
-  function drawFloor(ctx) {
-    const plankH = 14;
-    for (let row = 0; row * plankH < LH; row++) {
-      const y = row * plankH;
-      ctx.fillStyle = row % 2 === 0 ? "#EFE0C4" : "#E4D1B0";
-      ctx.fillRect(0, y, LW, plankH);
-      // plank-to-plank tone variation
-      const off = (row * 37) % 72;
-      for (let x = -off; x < LW; x += 86) {
-        const t = ((row * 7 + Math.round(x / 86)) % 5 + 5) % 5;
-        ctx.fillStyle = t === 0 ? "rgba(255, 250, 234, 0.26)" : t === 1 ? "rgba(190, 152, 100, 0.10)" : t === 2 ? "rgba(255, 250, 236, 0.14)" : "rgba(180, 140, 90, 0.05)";
-        ctx.fillRect(x + 1, y + 0.7, 84, plankH - 1.4);
+  function walkPointBlocked(x, y, pad) {
+    for (let n = 0; n < WALK_OBST.length; n++) {
+      const o = WALK_OBST[n];
+      if (o.k === "r") {
+        if (x >= o.x - pad && x <= o.x + o.w + pad && y >= o.y - pad && y <= o.y + o.h + pad) return true;
+      } else if (o.k === "e") {
+        const ex = (x - o.cx) / (o.rx + pad), ey = (y - o.cy) / (o.ry + pad);
+        if (ex * ex + ey * ey <= 1) return true;
+      } else {
+        const pts = o.pts;
+        let inside = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+          if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+        }
+        if (inside) return true;
+        if (pad > 0) {
+          for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+            const x1 = pts[j][0], y1 = pts[j][1], x2 = pts[i][0], y2 = pts[i][1];
+            const dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy || 1;
+            const tt = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / L2));
+            const qx = x - (x1 + tt * dx), qy = y - (y1 + tt * dy);
+            if (qx * qx + qy * qy <= pad * pad) return true;
+          }
+        }
       }
     }
-    // horizontal seams
-    ctx.strokeStyle = "rgba(156, 116, 70, 0.30)"; ctx.lineWidth = 0.7;
-    for (let row = 0; row <= Math.ceil(LH / plankH); row++) {
-      const y = row * plankH + 0.4;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LW, y); ctx.stroke();
+    return false;
+  }
+  function segBlocked(a, b, pad) {
+    const d = Math.hypot(b.x - a.x, b.y - a.y);
+    const steps = Math.max(2, Math.ceil(d / 1.5));
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      if (walkPointBlocked(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, pad)) return true;
     }
-    // soft highlight under each seam
-    ctx.strokeStyle = "rgba(255, 250, 236, 0.35)"; ctx.lineWidth = 0.6;
-    for (let row = 1; row * plankH < LH; row++) {
-      const y = row * plankH + 1.2;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(LW, y); ctx.stroke();
+    return false;
+  }
+  function pointInPoly(pts, x, y) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
     }
-    // staggered vertical joints + gentle grain strokes
-    for (let row = 0; row * plankH < LH; row++) {
-      const y = row * plankH;
-      const off = (row % 2) * 36 + ((row * 53) % 43);
-      ctx.strokeStyle = "rgba(156, 116, 70, 0.26)"; ctx.lineWidth = 0.7;
-      ctx.beginPath();
-      for (let x = off; x < LW; x += 86) { ctx.moveTo(x, y); ctx.lineTo(x, y + plankH); }
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(168, 126, 78, 0.16)"; ctx.lineWidth = 0.6;
-      const gy = y + plankH * 0.52;
-      const gx = (row * 97) % 150;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.quadraticCurveTo(gx + 20, gy - 1.4, gx + 44, gy); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(gx + 96, gy + 2.6); ctx.quadraticCurveTo(gx + 116, gy + 1.4, gx + 136, gy + 2.6); ctx.stroke();
+    return inside;
+  }
+  let walkAdj = null;
+  function getWalkAdj() {
+    if (walkAdj) return walkAdj;
+    walkAdj = WALK_NODES.map(() => new Array(WALK_NODES.length).fill(false));
+    for (let i = 0; i < WALK_NODES.length; i++) {
+      for (let j = i + 1; j < WALK_NODES.length; j++) {
+        const ok = !segBlocked(WALK_NODES[i], WALK_NODES[j], WALK_PAD);
+        walkAdj[i][j] = walkAdj[j][i] = ok;
+      }
     }
-    // gentle warm vignette
-    const vg = ctx.createRadialGradient(178, 130, 90, 178, 130, 250);
-    vg.addColorStop(0, "rgba(255, 250, 232, 0.16)");
-    vg.addColorStop(0.75, "rgba(255, 246, 220, 0.02)");
-    vg.addColorStop(1, "rgba(120, 84, 46, 0.13)");
-    ctx.fillStyle = vg;
+    return walkAdj;
+  }
+  /* 현재 위치 → 목표 지점까지 가구를 피하는 경로 (출발점 제외한 경유지 배열) */
+  function findRoute(sx, sy, gx, gy) {
+    const start = { x: sx, y: sy }, goal = { x: gx, y: gy };
+    if (Math.hypot(gx - sx, gy - sy) < 2.5 || !segBlocked(start, goal, WALK_PAD)) return [goal];
+    const adj = getWalkAdj();
+    const N = WALK_NODES.length;
+    const dist = new Array(N).fill(Infinity), prev = new Array(N).fill(-1), used = new Array(N).fill(false);
+    for (let i = 0; i < N; i++) {
+      if (!segBlocked(start, WALK_NODES[i], WALK_PAD)) dist[i] = Math.hypot(WALK_NODES[i].x - sx, WALK_NODES[i].y - sy);
+    }
+    for (let n = 0; n < N; n++) {
+      let u = -1, best = Infinity;
+      for (let i = 0; i < N; i++) if (!used[i] && dist[i] < best) { best = dist[i]; u = i; }
+      if (u < 0) break;
+      used[u] = true;
+      for (let v = 0; v < N; v++) {
+        if (used[v] || !adj[u][v]) continue;
+        const nd = dist[u] + Math.hypot(WALK_NODES[u].x - WALK_NODES[v].x, WALK_NODES[u].y - WALK_NODES[v].y);
+        if (nd < dist[v] - 1e-9) { dist[v] = nd; prev[v] = u; }
+      }
+    }
+    let bi = -1, bl = Infinity;
+    for (let i = 0; i < N; i++) {
+      if (dist[i] === Infinity || segBlocked(WALK_NODES[i], goal, WALK_PAD)) continue;
+      const L = dist[i] + Math.hypot(WALK_NODES[i].x - gx, WALK_NODES[i].y - gy);
+      if (L < bl) { bl = L; bi = i; }
+    }
+    if (bi < 0) return [goal];
+    const rev = [];
+    for (let c = bi; c >= 0; c = prev[c]) rev.push({ x: WALK_NODES[c].x, y: WALK_NODES[c].y });
+    rev.reverse();
+    // 직선으로 지나갈 수 있는 경유지는 건너뛰어 부드럽게
+    const all = [start].concat(rev, [goal]);
+    const out = [];
+    let i = 0;
+    while (i < all.length - 1) {
+      let j = all.length - 1;
+      while (j > i + 1 && segBlocked(all[i], all[j], WALK_PAD)) j--;
+      out.push(all[j]);
+      i = j;
+    }
+    return out;
+  }
+
+  /* ---------- 맵 위 라벨 알약 계산 (measureText) ---------- */
+  function pillBox(ctx, z) {
+    ctx.font = MAP_FONT;
+    const text = z.emoji + " " + z.label;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 18, ph = 21;
+    return { x: z.labelCX - pw / 2, y: z.labelY - ph / 2, w: pw, h: ph, text: text };
+  }
+  function zoneAtPoint(ctx, lx, ly) {
+    for (const z of ZONES) {
+      const p = pillBox(ctx, z);
+      if (lx >= p.x && lx <= p.x + p.w && ly >= p.y && ly <= p.y + p.h) return z;
+    }
+    for (const z of ZONES) {
+      const r = z.rect;
+      if (lx >= r[0] && lx <= r[0] + r[2] && ly >= r[1] && ly <= r[1] + r[3]) return z;
+    }
+    return null;
+  }
+
+  /* ---------- 장면 그리기 ---------- */
+  function drawFallback(ctx) {
+    ctx.fillStyle = "#1C1712";
     ctx.fillRect(0, 0, LW, LH);
-  }
-
-  /* ---------- Conservatory glasshouse walls & windows ---------- */
-  function drawGlasshouseWalls(ctx) {
-    // ---- top wall: glasshouse windows looking out to a garden ----
-    const sky = ctx.createLinearGradient(0, 3, 0, 19);
-    sky.addColorStop(0, "#C9E5EA");
-    sky.addColorStop(0.55, "#E0EFE0");
-    sky.addColorStop(1, "#EDF4DA");
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 3, LW, 16);
     ctx.save();
-    ctx.beginPath(); ctx.rect(0, 3, LW, 16); ctx.clip();
-    const blobs = [
-      [16, 16, 15, 7, 0.55, "#B6D2A8"], [50, 18, 17, 8, 0.50, "#A6C89A"],
-      [86, 15, 13, 7, 0.50, "#BCD6AE"], [118, 18, 15, 8, 0.50, "#A9CB9D"],
-      [150, 16, 12, 6, 0.45, "#B6D2A8"], [182, 18, 15, 8, 0.50, "#A6C89A"],
-      [218, 15, 13, 7, 0.50, "#BCD6AE"], [250, 18, 16, 8, 0.50, "#A9CB9D"],
-      [286, 16, 13, 6, 0.45, "#B6D2A8"], [318, 18, 15, 8, 0.50, "#A6C89A"],
-      [346, 15, 12, 7, 0.50, "#BCD6AE"]
-    ];
-    blobs.forEach(b => {
-      ctx.globalAlpha = b[4]; ctx.fillStyle = b[5];
-      ell(ctx, b[0], b[1], b[2], b[3]); ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = "rgba(255, 255, 252, 0.6)";
-    [[30, 10.5, 1.3], [102, 11.5, 1.0], [166, 9.5, 1.1], [230, 11.5, 1.0], [298, 10.5, 1.1]].forEach(p => {
-      ell(ctx, p[0], p[1], p[2], 0.95); ctx.fill();
-    });
-    // faint glass reflections
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.5)"; ctx.lineWidth = 1.2;
-    [[60, 4, 70, 17], [200, 4, 210, 17], [270, 4, 280, 17]].forEach(l => {
-      ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(l[2], l[3]); ctx.stroke();
-    });
-    ctx.restore();
-    // vertical wooden mullions
-    ctx.strokeStyle = "#CBA06B"; ctx.lineWidth = 2.8;
-    for (let x = 0; x <= LW; x += 36) {
-      ctx.beginPath(); ctx.moveTo(x, 2); ctx.lineTo(x, 19); ctx.stroke();
-    }
-    ctx.strokeStyle = "rgba(240, 214, 170, 0.75)"; ctx.lineWidth = 0.8;
-    for (let x = 1.4; x <= LW; x += 36) {
-      ctx.beginPath(); ctx.moveTo(x, 3); ctx.lineTo(x, 18); ctx.stroke();
-    }
-    // horizontal transom
-    ctx.strokeStyle = "rgba(188, 146, 96, 0.8)"; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(0, 10.6); ctx.lineTo(LW, 10.6); ctx.stroke();
-    // top beam + sill
-    ctx.fillStyle = "#C69A63"; ctx.fillRect(0, 0, LW, 3);
-    ctx.fillStyle = "#E6C495"; ctx.fillRect(0, 0, LW, 1.1);
-    ctx.fillStyle = "#DBB782"; ctx.fillRect(0, 18.6, LW, 3.2);
-    ctx.fillStyle = "#F3DBB0"; ctx.fillRect(0, 18.6, LW, 0.9);
-    ctx.fillStyle = "rgba(110, 76, 42, 0.20)"; ctx.fillRect(0, 21.8, LW, 2.0);
-
-    // ---- left wall: tall panes + oak wainscot ----
-    ctx.fillStyle = "#D9B684"; ctx.fillRect(0, 20, 11, 241);
-    const pane = ctx.createLinearGradient(0, 22, 0, 172);
-    pane.addColorStop(0, "#CBE6EB"); pane.addColorStop(0.5, "#E5F2E1"); pane.addColorStop(1, "#F7F0CA");
-    ctx.fillStyle = pane; ctx.fillRect(2, 22, 7, 148);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(2, 22, 7, 148); ctx.clip();
-    ctx.fillStyle = "rgba(166, 200, 154, 0.62)";
-    [42, 80, 116, 154].forEach((y, i) => { ell(ctx, 5.5 + (i % 2 ? 0.8 : -0.5), y, 5.4, 14); ctx.fill(); });
-    ctx.fillStyle = "rgba(255, 252, 240, 0.55)";
-    [60, 98, 134, 164].forEach((y, i) => { ell(ctx, 4 + (i % 2) * 3, y, 1.4, 1.0); ctx.fill(); });
-    ctx.restore();
-    ctx.strokeStyle = "#C79C67"; ctx.lineWidth = 1.5;
-    [22, 59, 96, 133, 172].forEach(y => { ctx.beginPath(); ctx.moveTo(1.5, y); ctx.lineTo(9.5, y); ctx.stroke(); });
-    ctx.strokeStyle = "#B48855"; ctx.lineWidth = 1.0;
-    ctx.beginPath(); ctx.moveTo(9.4, 22); ctx.lineTo(9.4, 172); ctx.stroke();
-    ctx.fillStyle = "#F2D8AE"; rr(ctx, 0, 171.5, 13, 4.2, 1.8); ctx.fill();
-    ctx.fillStyle = "rgba(110, 76, 42, 0.20)"; rr(ctx, 2, 175.6, 11, 2.4, 1.2); ctx.fill();
-    ctx.fillStyle = "#E4CB9F"; ctx.fillRect(0, 178, 11, 81);
-    ctx.strokeStyle = "rgba(160, 120, 72, 0.35)"; ctx.lineWidth = 0.8;
-    [200, 220, 240].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(11, y); ctx.stroke(); });
-
-    // ---- right wall: tall panes + oak wainscot ----
-    ctx.fillStyle = "#D9B684"; ctx.fillRect(LW - 11, 20, 11, 241);
-    ctx.fillStyle = pane; ctx.fillRect(LW - 9, 22, 7, 148);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(LW - 9, 22, 7, 148); ctx.clip();
-    ctx.fillStyle = "rgba(166, 200, 154, 0.62)";
-    [42, 80, 116, 154].forEach((y, i) => { ell(ctx, LW - 5.5 + (i % 2 ? 0.8 : -0.5), y, 5.4, 14); ctx.fill(); });
-    ctx.fillStyle = "rgba(255, 252, 240, 0.55)";
-    [60, 98, 134, 164].forEach((y, i) => { ell(ctx, LW - 4 - (i % 2) * 3, y, 1.4, 1.0); ctx.fill(); });
-    ctx.restore();
-    ctx.strokeStyle = "#C79C67"; ctx.lineWidth = 1.5;
-    [22, 59, 96, 133, 172].forEach(y => { ctx.beginPath(); ctx.moveTo(LW - 9.5, y); ctx.lineTo(LW - 1.5, y); ctx.stroke(); });
-    ctx.strokeStyle = "#B48855"; ctx.lineWidth = 1.0;
-    ctx.beginPath(); ctx.moveTo(LW - 9.4, 22); ctx.lineTo(LW - 9.4, 172); ctx.stroke();
-    ctx.fillStyle = "#F2D8AE"; rr(ctx, LW - 13, 171.5, 13, 4.2, 1.8); ctx.fill();
-    ctx.fillStyle = "rgba(110, 76, 42, 0.20)"; rr(ctx, LW - 13, 175.6, 11, 2.4, 1.2); ctx.fill();
-    ctx.fillStyle = "#E4CB9F"; ctx.fillRect(LW - 11, 178, 11, 81);
-    ctx.strokeStyle = "rgba(160, 120, 72, 0.35)"; ctx.lineWidth = 0.8;
-    [200, 220, 240].forEach(y => { ctx.beginPath(); ctx.moveTo(LW - 11, y); ctx.lineTo(LW, y); ctx.stroke(); });
-
-    // ---- bottom baseboard ----
-    const bb = ctx.createLinearGradient(0, 259, 0, 270);
-    bb.addColorStop(0, "#E8CFA4"); bb.addColorStop(1, "#C79E6A");
-    ctx.fillStyle = bb; ctx.fillRect(0, 259, LW, 11);
-    ctx.fillStyle = "#F5DEB6"; ctx.fillRect(0, 259, LW, 1.2);
-    ctx.fillStyle = "rgba(110, 76, 42, 0.18)"; ctx.fillRect(0, 256.5, LW, 2.6);
-
-    // ---- soft wall shadows falling onto the oak floor ----
-    const ts = ctx.createLinearGradient(0, 22, 0, 32);
-    ts.addColorStop(0, "rgba(110, 76, 42, 0.15)"); ts.addColorStop(1, "rgba(110, 76, 42, 0)");
-    ctx.fillStyle = ts; ctx.fillRect(9, 22, LW - 18, 10);
-    const ls = ctx.createLinearGradient(11, 0, 22, 0);
-    ls.addColorStop(0, "rgba(110, 76, 42, 0.14)"); ls.addColorStop(1, "rgba(110, 76, 42, 0)");
-    ctx.fillStyle = ls; ctx.fillRect(11, 22, 11, 235);
-    const rs = ctx.createLinearGradient(LW - 11, 0, LW - 22, 0);
-    rs.addColorStop(0, "rgba(110, 76, 42, 0.14)"); rs.addColorStop(1, "rgba(110, 76, 42, 0)");
-    ctx.fillStyle = rs; ctx.fillRect(LW - 22, 22, 11, 235);
-  }
-
-  /* ---------- Warm diagonal sunbeams from the glasshouse roof ---------- */
-  function drawSunlight(ctx, k) {
-    ctx.save();
-    const halo = ctx.createRadialGradient(58, 16, 4, 58, 16, 190);
-    halo.addColorStop(0, "rgba(255, 250, 222, " + (0.55 * k).toFixed(3) + ")");
-    halo.addColorStop(0.55, "rgba(255, 248, 214, " + (0.20 * k).toFixed(3) + ")");
-    halo.addColorStop(1, "rgba(255, 248, 214, 0)");
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, 0, LW, LH);
-    const shaft = (x1, x2, x3, x4, a) => {
-      const g = ctx.createLinearGradient(x1, 22, (x3 + x4) / 2, 262);
-      g.addColorStop(0, "rgba(255, 251, 228, " + (a * k).toFixed(3) + ")");
-      g.addColorStop(0.55, "rgba(255, 249, 220, " + (a * 0.5 * k).toFixed(3) + ")");
-      g.addColorStop(1, "rgba(255, 249, 220, 0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(x1, 22); ctx.lineTo(x2, 22); ctx.lineTo(x4, 262); ctx.lineTo(x3, 262);
-      ctx.closePath(); ctx.fill();
-    };
-    shaft(40, 78, 128, 224, 0.30);
-    shaft(96, 126, 202, 282, 0.22);
-    shaft(156, 178, 288, 346, 0.16);
-    // light spilling in from the left-hand panes
-    const side = ctx.createLinearGradient(11, 0, 120, 0);
-    side.addColorStop(0, "rgba(255, 250, 226, " + (0.36 * k).toFixed(3) + ")");
-    side.addColorStop(1, "rgba(255, 250, 226, 0)");
-    ctx.fillStyle = side;
-    ctx.beginPath();
-    ctx.moveTo(11, 62); ctx.lineTo(11, 168); ctx.lineTo(108, 232); ctx.lineTo(74, 110);
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
-  }
-
-  /* ---------- Cream braided round rug ---------- */
-  function drawRug(ctx) {
-    const cx = 178, cy = 143;
-    softShadow(ctx, cx + 1.5, cy + 3, 68, 48, 0.26);
-    ctx.save();
-    ctx.translate(cx, cy);
-    const rings = [
-      [62, 43, "#E6D7BC"], [57.5, 39.6, "#F6EFDF"], [53, 36.2, "#E9DBC1"], [48.5, 32.8, "#F5EDDC"],
-      [44, 29.4, "#E8D9BF"], [39.5, 26, "#F4EBDA"], [35, 22.6, "#E7D8BE"], [30.5, 19.2, "#F2E9D7"],
-      [26, 15.8, "#E9DAC1"], [21.5, 12.4, "#F6EFE0"], [16, 9, "#EFE3CC"]
-    ];
-    rings.forEach(r => { ctx.fillStyle = r[2]; ell(ctx, 0, 0.6, r[0], r[1]); ctx.fill(); });
-    // braided rope rings
-    ctx.lineCap = "round";
-    for (let i = 1; i < rings.length; i++) {
-      ctx.strokeStyle = i % 2 ? "rgba(176, 146, 106, 0.42)" : "rgba(206, 182, 146, 0.55)";
-      ctx.lineWidth = 1.5;
-      ctx.setLineDash([3.4, 2.6]);
-      ctx.lineDashOffset = i * 1.7;
-      ell(ctx, 0, 0.6, (rings[i][0] + rings[i - 1][0]) / 2, (rings[i][1] + rings[i - 1][1]) / 2);
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    // warm lower shade + soft upper-left sunlight
-    const sh = ctx.createLinearGradient(-40, -32, 44, 44);
-    sh.addColorStop(0, "rgba(255, 252, 242, 0.32)");
-    sh.addColorStop(0.55, "rgba(255, 252, 242, 0)");
-    sh.addColorStop(1, "rgba(140, 108, 70, 0.16)");
-    ctx.fillStyle = sh;
-    ell(ctx, 0, 0.6, 62, 43); ctx.fill();
-    // subtle sage leaf sprig in the middle of the rug
-    ctx.globalAlpha = 0.5;
-    leaf(ctx, -1, 3, 9, 3.0, -2.5, "#8FB08C", null);
-    leaf(ctx, 1, 3, 9, 3.0, -0.64, "#8FB08C", null);
-    leaf(ctx, 0, 3, 8, 2.6, -1.57, "#9DBFA0", null);
-    ctx.globalAlpha = 1;
-    ctx.restore();
-  }
-
-  /* ---------- Zone 1: 📋 1분 자가진단 — warm oak checkup desk ---------- */
-  function drawZoneQuiz(ctx) {
-    softShadow(ctx, 102, 81, 36, 8, 0.24);
-    // front apron
-    ctx.fillStyle = "#C2925C";
-    rr(ctx, 77, 60, 50, 18, 3.5); ctx.fill();
-    ctx.strokeStyle = "#A2723E"; ctx.lineWidth = 0.9;
-    rr(ctx, 77, 60, 50, 18, 3.5); ctx.stroke();
-    // drawer + knob
-    ctx.strokeStyle = "rgba(120, 82, 44, 0.55)"; ctx.lineWidth = 0.8;
-    rr(ctx, 87, 65, 30, 8.4, 2); ctx.stroke();
-    ctx.fillStyle = "#E8BE74"; ell(ctx, 102, 69.2, 1.6, 1.6); ctx.fill();
-    ctx.strokeStyle = "rgba(150, 108, 60, 0.7)"; ctx.lineWidth = 0.5;
-    ell(ctx, 102, 69.2, 1.6, 1.6); ctx.stroke();
-    // feet
-    ctx.fillStyle = "#A97A46";
-    rr(ctx, 78, 77, 4.5, 4.5, 1.4); ctx.fill();
-    rr(ctx, 121.5, 77, 4.5, 4.5, 1.4); ctx.fill();
-    // table top
-    const top = ctx.createLinearGradient(0, 48, 0, 64);
-    top.addColorStop(0, "#F7E6C2"); top.addColorStop(1, "#E8CEA0");
-    ctx.fillStyle = top;
-    rr(ctx, 72, 48, 60, 16, 5); ctx.fill();
-    ctx.strokeStyle = "#B0804A"; ctx.lineWidth = 1.0;
-    rr(ctx, 72, 48, 60, 16, 5); ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 250, 232, 0.7)"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(76, 50.2); ctx.lineTo(128, 50.2); ctx.stroke();
-    ctx.strokeStyle = "rgba(170, 128, 76, 0.28)"; ctx.lineWidth = 0.6;
-    ctx.beginPath(); ctx.moveTo(80, 58.5); ctx.quadraticCurveTo(96, 57.4, 112, 58.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(100, 61.5); ctx.quadraticCurveTo(114, 60.6, 126, 61.5); ctx.stroke();
-
-    // checklist clipboard
-    ctx.save();
-    ctx.translate(90, 55.5); ctx.rotate(-0.10);
-    ctx.fillStyle = "rgba(90, 60, 30, 0.16)";
-    rr(ctx, -7.6, -6.4, 16.6, 15.4, 2); ctx.fill();
-    ctx.fillStyle = "#FFFEFA";
-    rr(ctx, -8.2, -7.4, 16.4, 15.2, 2); ctx.fill();
-    ctx.strokeStyle = "#C9B594"; ctx.lineWidth = 0.7;
-    rr(ctx, -8.2, -7.4, 16.4, 15.2, 2); ctx.stroke();
-    ctx.fillStyle = "#B98C58";
-    rr(ctx, -3.6, -9.4, 7.2, 3.8, 1.3); ctx.fill();
-    ctx.strokeStyle = "#5DA271"; ctx.lineWidth = 0.95;
-    ctx.beginPath(); ctx.moveTo(-5.6, -2.6); ctx.lineTo(-4.4, -1.4); ctx.lineTo(-2.4, -4.0); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-5.6, 2.2); ctx.lineTo(-4.4, 3.4); ctx.lineTo(-2.4, 0.8); ctx.stroke();
-    ctx.strokeStyle = "#BFAF96"; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.moveTo(-0.9, -2.8); ctx.lineTo(5.8, -2.8); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-0.9, 0.0); ctx.lineTo(5.8, 0.0); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-0.9, 2.2); ctx.lineTo(5.8, 2.2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-5.6, 5.6); ctx.lineTo(5.8, 5.6); ctx.stroke();
-    ctx.restore();
-
-    // sage-green pen
-    ctx.save();
-    ctx.translate(109, 57); ctx.rotate(0.62);
-    ctx.fillStyle = "rgba(90, 60, 30, 0.14)";
-    rr(ctx, -0.6, -6.2, 2.4, 12.4, 1); ctx.fill();
-    ctx.fillStyle = "#6E9C8B";
-    rr(ctx, -1.3, -6.6, 2.6, 11.4, 1.0); ctx.fill();
-    ctx.fillStyle = "#C9A24B";
-    rr(ctx, -1.3, -7.8, 2.6, 2.0, 0.8); ctx.fill();
-    ctx.fillStyle = "#F2DDB8";
-    tri(ctx, -1.3, 4.8, 1.3, 4.8, 0, 7.6); ctx.fill();
-    ctx.fillStyle = "#5B4433";
-    tri(ctx, -0.45, 6.5, 0.45, 6.5, 0, 7.6); ctx.fill();
-    ctx.restore();
-
-    // herbal teacup
-    const cx = 120.5, ty = 57.4;
-    ctx.fillStyle = "rgba(90, 60, 30, 0.16)"; ell(ctx, cx, ty + 4.7, 5.6, 1.6); ctx.fill();
-    ctx.fillStyle = "#F6F1E4"; ell(ctx, cx, ty + 4.4, 5.2, 1.5); ctx.fill();
-    ctx.strokeStyle = "#D3C4A6"; ctx.lineWidth = 0.4; ell(ctx, cx, ty + 4.4, 5.2, 1.5); ctx.stroke();
-    ctx.fillStyle = "#FCF8EE";
-    rr(ctx, cx - 3.5, ty - 2.4, 7, 6.4, 2.0); ctx.fill();
-    ctx.strokeStyle = "#CFC0A2"; ctx.lineWidth = 0.45;
-    rr(ctx, cx - 3.5, ty - 2.4, 7, 6.4, 2.0); ctx.stroke();
-    ctx.strokeStyle = "#CFC0A2"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.arc(cx + 4.1, ty + 0.6, 1.7, -Math.PI * 0.5, Math.PI * 0.55); ctx.stroke();
-    ctx.fillStyle = "#8FB08C";
-    rr(ctx, cx - 3.5, ty + 0.2, 7, 1.3, 0.6); ctx.fill();
-    ctx.fillStyle = "#A9C58C";
-    ell(ctx, cx, ty - 2.0, 3.0, 0.95); ctx.fill();
-    leaf(ctx, cx - 4.6, ty + 3.8, 3.4, 1.5, -2.5, "#7FB985", null);
-  }
-
-  /* ---------- Zone 2: 🏛️ 4대 보장 — botanical wooden bookshelf ---------- */
-  function drawZonePillars(ctx) {
-    softShadow(ctx, 277, 95, 42, 7, 0.24);
-    // cabinet body
-    ctx.fillStyle = "#C99B64";
-    rr(ctx, 240, 52, 74, 42, 3.5); ctx.fill();
-    ctx.strokeStyle = "#9C7040"; ctx.lineWidth = 1.1;
-    rr(ctx, 240, 52, 74, 42, 3.5); ctx.stroke();
-    // shelf cavities
-    const s1 = ctx.createLinearGradient(0, 55.5, 0, 71);
-    s1.addColorStop(0, "#D9B988"); s1.addColorStop(1, "#EBD3AA");
-    ctx.fillStyle = s1; rr(ctx, 244.5, 55.5, 65, 15.5, 1.5); ctx.fill();
-    ctx.fillStyle = "#E3C698"; rr(ctx, 244.5, 73.5, 65, 16, 1.5); ctx.fill();
-    // inner shadows
-    ctx.fillStyle = "rgba(110, 76, 42, 0.16)";
-    ctx.fillRect(245.5, 56, 63, 2.6); ctx.fillRect(245.5, 74, 63, 2.4);
-    // middle plank + base
-    ctx.fillStyle = "#B88652";
-    rr(ctx, 243.5, 70.2, 67, 3.4, 1); ctx.fill();
-    rr(ctx, 240, 89, 74, 5, 1.5); ctx.fill();
-    ctx.fillStyle = "#D9B27E"; ctx.fillRect(243.5, 70.2, 67, 1.0);
-
-    // top shelf: four cover-pillar books with shield marks
-    const cols = ["#6E9C8B", "#C96F4A", "#5B8DB8", "#D9A441"];
-    cols.forEach((col, i) => {
-      const bx = 250 + i * 13.6;
-      const bh = 12.2 + (i % 2) * 1.4;
-      const by = 69.6 - bh;
-      ctx.fillStyle = col;
-      rr(ctx, bx, by, 10.6, bh, 1.3); ctx.fill();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
-      rr(ctx, bx + 1.2, by + 1.2, 8.2, 1.1, 0.5); ctx.fill();
-      drawShield(ctx, bx + 5.3, by + 6.9, 3.1, "rgba(255, 251, 240, 0.92)");
-    });
-    // leaning botanical book at the right end
-    ctx.save();
-    ctx.translate(309.5, 69.4); ctx.rotate(0.16);
-    ctx.fillStyle = "#B58BC2"; rr(ctx, -4.6, -11.4, 9.2, 11.4, 1.2); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.3)"; rr(ctx, -3.4, -10.3, 6.8, 1.0, 0.5); ctx.fill();
-    ctx.restore();
-
-    // bottom shelf: colourful insurance binders
-    const binds = ["#D98A3E", "#7EA88F", "#C96F4A", "#E5B976", "#8FA9C9"];
-    binds.forEach((col, i) => {
-      const bx = 249.5 + i * 9.3;
-      const bh = 11.6 + ((i * 2) % 3) * 0.9;
-      const by = 89 - bh;
-      ctx.fillStyle = col;
-      rr(ctx, bx, by, 7.8, bh, 1.2); ctx.fill();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.68)";
-      rr(ctx, bx + 1.1, by + 1.6, 5.6, 1.8, 0.7); ctx.fill();
-    });
-    // small woven basket on the right of the lower shelf
-    ctx.fillStyle = "#D9B37C";
-    rr(ctx, 296.8, 80.5, 12.5, 8.5, 2); ctx.fill();
-    ctx.strokeStyle = "rgba(150, 108, 60, 0.55)"; ctx.lineWidth = 0.6;
-    ctx.beginPath(); ctx.moveTo(297.6, 83.4); ctx.lineTo(308.5, 83.4); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(297.6, 86.2); ctx.lineTo(308.5, 86.2); ctx.stroke();
-    ctx.fillStyle = "#E8C898"; rr(ctx, 296, 78.8, 14, 2.6, 1.2); ctx.fill();
-
-    // small trailing plant on top of the bookshelf
-    ctx.fillStyle = "#CF8158";
-    ctx.beginPath();
-    ctx.moveTo(306.5, 46.4); ctx.lineTo(315.5, 46.4);
-    ctx.lineTo(314.2, 52.4); ctx.lineTo(307.8, 52.4);
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#E2A078"; rr(ctx, 305.4, 44.6, 11.2, 2.8, 1.2); ctx.fill();
-    leaf(ctx, 308, 46.4, 6.6, 2.5, -2.3, "#5E9A63", null);
-    leaf(ctx, 313, 46.4, 7.2, 2.7, -0.85, "#7FB985", null);
-    leaf(ctx, 311, 45.8, 6.0, 2.4, -1.5, "#6FA86F", null);
-    leaf(ctx, 316, 46.8, 6.8, 2.6, -0.35, "#8CC08E", null);
-    drawTrail(ctx, 315.6, 51.0, 22, 1);
-    drawTrail(ctx, 314.4, 46.2, 30, 1);
-  }
-
-  /* ---------- Zone 3: 💬 보험 Q&A — rattan armchair & tea table ---------- */
-  function drawZoneQna(ctx) {
-    // round oak side table with a sage teapot
-    softShadow(ctx, 261, 155.5, 13, 3.4, 0.22);
-    ctx.fillStyle = "#B98B56";
-    rr(ctx, 259.3, 141.5, 3.4, 10.5, 1.4); ctx.fill();
-    ctx.fillStyle = "#C99B64"; ell(ctx, 261, 152.4, 6.4, 2.1); ctx.fill();
-    ctx.strokeStyle = "#A2723E"; ctx.lineWidth = 0.6; ell(ctx, 261, 152.4, 6.4, 2.1); ctx.stroke();
-    const tt = ctx.createLinearGradient(0, 134, 0, 145);
-    tt.addColorStop(0, "#F7E6C2"); tt.addColorStop(1, "#E5C898");
-    ctx.fillStyle = tt; ell(ctx, 261, 140.2, 11.4, 4.8); ctx.fill();
-    ctx.strokeStyle = "#A9793F"; ctx.lineWidth = 0.9; ell(ctx, 261, 140.2, 11.4, 4.8); ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 250, 232, 0.75)"; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.ellipse(261, 140.2, 9.2, 3.6, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-    // teapot (sage ceramic)
-    softShadow(ctx, 260.6, 138.4, 7, 1.8, 0.20);
-    ctx.fillStyle = "#93B596";
-    ell(ctx, 260.4, 135.4, 5.2, 4.3); ctx.fill();
-    ctx.strokeStyle = "#6E9274"; ctx.lineWidth = 0.55;
-    ell(ctx, 260.4, 135.4, 5.2, 4.3); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(265.4, 136.2); ctx.quadraticCurveTo(268.4, 135.2, 268.6, 132.6);
-    ctx.lineTo(267.2, 132.4); ctx.quadraticCurveTo(266.8, 134.2, 264.6, 134.8);
-    ctx.closePath(); ctx.fillStyle = "#93B596"; ctx.fill();
-    ctx.strokeStyle = "#7DA081"; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.arc(255.2, 135.2, 2.4, Math.PI * 0.55, Math.PI * 1.55); ctx.stroke();
-    ctx.fillStyle = "#A9C4A0"; ell(ctx, 260.4, 131.5, 3.0, 1.2); ctx.fill();
-    ctx.fillStyle = "#E5C98F"; ell(ctx, 260.4, 130.2, 1.0, 1.0); ctx.fill();
-    // tiny cup beside the teapot
-    ctx.fillStyle = "#FCF8EE"; rr(ctx, 269.6, 137.4, 4.4, 3.4, 1.2); ctx.fill();
-    ctx.strokeStyle = "#CFC0A2"; ctx.lineWidth = 0.4; rr(ctx, 269.6, 137.4, 4.4, 3.4, 1.2); ctx.stroke();
-    ctx.fillStyle = "#A9C58C"; ell(ctx, 271.8, 137.8, 1.7, 0.6); ctx.fill();
-
-    // rattan armchair
-    softShadow(ctx, 305, 162.5, 28, 5.4, 0.24);
-    ctx.fillStyle = "#D9A868";
-    rr(ctx, 285, 128, 40, 25, 12); ctx.fill();
-    ctx.strokeStyle = "#A9753C"; ctx.lineWidth = 0.9;
-    rr(ctx, 285, 128, 40, 25, 12); ctx.stroke();
-    // woven rattan texture on the backrest
-    ctx.save();
-    rr(ctx, 285, 128, 40, 25, 12); ctx.clip();
-    ctx.strokeStyle = "rgba(160, 112, 56, 0.42)"; ctx.lineWidth = 0.7;
-    for (let i = -6; i < 26; i += 4.4) {
-      ctx.beginPath(); ctx.moveTo(283 + i, 128); ctx.lineTo(293 + i, 153); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(297 + i, 128); ctx.lineTo(287 + i, 153); ctx.stroke();
-    }
-    ctx.strokeStyle = "rgba(255, 238, 202, 0.55)"; ctx.lineWidth = 2.2;
-    rr(ctx, 286.2, 129.2, 37.6, 22.6, 11); ctx.stroke();
-    ctx.restore();
-    // cream back cushion + sage pillow
-    ctx.fillStyle = "#F6ECD6";
-    rr(ctx, 290, 131.4, 30, 15.5, 6); ctx.fill();
-    ctx.strokeStyle = "rgba(170, 140, 96, 0.5)"; ctx.lineWidth = 0.7;
-    rr(ctx, 290, 131.4, 30, 15.5, 6); ctx.stroke();
-    ctx.save(); ctx.translate(304, 140); ctx.rotate(-0.08);
-    ctx.fillStyle = "#A9C4A0";
-    rr(ctx, -7.4, -5.2, 14.8, 10.4, 3.4); ctx.fill();
-    ctx.strokeStyle = "rgba(94, 130, 96, 0.55)"; ctx.lineWidth = 0.6;
-    rr(ctx, -7.4, -5.2, 14.8, 10.4, 3.4); ctx.stroke();
-    ctx.restore();
-    // seat cushion
-    ctx.fillStyle = "#F8EFDC";
-    rr(ctx, 286.5, 145.4, 37, 10.5, 4.4); ctx.fill();
-    ctx.strokeStyle = "rgba(170, 140, 96, 0.5)"; ctx.lineWidth = 0.7;
-    rr(ctx, 286.5, 145.4, 37, 10.5, 4.4); ctx.stroke();
-    // armrests
-    ctx.fillStyle = "#C79257";
-    rr(ctx, 281, 137.5, 8.4, 22, 4.2); ctx.fill();
-    rr(ctx, 320.6, 137.5, 8.4, 22, 4.2); ctx.fill();
-    ctx.strokeStyle = "#A06C38"; ctx.lineWidth = 0.8;
-    rr(ctx, 281, 137.5, 8.4, 22, 4.2); ctx.stroke();
-    rr(ctx, 320.6, 137.5, 8.4, 22, 4.2); ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 238, 202, 0.6)"; ctx.lineWidth = 1.0;
-    ctx.beginPath(); ctx.moveTo(282.6, 139.4); ctx.lineTo(287.6, 139.4); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(322.2, 139.4); ctx.lineTo(327.2, 139.4); ctx.stroke();
-    // front rail + legs
-    ctx.fillStyle = "#C28C52";
-    rr(ctx, 286, 154.4, 38, 4.6, 2); ctx.fill();
-    ctx.strokeStyle = "#A06C38"; ctx.lineWidth = 0.7;
-    rr(ctx, 286, 154.4, 38, 4.6, 2); ctx.stroke();
-    ctx.fillStyle = "#A9753C";
-    rr(ctx, 285.6, 158.2, 4.0, 4.6, 1.4); ctx.fill();
-    rr(ctx, 320.4, 158.2, 4.0, 4.6, 1.4); ctx.fill();
-  }
-
-  /* ---------- Zone 4: 🕊️ 오늘의 한마디 — light oak easel board ---------- */
-  function drawZoneWisdom(ctx) {
-    softShadow(ctx, 66, 241, 30, 4.6, 0.22);
-    // easel legs
-    ctx.strokeStyle = "#B0804A"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(48, 226); ctx.lineTo(39.5, 241.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(84, 226); ctx.lineTo(92.5, 241.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(66, 230); ctx.lineTo(66, 239.5); ctx.stroke();
-    // cross bar / tray
-    ctx.strokeStyle = "#C99B64"; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(44, 233.4); ctx.lineTo(88, 233.4); ctx.stroke();
-    // board frame (light oak)
-    ctx.fillStyle = "#E6C795";
-    rr(ctx, 37, 197, 58, 34, 5); ctx.fill();
-    ctx.strokeStyle = "#B0804A"; ctx.lineWidth = 1.2;
-    rr(ctx, 37, 197, 58, 34, 5); ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 246, 222, 0.75)"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(41, 199.2); ctx.lineTo(91, 199.2); ctx.stroke();
-    // paper
-    ctx.fillStyle = "#FFFCF3";
-    rr(ctx, 40.6, 200.6, 50.8, 26.8, 2.6); ctx.fill();
-    ctx.strokeStyle = "rgba(190, 160, 116, 0.6)"; ctx.lineWidth = 0.6;
-    rr(ctx, 40.6, 200.6, 50.8, 26.8, 2.6); ctx.stroke();
-
-    // leaf motif at the top-right corner of the board
-    ctx.strokeStyle = "#7FA883"; ctx.lineWidth = 1.0; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(86.2, 209.6); ctx.quadraticCurveTo(83, 205.6, 78.6, 204.2); ctx.stroke();
-    leaf(ctx, 86.4, 209.4, 5.2, 2.3, -0.72, "#8CC08E", null);
-    leaf(ctx, 82.4, 206.2, 4.8, 2.1, -1.42, "#6FA86F", null);
-    leaf(ctx, 88.4, 205.4, 4.4, 2.0, -0.15, "#79AE80", null);
-    leaf(ctx, 78.4, 204.2, 4.2, 1.9, -2.45, "#A9C4A0", null);
-
-    // soft quote glyph + writing lines
-    ctx.fillStyle = "#E2B86A";
-    ctx.font = '700 11px Hahmlet, Georgia, serif';
-    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-    ctx.fillText("“", 42.5, 209.6);
-    ctx.strokeStyle = "rgba(120, 92, 60, 0.52)"; ctx.lineWidth = 1.5; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(54, 205.6); ctx.lineTo(74, 205.6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(44, 212.2); ctx.lineTo(84, 212.2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(44, 218.4); ctx.lineTo(72, 218.4); ctx.stroke();
-  }
-
-  /* ---------- Zone 5: ☕ 팀장님 상담석 — warm wood tea-bar counter ---------- */
-  function drawZoneAsk(ctx) {
-    softShadow(ctx, 195, 252.5, 42, 5.4, 0.24);
-
-    // 이효정 팀장 avatar behind the counter
-    ctx.fillStyle = "#3B2A22";
-    ell(ctx, 202.6, 210.6, 2.7, 2.5); ctx.fill();
-    ell(ctx, 195, 212.4, 6.4, 5.6); ctx.fill();
-    ctx.fillStyle = "#F1CDB2";
-    rr(ctx, 192.4, 218.4, 5.2, 6.5, 2.2); ctx.fill();
-    ctx.fillStyle = "#B8422B";
-    rr(ctx, 181, 220.4, 28, 12, 6.5); ctx.fill();
-    ctx.fillStyle = "#FFF8EC";
-    tri(ctx, 190.6, 220.4, 195, 228.4, 199.4, 220.4); ctx.fill();
-    ctx.fillStyle = "#E5B976";
-    ell(ctx, 202.2, 223.8, 1.35, 1.35); ctx.fill();
-    ctx.fillStyle = "#F8DCC5";
-    ell(ctx, 195, 214, 5.2, 4.9); ctx.fill();
-    ctx.fillStyle = "#3B2A22";
-    ctx.beginPath();
-    ctx.moveTo(189.6, 213.4);
-    ctx.quadraticCurveTo(191.2, 207.6, 194.8, 209.6);
-    ctx.quadraticCurveTo(198.4, 207.4, 200.4, 213.2);
-    ctx.quadraticCurveTo(197.2, 211.4, 194.9, 211.8);
-    ctx.quadraticCurveTo(192.4, 211.2, 189.6, 213.4);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#3B2A22"; ctx.lineWidth = 0.65;
-    ctx.beginPath(); ctx.arc(192.9, 214.4, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
-    ctx.beginPath(); ctx.arc(197.1, 214.4, 0.95, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
-    ctx.fillStyle = "#E5B976";
-    ell(ctx, 190.0, 216.4, 0.55, 0.55); ctx.fill();
-    ell(ctx, 200.0, 216.4, 0.55, 0.55); ctx.fill();
-    ctx.fillStyle = "rgba(240, 140, 120, 0.42)";
-    ell(ctx, 191.4, 216.7, 1.0, 0.6); ctx.fill();
-    ell(ctx, 198.6, 216.7, 1.0, 0.6); ctx.fill();
-    ctx.strokeStyle = "#8A4B3A"; ctx.lineWidth = 0.55;
-    ctx.beginPath(); ctx.arc(195, 216.3, 1.15, Math.PI * 0.18, Math.PI * 0.82); ctx.stroke();
-
-    // warm oak tea-bar counter
-    const ct = ctx.createLinearGradient(0, 226, 0, 238);
-    ct.addColorStop(0, "#F6E2BC"); ct.addColorStop(1, "#E3BC88");
-    ctx.fillStyle = ct;
-    rr(ctx, 156, 226.5, 78, 11.5, 4); ctx.fill();
-    ctx.strokeStyle = "#A9713F"; ctx.lineWidth = 0.9;
-    rr(ctx, 156, 226.5, 78, 11.5, 4); ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 250, 232, 0.7)"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(160, 228.6); ctx.lineTo(230, 228.6); ctx.stroke();
-    const cf = ctx.createLinearGradient(0, 237, 0, 251);
-    cf.addColorStop(0, "#C99B62"); cf.addColorStop(1, "#B0804A");
-    ctx.fillStyle = cf;
-    rr(ctx, 159, 236.4, 72, 13.6, 2.4); ctx.fill();
-    ctx.strokeStyle = "#94683A"; ctx.lineWidth = 0.8;
-    rr(ctx, 159, 236.4, 72, 13.6, 2.4); ctx.stroke();
-    ctx.strokeStyle = "rgba(120, 82, 44, 0.4)"; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.moveTo(181, 239.4); ctx.lineTo(181, 249); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(209, 239.4); ctx.lineTo(209, 249); ctx.stroke();
-    ctx.strokeStyle = "rgba(238, 206, 146, 0.85)"; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(161.5, 238.2); ctx.lineTo(228.5, 238.2); ctx.stroke();
-    // 保 plaque
-    ctx.fillStyle = "#B8422B";
-    rr(ctx, 190.5, 240.4, 9, 8.6, 1.6); ctx.fill();
-    ctx.fillStyle = "#FFF3DC";
-    ctx.font = '700 6px Hahmlet, serif';
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("保", 195, 245.0);
-    // feet
-    ctx.fillStyle = "#A2723E";
-    rr(ctx, 161, 250, 5.5, 3.2, 1.2); ctx.fill();
-    rr(ctx, 223.5, 250, 5.5, 3.2, 1.2); ctx.fill();
-
-    // two herbal teacups on the counter
-    [173, 217].forEach(cx => {
-      ctx.fillStyle = "rgba(90, 60, 30, 0.16)";
-      ell(ctx, cx, 232.6, 5.4, 1.5); ctx.fill();
-      ctx.fillStyle = "#F6F1E4";
-      ell(ctx, cx, 232.4, 5.0, 1.45); ctx.fill();
-      ctx.strokeStyle = "#D3C4A6"; ctx.lineWidth = 0.4;
-      ell(ctx, cx, 232.4, 5.0, 1.45); ctx.stroke();
-      ctx.fillStyle = "#FCF8EE";
-      rr(ctx, cx - 3.3, 227.4, 6.6, 5.0, 1.6); ctx.fill();
-      ctx.strokeStyle = "#CFC0A2"; ctx.lineWidth = 0.4;
-      rr(ctx, cx - 3.3, 227.4, 6.6, 5.0, 1.6); ctx.stroke();
-      ctx.strokeStyle = "#CFC0A2"; ctx.lineWidth = 0.75;
-      ctx.beginPath(); ctx.arc(cx + 3.7, 229.8, 1.5, -Math.PI * 0.5, Math.PI * 0.55); ctx.stroke();
-      ctx.fillStyle = "#8FB08C";
-      rr(ctx, cx - 3.3, 230.0, 6.6, 1.15, 0.5); ctx.fill();
-      ctx.fillStyle = "#A9C58C";
-      ell(ctx, cx, 227.9, 2.75, 0.85); ctx.fill();
-    });
-
-    // small vase with a fresh sprig at the right end of the counter
-    ctx.fillStyle = "#EFE3CC";
-    rr(ctx, 226.6, 218.8, 3.8, 8.4, 1.5); ctx.fill();
-    ctx.strokeStyle = "#C9B693"; ctx.lineWidth = 0.4;
-    rr(ctx, 226.6, 218.8, 3.8, 8.4, 1.5); ctx.stroke();
-    leaf(ctx, 228.5, 219, 6.4, 2.5, -1.85, "#6FA86F", null);
-    leaf(ctx, 228.5, 219, 6.8, 2.6, -1.15, "#8CC08E", null);
-    leaf(ctx, 228.5, 219, 5.4, 2.2, -1.52, "#5E9A63", null);
-  }
-
-  /* ---------- Zone 6: 🍀 행운 운세 — sage & lavender fortune table ---------- */
-  function drawZoneFortune(ctx) {
-    softShadow(ctx, 304, 241, 32, 5.6, 0.24);
-
-    // four-leaf clover pot (left of the table)
-    softShadow(ctx, 266, 238.8, 9, 2.4, 0.20);
-    drawPot(ctx, 266, 238.8, 13, 10, 9.4, "#C97B54", "#E09A70", null);
-    ctx.strokeStyle = "#4E8C60"; ctx.lineWidth = 1.1; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(266, 228.4); ctx.lineTo(266, 216.8); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(266, 228); ctx.lineTo(262.2, 221.6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(266, 228); ctx.lineTo(270.0, 222.4); ctx.stroke();
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(d => {
-      ctx.fillStyle = "#5E9E6F";
-      ell(ctx, 266 + d[0] * 1.9, 213.4 + d[1] * 1.9, 2.5, 2.5); ctx.fill();
-    });
-    ctx.fillStyle = "#9AD0A6";
-    ell(ctx, 266, 213.4, 1.1, 1.1); ctx.fill();
-    ctx.fillStyle = "#7DB98A";
-    ell(ctx, 262.0, 219.0, 2.1, 1.4, -0.55); ctx.fill();
-    ell(ctx, 270.0, 219.8, 2.1, 1.4, 0.55); ctx.fill();
-
-    // round botanical fortune table: sage cloth + lavender hem
-    const cloth = ctx.createLinearGradient(0, 216, 0, 244);
-    cloth.addColorStop(0, "#B9CEAF"); cloth.addColorStop(0.55, "#A7C29E"); cloth.addColorStop(1, "#8FAE8C");
-    ctx.fillStyle = cloth;
-    ctx.beginPath();
-    ctx.moveTo(279, 219.5);
-    ctx.lineTo(279, 232.5);
-    ctx.quadraticCurveTo(304, 247.5, 329, 232.5);
-    ctx.lineTo(329, 219.5);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#7E9E7C"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(279, 232.5); ctx.quadraticCurveTo(304, 247.5, 329, 232.5); ctx.stroke();
-    ctx.strokeStyle = "#C3B4DE"; ctx.lineWidth = 1.7;
-    ctx.beginPath(); ctx.moveTo(280.4, 230.6); ctx.quadraticCurveTo(304, 244.4, 327.6, 230.6); ctx.stroke();
-    ctx.strokeStyle = "rgba(238, 212, 150, 0.9)"; ctx.lineWidth = 0.9;
-    ctx.beginPath(); ctx.moveTo(281.2, 227.4); ctx.quadraticCurveTo(304, 240.6, 326.8, 227.4); ctx.stroke();
-    ctx.strokeStyle = "rgba(230, 244, 224, 0.4)"; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(287, 231); ctx.lineTo(287, 236.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(321, 231); ctx.lineTo(321, 236.5); ctx.stroke();
-
-    // table top
-    ctx.fillStyle = "#F1E7D2";
-    ell(ctx, 304, 219.5, 25, 9.8); ctx.fill();
-    ctx.strokeStyle = "#7E9E7C"; ctx.lineWidth = 1.4;
-    ell(ctx, 304, 219.5, 25, 9.8); ctx.stroke();
-    ctx.strokeStyle = "rgba(195, 180, 222, 0.95)"; ctx.lineWidth = 1.0;
-    ell(ctx, 304, 219.5, 21.2, 8.0); ctx.stroke();
-    ctx.strokeStyle = "rgba(230, 198, 135, 0.9)"; ctx.lineWidth = 0.8;
-    ell(ctx, 304, 219.5, 17.6, 6.4); ctx.stroke();
-
-    // lavender bottle on the left of the table
-    ctx.fillStyle = "#E7DFF2";
-    rr(ctx, 284.2, 205.4, 4.4, 8.0, 1.6); ctx.fill();
-    ctx.strokeStyle = "#BDB0D4"; ctx.lineWidth = 0.4;
-    rr(ctx, 284.2, 205.4, 4.4, 8.0, 1.6); ctx.stroke();
-    ctx.strokeStyle = "#7FA883"; ctx.lineWidth = 0.8;
-    ctx.beginPath(); ctx.moveTo(286.4, 205.8); ctx.lineTo(284.8, 200.2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(286.4, 205.8); ctx.lineTo(288.0, 200.6); ctx.stroke();
-    ctx.fillStyle = "#A793CC";
-    ell(ctx, 284.8, 199.8, 1.5, 2.1, -0.4); ctx.fill();
-    ell(ctx, 288.1, 200.4, 1.4, 2.0, 0.35); ctx.fill();
-    ell(ctx, 286.2, 197.8, 1.25, 1.8, 0); ctx.fill();
-
-    // tarot cards on the table
-    ctx.save();
-    ctx.translate(316.5, 217.2); ctx.rotate(-0.16);
-    ctx.fillStyle = "rgba(80, 60, 40, 0.14)"; rr(ctx, -4.2, -5.6, 9.2, 12.6, 1.6); ctx.fill();
-    ctx.fillStyle = "#FFFBF0"; rr(ctx, -4.6, -6.4, 9.2, 12.8, 1.6); ctx.fill();
-    ctx.strokeStyle = "#C9A24B"; ctx.lineWidth = 0.7;
-    rr(ctx, -4.6, -6.4, 9.2, 12.8, 1.6); ctx.stroke();
-    leaf(ctx, -0.2, 2.6, 5.0, 1.9, -1.5, "#7FB985", null);
-    ctx.fillStyle = "#D98A3E"; ell(ctx, 0, -2.2, 1.5, 1.5); ctx.fill();
-    ctx.restore();
-    ctx.save();
-    ctx.translate(325.6, 220.4); ctx.rotate(0.14);
-    ctx.fillStyle = "rgba(80, 60, 40, 0.14)"; rr(ctx, -4.2, -5.6, 9.2, 12.6, 1.6); ctx.fill();
-    ctx.fillStyle = "#FFFBF0"; rr(ctx, -4.6, -6.4, 9.2, 12.8, 1.6); ctx.fill();
-    ctx.strokeStyle = "#C9A24B"; ctx.lineWidth = 0.7;
-    rr(ctx, -4.6, -6.4, 9.2, 12.8, 1.6); ctx.stroke();
-    ctx.fillStyle = "#A793CC";
-    ctx.beginPath(); ctx.moveTo(0, -3.4); ctx.lineTo(2.4, 0); ctx.lineTo(0, 3.4); ctx.lineTo(-2.4, 0); ctx.closePath(); ctx.fill();
-    ctx.restore();
-
-    // glowing crystal ball
-    const bx = 295.5, by = 202.4;
-    const glow = ctx.createRadialGradient(bx, by, 2, bx, by, 18);
-    glow.addColorStop(0, "rgba(206, 244, 238, 0.62)");
-    glow.addColorStop(0.55, "rgba(188, 236, 226, 0.25)");
-    glow.addColorStop(1, "rgba(188, 236, 226, 0)");
-    ctx.fillStyle = glow;
-    ell(ctx, bx, by, 18, 17); ctx.fill();
-    ctx.fillStyle = "#D9B45E";
-    ell(ctx, bx, by + 6.8, 6.3, 2.4); ctx.fill();
-    ctx.strokeStyle = "#B08A45"; ctx.lineWidth = 0.5;
-    ell(ctx, bx, by + 6.8, 6.3, 2.4); ctx.stroke();
-    ctx.fillStyle = "#C39A45";
-    rr(ctx, bx - 2.4, by + 4.4, 4.8, 3.4, 1.2); ctx.fill();
-    const ball = ctx.createRadialGradient(bx - 2.5, by - 2.6, 1.0, bx, by, 7.2);
-    ball.addColorStop(0, "#FFFFFF");
-    ball.addColorStop(0.42, "#CFF3EC");
-    ball.addColorStop(1, "#6BA8AE");
-    ctx.fillStyle = ball;
-    ell(ctx, bx, by, 7.2, 7.2); ctx.fill();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.8)"; ctx.lineWidth = 0.7;
-    ell(ctx, bx, by, 7.2, 7.2); ctx.stroke();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-    ell(ctx, bx - 2.5, by - 2.6, 1.8, 1.05, -0.6); ctx.fill();
-    // sparkles
-    ctx.fillStyle = "#F7DE9B";
-    const drawSpark = (sx, sy, sz) => {
-      ctx.beginPath();
-      ctx.moveTo(sx, sy - sz);
-      ctx.lineTo(sx + sz * 0.3, sy - sz * 0.3);
-      ctx.lineTo(sx + sz, sy);
-      ctx.lineTo(sx + sz * 0.3, sy + sz * 0.3);
-      ctx.lineTo(sx, sy + sz);
-      ctx.lineTo(sx - sz * 0.3, sy + sz * 0.3);
-      ctx.lineTo(sx - sz, sy);
-      ctx.lineTo(sx - sz * 0.3, sy - sz * 0.3);
-      ctx.closePath(); ctx.fill();
-    };
-    drawSpark(283.4, 207.4, 2.0);
-    drawSpark(307.4, 198.6, 1.9);
-    drawSpark(311.6, 208.4, 1.4);
-  }
-
-  function drawScene(ctx) {
-    // 1. Sunlit oak plank floor
-    drawFloor(ctx);
-
-    // 2. Conservatory glasshouse walls, windows & baseboard
-    drawGlasshouseWalls(ctx);
-
-    // 3. Diagonal sunbeams across the floor (under the furniture)
-    drawSunlight(ctx, 1);
-
-    // 4. Hanging ivy/pothos pots + herb pots along the window sill
-    drawHangingPot(ctx, 173, 21, 31, 24, 30);
-    drawHangingPot(ctx, 336, 21, 30, 20, 13);
-    drawHerbPot(ctx, 68, 21, 0.68);
-    drawHerbPot(ctx, 244, 21, 0.68);
-    drawHerbPot(ctx, 316, 21, 0.68);
-
-    // 5. Potted monstera & palm plants in the corners and gaps
-    drawMonstera(ctx, 26, 76, 0.95);
-    drawTallPlant(ctx, 198, 95, 1.0);
-    drawSnakePlant(ctx, 343, 100, 0.85);
-    drawSnakePlant(ctx, 22, 259, 1.05);
-    drawHerbPot(ctx, 131.5, 257, 0.9);
-    drawSnakePlant(ctx, 344, 259, 0.9);
-
-    // 6. Cream braided round rug in the centre
-    drawRug(ctx);
-
-    // 7. Six interactive zones
-    drawZoneQuiz(ctx);
-    drawZonePillars(ctx);
-    drawZoneQna(ctx);
-    drawZoneWisdom(ctx);
-    drawZoneAsk(ctx);
-    drawZoneFortune(ctx);
-
-    // 8. Gentle warm sunlight wash over the whole room
-    drawSunlight(ctx, 0.42);
-  }
-
-  function bakeBackground() {
-    if (!bgCanvas.width || !bgCanvas.height) return;
-    const bctx = bgCanvas.getContext("2d");
-    bctx.setTransform(1, 0, 0, 1, 0, 0);
-    bctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-    const s = bgCanvas.width / LW;
-    bctx.setTransform(s, 0, 0, s, 0, 0);
-    drawScene(bctx);
-  }
-
-  function drawHostBubble(ctx, t) {
-    const cx = 195;
-    const cy = 160 + Math.sin(t * 2.1) * 1.3;
-    const text = "어서 오세요 🌿";
-    ctx.save();
-    ctx.font = '700 12px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    ctx.fillStyle = "rgba(230, 198, 135, 0.62)";
+    ctx.font = '600 12px Pretendard, "Apple SD Gothic Neo", sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const tw = ctx.measureText(text).width;
-    const w = tw + 18, h = 22;
-    // tail
-    ctx.beginPath();
-    ctx.moveTo(cx - 4.6, cy + 9.4);
-    ctx.lineTo(cx + 4.6, cy + 9.4);
-    ctx.lineTo(cx + 0.6, cy + 16.5);
-    ctx.closePath();
-    ctx.fillStyle = "#FFFDF7";
-    ctx.strokeStyle = "#9DBFA0";
-    ctx.lineWidth = 1.2;
-    ctx.fill(); ctx.stroke();
-    // bubble
-    ctx.shadowColor = "rgba(60, 45, 20, 0.26)";
-    ctx.shadowBlur = 5;
-    ctx.shadowOffsetY = 1.6;
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 11);
-    ctx.fillStyle = "#FFFDF7";
-    ctx.fill();
-    ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "#9DBFA0";
-    ctx.lineWidth = 1.2;
-    rr(ctx, cx - w / 2, cy - h / 2, w, h, 11);
-    ctx.stroke();
-    // cover the seam where the tail meets the bubble
-    ctx.fillStyle = "#FFFDF7";
-    ctx.fillRect(cx - 4.2, cy + h / 2 - 1.5, 8.4, 3.0);
-    ctx.fillStyle = "#3E4E38";
-    ctx.fillText(text, cx, cy + 0.8);
+    ctx.fillText("🥂 VIP 라운지 준비 중…", LW / 2, LH / 2);
     ctx.restore();
-  }
-
-  const STEAM_SPOTS = [[120.5, 55.2], [173, 227.6], [217, 227.6]];
-  function drawSteam(ctx, t) {
-    STEAM_SPOTS.forEach((sp, i) => {
-      const cx = sp[0], rim = sp[1];
-      ctx.save();
-      ctx.strokeStyle = "rgba(255, 253, 246, 0.88)";
-      ctx.lineWidth = 1.1;
-      ctx.lineCap = "round";
-      ctx.shadowColor = "rgba(96, 122, 96, 0.35)";
-      ctx.shadowBlur = 1.6;
-      for (let k = 0; k < 2; k++) {
-        const ph = (t * 0.9 + k * 0.5 + i * 0.35) % 1;
-        const y0 = rim - 0.6 - ph * 8.5;
-        ctx.globalAlpha = Math.sin(ph * Math.PI) * 0.65;
-        const ox = cx + (k === 0 ? -1.7 : 1.7);
-        ctx.beginPath();
-        ctx.moveTo(ox, y0);
-        ctx.quadraticCurveTo(ox + 1.7, y0 - 2.1, ox, y0 - 4.2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    });
   }
 
   function renderScene(t) {
@@ -3444,79 +2557,96 @@
     const s = canvas.width / LW;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(bgCanvas, 0, 0);
+    ctx.fillStyle = "#1C1712";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // 1. VIP 일러스트 배경
+    if (vipMapReady && vipMapImg.naturalWidth) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(vipMapImg, 0, 0, canvas.width, canvas.height);
+    }
     ctx.setTransform(s, 0, 0, s, 0, 0);
+    if (!vipMapReady) drawFallback(ctx);
 
-    // near-zone highlight (soft white glow + zone accent frame on the bright floor)
+    // 2. 은은한 비네트 — 가장자리를 살짝 눌러 라운지에 시선 집중
+    const vg = ctx.createRadialGradient(LW / 2, LH * 0.54, LH * 0.30, LW / 2, LH * 0.54, LW * 0.63);
+    vg.addColorStop(0, "rgba(10, 8, 6, 0)");
+    vg.addColorStop(0.70, "rgba(10, 8, 6, 0.08)");
+    vg.addColorStop(1, "rgba(8, 6, 4, 0.40)");
+    ctx.fillStyle = vg;
+    ctx.fillRect(0, 0, LW, LH);
+
+    // 3. 가까이 간 구역(또는 마우스로 가리킨 구역) — 샴페인 골드 글로우
     ZONES.forEach(z => {
-      if (z.id !== nearZoneId) return;
-      const pulse = 0.62 + 0.38 * Math.sin(t * 5);
-      const rx = z.rect[0] - 2, ry = z.rect[1] - 2, rw = z.rect[2] + 4, rh = z.rect[3] + 4;
+      const isNear = z.id === nearZoneId, isHover = z.id === hoverZoneId;
+      if (!isNear && !isHover) return;
+      const pulse = 0.6 + 0.4 * Math.sin(t * 4.6);
+      const k = isNear ? 1 : 0.72;
+      const rx = z.rect[0] - 3, ry = z.rect[1] - 3, rw = z.rect[2] + 6, rh = z.rect[3] + 6;
       ctx.save();
-      ctx.shadowColor = "rgba(255, 255, 255, 0.95)";
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = "rgba(255, 253, 240, " + (0.20 + 0.12 * pulse).toFixed(3) + ")";
-      rr(ctx, rx, ry, rw, rh, 13);
+      const g = ctx.createLinearGradient(0, ry, 0, ry + rh);
+      g.addColorStop(0, "rgba(244, 222, 174, " + (0.10 * k).toFixed(3) + ")");
+      g.addColorStop(1, "rgba(230, 198, 135, " + ((0.045 + 0.02 * pulse) * k).toFixed(3) + ")");
+      ctx.fillStyle = g;
+      rr(ctx, rx, ry, rw, rh, 12);
       ctx.fill();
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = z.accent;
-      ctx.lineWidth = 2.4;
-      ctx.globalAlpha = 0.62 + 0.38 * pulse;
-      rr(ctx, rx, ry, rw, rh, 13);
+      ctx.shadowColor = "rgba(230, 198, 135, " + (0.8 * k).toFixed(3) + ")";
+      ctx.shadowBlur = 12;
+      ctx.strokeStyle = "rgba(244, 222, 174, " + ((0.60 + 0.36 * pulse) * k).toFixed(3) + ")";
+      ctx.lineWidth = isNear ? 1.8 : 1.3;
+      rr(ctx, rx, ry, rw, rh, 12);
+      ctx.stroke();
       ctx.stroke();
       ctx.restore();
     });
 
-    // walking target ring (sage green so it reads on the oak floor)
-    if (moveTarget) {
+    // 4. 이동 목표 지점 링 (샴페인 골드)
+    if (walkDest) {
       const ringT = (t * 1.8) % 1;
       ctx.save();
-      ctx.strokeStyle = "rgba(84, 134, 96, " + (0.85 - ringT * 0.55).toFixed(3) + ")";
-      ctx.lineWidth = 1.8;
-      ell(ctx, moveTarget.x, moveTarget.y + 0.5, 4 + ringT * 8, 1.8 + ringT * 3.2);
+      ctx.strokeStyle = "rgba(230, 198, 135, " + (0.85 - ringT * 0.55).toFixed(3) + ")";
+      ctx.lineWidth = 1.6;
+      ell(ctx, walkDest.x, walkDest.y + 1.0, 4 + ringT * 8, 1.7 + ringT * 3.2);
       ctx.stroke();
-      ctx.fillStyle = "rgba(84, 134, 96, 0.72)";
-      ell(ctx, moveTarget.x, moveTarget.y + 0.5, 2, 0.9);
+      ctx.fillStyle = "rgba(244, 222, 174, 0.78)";
+      ell(ctx, walkDest.x, walkDest.y + 1.0, 2, 0.9);
       ctx.fill();
       ctx.restore();
     }
 
-    // host greeting bubble + herbal tea steam
-    drawHostBubble(ctx, t);
-    drawSteam(ctx, t);
-
-    // zone labels
+    // 5. 구역 라벨 알약 — 다크 에스프레소 글래스 + 샴페인 골드 보더
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ZONES.forEach(z => {
-      const near = z.id === nearZoneId;
-      const text = z.emoji + " " + z.label;
-      ctx.font = MAP_FONT;
-      const tw = ctx.measureText(text).width;
-      const pw = tw + 16, ph = 21;
-      const centerX = z.rect[0] + z.rect[2] / 2;
-      const px = centerX - pw / 2;
-      const py = z.labelY - ph / 2;
+      const near = z.id === nearZoneId, hov = z.id === hoverZoneId;
+      const lit = near || hov;
+      const box = pillBox(ctx, z);
       ctx.save();
-      ctx.shadowColor = near ? "rgba(60, 42, 20, 0.34)" : "rgba(60, 42, 20, 0.22)";
-      ctx.shadowBlur = near ? 5 : 3.5;
-      ctx.shadowOffsetY = near ? 1.6 : 1.1;
-      rr(ctx, px, py, pw, ph, 10.5);
-      ctx.fillStyle = near ? "#FFF6DC" : "rgba(255, 252, 243, 0.96)";
+      ctx.shadowColor = lit ? "rgba(230, 198, 135, 0.55)" : "rgba(0, 0, 0, 0.60)";
+      ctx.shadowBlur = lit ? 9 : 5;
+      ctx.shadowOffsetY = lit ? 0 : 1.4;
+      const gg = ctx.createLinearGradient(0, box.y, 0, box.y + box.h);
+      if (near) { gg.addColorStop(0, "rgba(62, 48, 30, 0.96)"); gg.addColorStop(1, "rgba(26, 20, 13, 0.96)"); }
+      else if (hov) { gg.addColorStop(0, "rgba(46, 36, 24, 0.93)"); gg.addColorStop(1, "rgba(20, 17, 13, 0.92)"); }
+      else { gg.addColorStop(0, "rgba(34, 27, 19, 0.90)"); gg.addColorStop(1, "rgba(16, 13, 10, 0.90)"); }
+      rr(ctx, box.x, box.y, box.w, box.h, 10.5);
+      ctx.fillStyle = gg;
       ctx.fill();
       ctx.shadowColor = "transparent";
-      ctx.strokeStyle = near ? z.accent : "rgba(150, 110, 68, 0.72)";
-      ctx.lineWidth = near ? 1.9 : 1.1;
-      rr(ctx, px, py, pw, ph, 10.5);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = lit ? "#F4DEAE" : "rgba(230, 198, 135, 0.80)";
+      ctx.lineWidth = lit ? 1.5 : 1.05;
+      rr(ctx, box.x, box.y, box.w, box.h, 10.5);
       ctx.stroke();
-      ctx.fillStyle = "#3F2B19";
-      ctx.fillText(text, centerX, z.labelY + 0.6);
+      ctx.fillStyle = near ? "#FFF3DC" : "#E6C687";
+      ctx.fillText(box.text, z.labelCX, z.labelY + 0.6);
       ctx.restore();
     });
 
-    // visitor character (stronger ground shadow so her wool pops on the bright oak)
+    // 6. 2027 복슬양 — 은은한 백라이트 + 부드러운 접지 그림자
     drawCharacter(ctx, selectedChar, player.x, player.y, CHAR_SCALE, {
-      time: t, dir: player.dir, moving: player.moving, phase: player.phase, strongShadow: true
+      time: t, dir: player.dir, moving: player.moving, phase: player.phase, strongShadow: true, glow: true
     });
   }
 
@@ -3531,11 +2661,7 @@
     if (canvas.width !== bw || canvas.height !== bh) {
       canvas.width = bw;
       canvas.height = bh;
-    }
-    if (bgCanvas.width !== bw || bgCanvas.height !== bh) {
-      bgCanvas.width = bw;
-      bgCanvas.height = bh;
-      bakeBackground();
+      if (mapRunning) renderScene(mapTime);
     }
   }
   function scheduleResize() {
@@ -3581,12 +2707,23 @@
       if (dist <= Math.max(step, 0.8)) {
         player.x = moveTarget.x;
         player.y = moveTarget.y;
-        player.moving = false;
-        const cb = moveTarget.onArrive;
-        moveTarget = null;
         clampPlayer();
-        updateNearZone();
-        if (typeof cb === "function") cb();
+        if (walkQueue.length) {
+          // 경유지 도착 → 다음 경유지로 이어서 걷기
+          const nxt = walkQueue.shift();
+          moveTarget = { x: nxt.x, y: nxt.y };
+          player.moving = true;
+          player.phase += 0.4;
+        } else {
+          player.moving = false;
+          const cb = walkDone;
+          moveTarget = null;
+          walkQueue = [];
+          walkDone = null;
+          walkDest = null;
+          updateNearZone();
+          if (typeof cb === "function") cb();
+        }
       } else {
         const nx = dx / dist, ny = dy / dist;
         player.x += nx * step;
@@ -3657,15 +2794,37 @@
     for (const z of ZONES) if (z.room === room) return z;
     return null;
   }
+  function cancelWalk() {
+    moveTarget = null;
+    walkQueue = [];
+    walkDone = null;
+    walkDest = null;
+    player.moving = false;
+  }
+  function startWalking(gx, gy, onArrive) {
+    const steps = findRoute(player.x, player.y, gx, gy);
+    walkDone = onArrive || null;
+    walkDest = { x: gx, y: gy };
+    const first = steps[0];
+    walkQueue = steps.slice(1).map(p => ({ x: p.x, y: p.y }));
+    moveTarget = first ? { x: first.x, y: first.y } : null;
+    if (!moveTarget) {
+      walkDest = null;
+      walkDone = null;
+      walkQueue = [];
+      updateNearZone();
+      if (typeof onArrive === "function") onArrive();
+    }
+  }
   function walkToPoint(x, y, onArrive) {
     x = Math.max(18, Math.min(LW - 18, x));
     y = Math.max(30, Math.min(LH - 20, y));
-    moveTarget = { x: x, y: y, onArrive: onArrive || null };
+    startWalking(x, y, onArrive);
   }
   function walkToZone(zoneId, onArrive) {
     const z = zoneById(zoneId);
     if (!z) return;
-    moveTarget = { x: z.stand.x, y: z.stand.y, onArrive: onArrive || null };
+    startWalking(z.stand.x, z.stand.y, onArrive);
   }
   function revealRoom(room) {
     const el = document.getElementById("room-" + room);
@@ -3685,19 +2844,13 @@
     revealRoom(z.room);
   }
 
-  // Tap on map: zone → walk there and open on arrival; floor → walk to point
+  // Tap on map: zone pill / furniture → walk there and open on arrival; floor → walk to point
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const lx = ((e.clientX - rect.left) / rect.width) * LW;
     const ly = ((e.clientY - rect.top) / rect.height) * LH;
-    let hit = null;
-    for (const z of ZONES) {
-      if (lx >= z.rect[0] && lx <= z.rect[0] + z.rect[2] && ly >= z.rect[1] && ly <= z.rect[1] + z.rect[3]) {
-        hit = z;
-        break;
-      }
-    }
+    const hit = zoneAtPoint(mainCtx, lx, ly);
     if (hit) {
       const dStand = Math.hypot(player.x - hit.stand.x, player.y - hit.stand.y);
       if (dStand <= 22) {
@@ -3707,7 +2860,23 @@
       }
       return;
     }
-    walkToPoint(lx, ly);
+    if (pointInPoly(FLOOR_POLY, lx, ly)) walkToPoint(lx, ly);
+  });
+
+  // Hover highlight (desktop pointer) — champagne gold glow follows the cursor
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const lx = ((e.clientX - rect.left) / rect.width) * LW;
+    const ly = ((e.clientY - rect.top) / rect.height) * LH;
+    const z = zoneAtPoint(mainCtx, lx, ly);
+    hoverZoneId = z ? z.id : null;
+    if (mapRunning) renderScene(mapTime);
+  });
+  canvas.addEventListener("pointerleave", () => {
+    hoverZoneId = null;
+    if (mapRunning) renderScene(mapTime);
   });
 
   // Floating action pill
@@ -3738,7 +2907,7 @@
     player.dir = 1;
     player.moving = false;
     player.phase = 0;
-    moveTarget = null;
+    cancelWalk();
     mapTime = 0;
     updateNearZone();
     startMap();
@@ -3750,7 +2919,7 @@
   }
   function onLeaveLounge() {
     stopMap();
-    moveTarget = null;
+    cancelWalk();
     hideActionPill();
   }
 
@@ -3769,13 +2938,13 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       refreshAllCharacterCanvases();
-      if (mapRunning) { bakeBackground(); renderScene(mapTime); }
+      if (mapRunning) renderScene(mapTime);
     });
   }
   window.addEventListener("load", () => {
     setTimeout(() => {
       refreshAllCharacterCanvases();
-      if (mapRunning) { bakeBackground(); renderScene(mapTime); }
+      if (mapRunning) renderScene(mapTime);
     }, 350);
   });
 
