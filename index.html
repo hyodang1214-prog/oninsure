@@ -884,92 +884,70 @@
   .share-status.show { opacity: 1; }
   .share-status.warn { color: var(--ink-soft); }
 
-  /* Entry Character Picker */
-  .char-picker {
-    width: 100%;
+  /* Entry — Single 2027 Sheep Mascot Spotlight */
+  .char-spotlight {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 7px;
-  }
-  .char-picker-label {
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.88);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  }
-  .char-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 11px;
     width: 100%;
-  }
-  .char-card {
-    position: relative;
-    appearance: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    padding: 6px 4px 8px;
-    border-radius: 16px;
-    border: 1.5px solid rgba(230, 198, 135, 0.26);
-    background: rgba(24, 20, 16, 0.66);
+    max-width: 320px;
+    padding: 7px 14px 7px 7px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(230, 198, 135, 0.62);
+    background: linear-gradient(135deg, rgba(52, 38, 26, 0.80) 0%, rgba(24, 19, 14, 0.84) 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 20px rgba(230, 198, 135, 0.16), inset 0 1px 0 rgba(255, 240, 205, 0.16);
     backdrop-filter: blur(10px);
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    text-align: left;
   }
-  .char-card:active { transform: scale(0.97); }
-  .char-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .char-card.selected {
-    border-color: var(--gold);
-    background: rgba(230, 198, 135, 0.22);
-    box-shadow: 0 6px 18px rgba(230, 198, 135, 0.25), inset 0 0 0 1px rgba(230, 198, 135, 0.35);
-  }
-  .char-card.selected::after {
-    content: "✓";
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 17px;
-    height: 17px;
+  .char-spotlight-medal {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    background: var(--gold);
-    color: #3B2412;
-    font-size: 11px;
-    font-weight: 800;
-    line-height: 17px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 244, 220, 0.30) 0%, rgba(125, 41, 50, 0.42) 62%, rgba(24, 19, 14, 0.62) 100%);
+    border: 1.2px solid rgba(230, 198, 135, 0.60);
+    box-shadow: inset 0 0 0 2px rgba(255, 250, 235, 0.07), 0 4px 12px rgba(0, 0, 0, 0.32);
   }
-  .char-thumb {
+  #entry-sheep-canvas {
     display: block;
-    width: 100%;
-    max-width: 62px;
-    height: auto;
-    aspect-ratio: 160 / 150;
+    width: 60px;
+    height: 56px;
     pointer-events: none;
   }
-  .char-name {
-    font-size: 12.5px;
+  .char-spotlight-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .char-spotlight-title {
+    font-size: 13.5px;
     font-weight: 700;
+    line-height: 1.3;
     letter-spacing: -0.01em;
-    line-height: 1.25;
+    color: #FFF3DC;
     white-space: nowrap;
   }
-  .char-trait {
-    font-size: 10px;
-    line-height: 1.3;
-    color: var(--ink-faint);
-    text-align: center;
+  .char-spotlight-title strong {
+    color: #E6C687;
+    font-weight: 800;
+  }
+  .char-spotlight-sub {
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(250, 246, 238, 0.68);
     word-break: keep-all;
   }
-  @media (max-width: 360px) {
-    .char-name { font-size: 11.5px; }
-    .char-trait { font-size: 9.5px; }
+  @media (max-width: 370px) {
+    .char-spotlight { gap: 9px; padding: 6px 12px 6px 6px; }
+    .char-spotlight-medal { width: 56px; height: 56px; }
+    #entry-sheep-canvas { width: 56px; height: 52.5px; }
+    .char-spotlight-title { font-size: 12.6px; }
+    .char-spotlight-sub { font-size: 10.5px; }
   }
   @media (max-height: 660px) {
     .entry {
@@ -1005,47 +983,30 @@
     color: var(--ink-faint);
   }
   .char-pill {
-    appearance: none;
     display: inline-flex;
     align-items: center;
     gap: 5px;
     flex-shrink: 0;
-    min-height: 36px;
-    padding: 0 11px 0 5px;
+    min-height: 34px;
+    padding: 0 10px 0 5px;
     border-radius: 999px;
     border: 1px solid rgba(230, 198, 135, 0.50);
     background: rgba(230, 198, 135, 0.14);
     color: #FFF3DC;
-    font: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    cursor: pointer;
-    transition: transform 120ms ease, background 140ms ease;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.12);
   }
-  .char-pill:active { transform: scale(0.96); }
-  .char-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   #char-pill-avatar {
     display: block;
     flex-shrink: 0;
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.10);
-  }
-  .char-switch {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(230, 198, 135, 0.28);
-  }
-  .char-switch-label {
-    text-align: center;
-    font-size: 12px;
-    color: var(--ink-soft);
+    background: rgba(125, 41, 50, 0.32);
+    border: 1px solid rgba(230, 198, 135, 0.42);
   }
   .map-wrap {
     position: relative;
@@ -1459,9 +1420,14 @@
   </div>
 
   <div class="entry-actions">
-    <div class="char-picker" id="char-picker">
-      <div class="char-picker-label">함께 둘러볼 캐릭터 선택</div>
-      <div class="char-grid" id="char-grid-entry" role="radiogroup" aria-label="함께 둘러볼 캐릭터 선택"></div>
+    <div class="char-spotlight" id="char-spotlight" role="img" aria-label="2027 정미년 메이트 · 복슬양 — 따뜻한 골드 머플러와 함께 둘러보세요">
+      <div class="char-spotlight-medal">
+        <canvas id="entry-sheep-canvas" width="160" height="150" aria-hidden="true"></canvas>
+      </div>
+      <div class="char-spotlight-text">
+        <div class="char-spotlight-title">2027 정미년 메이트 · <strong>복슬양</strong></div>
+        <div class="char-spotlight-sub">따뜻한 골드 머플러와 함께 둘러보세요</div>
+      </div>
     </div>
     <button class="btn-enter" id="btn-enter">들어가기</button>
     <button class="btn-enter-sub" id="btn-enter-quiz">1분 보장 자가진단 바로 시작</button>
@@ -1488,16 +1454,12 @@
     <div class="map-head">
       <div class="map-head-text">
         <div class="map-title">☕ 카페 라운지 맵</div>
-        <div class="map-sub"><span id="map-char-name">다정한 여우</span>와 함께 · 원하는 곳을 터치해 둘러보세요</div>
+        <div class="map-sub"><span id="map-char-name">복슬양</span>과 함께 · 원하는 곳을 터치해 둘러보세요</div>
       </div>
-      <button class="char-pill" id="btn-change-char" type="button" aria-expanded="false" aria-controls="char-switch">
+      <div class="char-pill" id="char-badge" aria-label="2027 복슬양 동행 중">
         <canvas id="char-pill-avatar" width="48" height="48" aria-hidden="true"></canvas>
-        <span>캐릭터 바꾸기</span>
-      </button>
-    </div>
-    <div class="char-switch hidden" id="char-switch">
-      <div class="char-switch-label">함께 둘러볼 캐릭터 선택</div>
-      <div class="char-grid" id="char-grid-lounge" role="radiogroup" aria-label="함께 둘러볼 캐릭터 선택"></div>
+        <span>2027 복슬양</span>
+      </div>
     </div>
     <div class="map-wrap" id="map-wrap">
       <canvas id="lounge-map" width="720" height="540" role="img" aria-label="카페 라운지 맵. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
@@ -2107,19 +2069,18 @@
   renderWisdom();
 
   /* =========================================================
-     온인슈어 3종 캐릭터 + 2D 카페 라운지 맵
+     온인슈어 2027 정미년 시그니처 '복슬양' + 2D 카페 라운지 맵
      ========================================================= */
   const CHAR_KEY = "oninsure_character_v1";
   const CHARS = {
-    fox: { name: "다정한 여우", trait: "따뜻한 스카프" },
-    bear: { name: "든든한 곰돌이", trait: "크림빛 조끼" },
-    rabbit: { name: "꼼꼼한 토끼", trait: "하늘빛 리본" }
+    sheep: { name: "복슬양", badge: "2027 복슬양", trait: "따뜻한 골드 머플러" }
   };
-  const CHAR_IDS = ["fox", "bear", "rabbit"];
-  let selectedChar = "fox";
+  // 2027 정미년(붉은 양의 해) 양 캐릭터로 단독 통일.
+  // 예전에 저장된 값(fox/bear/rabbit 등)이 남아 있어도 항상 sheep으로 폴백한다.
+  let selectedChar = "sheep";
   try {
     const savedChar = localStorage.getItem(CHAR_KEY);
-    if (savedChar && CHARS[savedChar]) selectedChar = savedChar;
+    if (savedChar !== "sheep") localStorage.setItem(CHAR_KEY, "sheep");
   } catch (e) {}
 
   function rr(ctx, x, y, w, h, r) {
@@ -2145,7 +2106,8 @@
     ctx.closePath();
   }
 
-  // Custom 2D vector characters (no OS emoji sprites)
+  // Custom 2D vector character — 2027 정미년(붉은 양의 해) 시그니처 '복슬양'
+  // (이전 fox/bear/rabbit 값이 들어와도 항상 양으로 그린다)
   function drawCharacter(ctx, kind, x, y, scale, opt) {
     opt = opt || {};
     const t = opt.time || 0;
@@ -2159,9 +2121,19 @@
     const armSwing = swing * 1.1;
     const blink = (t % 4.6) > 4.42 ? 0.16 : 1;
 
+    const WOOL = "#FFFDF7";
+    const WOOL_SHADE = "#E8DFD0";
+    const WOOL_EDGE = "#D9CCB9";
+    const CHAMP = "#E6C687";
+    const CHAMP_DEEP = "#C9A45C";
+    const CHAMP_EDGE = "#B08A45";
+    const BURGUNDY = "#7D2932";
+    const BURGUNDY_HI = "#9C3B46";
+    const BURGUNDY_LO = "#5F1D25";
+
     ctx.save();
     ctx.fillStyle = "rgba(72, 42, 16, 0.20)";
-    ell(ctx, x, y + 1.1 * scale, 9.2 * scale, 2.8 * scale);
+    ell(ctx, x, y + 1.1 * scale, 10.4 * scale, 2.8 * scale);
     ctx.fill();
 
     ctx.translate(x, y);
@@ -2170,199 +2142,188 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
 
-    if (kind === "bear") {
-      // 든든한 곰돌이
-      ctx.fillStyle = "#7C5434";
-      ell(ctx, -4.1, -1.2 - footL * 0.45, 3.3, 2.1); ctx.fill();
-      ell(ctx, 4.1, -1.2 - footR * 0.45, 3.3, 2.1); ctx.fill();
-      // ears
-      ctx.fillStyle = "#9B6B43";
-      ell(ctx, -6.4, -28.1, 3.5, 3.4); ctx.fill();
-      ell(ctx, 6.4, -28.1, 3.5, 3.4); ctx.fill();
-      ctx.fillStyle = "#EBCDA9";
-      ell(ctx, -6.4, -28.2, 1.85, 1.8); ctx.fill();
-      ell(ctx, 6.4, -28.2, 1.85, 1.8); ctx.fill();
-      // body
-      ctx.fillStyle = "#9B6B43";
-      ell(ctx, 0, -9.4, 8.6, 7.8); ctx.fill();
-      // cream vest
-      ctx.fillStyle = "#F4E3C3";
-      rr(ctx, -8.1, -15.9, 16.2, 12.4, 4.2); ctx.fill();
-      ctx.fillStyle = "#9B6B43";
-      tri(ctx, 0, -16.2, -2.9, -11.4, 2.9, -11.4); ctx.fill();
-      ctx.strokeStyle = "#D6BE98"; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.moveTo(0, -11.4); ctx.lineTo(0, -4.0); ctx.stroke();
-      ctx.fillStyle = "#8B5E3C";
-      ell(ctx, 0, -8.9, 0.95, 0.95); ctx.fill();
-      ell(ctx, 0, -6.1, 0.95, 0.95); ctx.fill();
-      // arms
-      ctx.fillStyle = "#8B5E3C";
-      ell(ctx, -8.9, -10.6 - armSwing * 0.55, 2.6, 3.0); ctx.fill();
-      ell(ctx, 8.9, -10.6 + armSwing * 0.55, 2.6, 3.0); ctx.fill();
-      // head
-      ctx.fillStyle = "#9B6B43";
-      ell(ctx, 0, -21.6, 8.6, 7.9); ctx.fill();
-      // muzzle
-      ctx.fillStyle = "#F1D9B8";
-      ell(ctx, 0, -18.3, 4.9, 3.6); ctx.fill();
-      ctx.fillStyle = "#3E2818";
-      ell(ctx, 0, -19.7, 1.6, 1.1); ctx.fill();
-      ctx.strokeStyle = "#3E2818"; ctx.lineWidth = 0.55;
-      ctx.beginPath();
-      ctx.moveTo(-1.9, -18.7); ctx.quadraticCurveTo(-1.0, -17.4, 0, -18.5);
-      ctx.quadraticCurveTo(1.0, -17.4, 1.9, -18.7);
-      ctx.stroke();
-      ctx.fillStyle = "#33200F";
-      ell(ctx, -3.3, -22.5, 1.5, 1.5 * blink); ctx.fill();
-      ell(ctx, 3.3, -22.5, 1.5, 1.5 * blink); ctx.fill();
-      if (blink > 0.5) {
-        ctx.fillStyle = "#FFFFFF";
-        ell(ctx, -2.8, -23.0, 0.5, 0.5); ctx.fill();
-        ell(ctx, 3.8, -23.0, 0.5, 0.5); ctx.fill();
-      }
-      ctx.strokeStyle = "#6B4527"; ctx.lineWidth = 0.6;
-      ctx.beginPath(); ctx.moveTo(-4.4, -24.7); ctx.lineTo(-2.5, -25.0); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(4.4, -24.7); ctx.lineTo(2.5, -25.0); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 132, 108, 0.42)";
-      ell(ctx, -5.6, -20.0, 1.5, 0.85); ctx.fill();
-      ell(ctx, 5.6, -20.0, 1.5, 0.85); ctx.fill();
-    } else if (kind === "rabbit") {
-      // 꼼꼼한 토끼
-      ctx.fillStyle = "#FFFDF8"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.6;
-      ell(ctx, 8.6, -6.2, 3.3, 3.1); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#F4EFE6";
-      ell(ctx, -3.6, -1.0 - footL * 0.45, 2.9, 1.9); ctx.fill(); ctx.stroke();
-      ell(ctx, 3.6, -1.0 - footR * 0.45, 2.9, 1.9); ctx.fill(); ctx.stroke();
-      // long ears
-      ctx.save(); ctx.translate(-3.4, -26.2); ctx.rotate(-0.16);
-      ctx.fillStyle = "#F7F3EC"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.6;
-      ell(ctx, 0, -3.6, 2.4, 4.9); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#F7C6C9";
-      ell(ctx, 0, -3.8, 1.25, 3.8); ctx.fill();
-      ctx.restore();
-      ctx.save(); ctx.translate(3.4, -26.2); ctx.rotate(0.16);
-      ctx.fillStyle = "#F7F3EC"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.6;
-      ell(ctx, 0, -3.6, 2.4, 4.9); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#F7C6C9";
-      ell(ctx, 0, -3.8, 1.25, 3.8); ctx.fill();
-      ctx.restore();
-      // body
-      ctx.fillStyle = "#F7F3EC"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.6;
-      ell(ctx, 0, -9.2, 7.4, 7.0); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#FFFFFF";
-      ell(ctx, 0, -8.6, 4.4, 4.8); ctx.fill();
-      // arms
-      ctx.fillStyle = "#F7F3EC"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.55;
-      ell(ctx, -7.4, -10.2 - armSwing * 0.55, 2.3, 2.8); ctx.fill(); ctx.stroke();
-      ell(ctx, 7.4, -10.2 + armSwing * 0.55, 2.3, 2.8); ctx.fill(); ctx.stroke();
-      // sky-blue ribbon band
-      ctx.fillStyle = "#6FB7E8";
-      rr(ctx, -7.2, -15.3, 14.4, 3.8, 1.9); ctx.fill();
-      // head
-      ctx.fillStyle = "#F7F3EC"; ctx.strokeStyle = "#DFD0BC"; ctx.lineWidth = 0.6;
-      ell(ctx, 0, -21.8, 8.0, 7.4); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#33241A";
-      ell(ctx, -3.3, -22.5, 1.25, 1.25 * blink); ctx.fill();
-      ell(ctx, 3.3, -22.5, 1.25, 1.25 * blink); ctx.fill();
-      if (blink > 0.5) {
-        ctx.fillStyle = "#FFFFFF";
-        ell(ctx, -2.9, -22.95, 0.42, 0.42); ctx.fill();
-        ell(ctx, 3.7, -22.95, 0.42, 0.42); ctx.fill();
-      }
-      // round glasses
-      ctx.strokeStyle = "#7B5B40"; ctx.lineWidth = 0.65;
-      ctx.beginPath(); ctx.arc(-3.3, -22.5, 2.65, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(3.3, -22.5, 2.65, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(-0.65, -22.5); ctx.lineTo(0.65, -22.5); ctx.stroke();
-      // nose + mouth
-      ctx.fillStyle = "#F09AA0";
-      tri(ctx, -1.0, -20.5, 1.0, -20.5, 0, -19.3); ctx.fill();
-      ctx.strokeStyle = "#7A5A45"; ctx.lineWidth = 0.45;
-      ctx.beginPath();
-      ctx.moveTo(-1.7, -19.0); ctx.quadraticCurveTo(-0.9, -18.0, 0, -18.9);
-      ctx.quadraticCurveTo(0.9, -18.0, 1.7, -19.0);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(240, 150, 150, 0.45)";
-      ell(ctx, -5.5, -20.0, 1.4, 0.8); ctx.fill();
-      ell(ctx, 5.5, -20.0, 1.4, 0.8); ctx.fill();
-      // ribbon bow
-      ctx.fillStyle = "#6FB7E8";
-      ell(ctx, -3.1, -13.5, 2.9, 2.1, -0.32); ctx.fill();
-      ell(ctx, 3.1, -13.5, 2.9, 2.1, 0.32); ctx.fill();
-      ctx.fillStyle = "#5AA4D8";
-      rr(ctx, -1.8, -12.5, 1.5, 3.2, 0.6); ctx.fill();
-      rr(ctx, 0.3, -12.5, 1.5, 3.2, 0.6); ctx.fill();
-      ctx.fillStyle = "#4E96C9";
-      ell(ctx, 0, -13.5, 1.5, 1.5); ctx.fill();
-    } else {
-      // 다정한 여우
-      const wag = Math.sin(t * 3) * 0.08 + (moving ? Math.sin(phase) * 0.05 : 0);
-      ctx.save();
-      ctx.translate(5.2, -7.6); ctx.rotate(-0.42 + wag);
-      ctx.fillStyle = "#E8943A";
-      ell(ctx, 4.8, -1.3, 5.8, 3.1); ctx.fill();
-      ctx.fillStyle = "#FFF2DC";
-      ell(ctx, 8.9, -3.1, 2.7, 2.1); ctx.fill();
-      ctx.restore();
-      // feet
-      ctx.fillStyle = "#B96B2C";
-      ell(ctx, -3.8, -1.1 - footL * 0.45, 2.9, 1.9); ctx.fill();
-      ell(ctx, 3.8, -1.1 - footR * 0.45, 2.9, 1.9); ctx.fill();
-      // pointy ears
-      ctx.fillStyle = "#E8943A";
-      tri(ctx, -6.8, -25.8, -8.4, -33.2, -1.6, -28.9); ctx.fill();
-      tri(ctx, 6.8, -25.8, 8.4, -33.2, 1.6, -28.9); ctx.fill();
-      ctx.fillStyle = "#F8C9A4";
-      tri(ctx, -6.4, -27.1, -7.4, -31.4, -3.5, -29.2); ctx.fill();
-      tri(ctx, 6.4, -27.1, 7.4, -31.4, 3.5, -29.2); ctx.fill();
-      // body
-      ctx.fillStyle = "#E8943A";
-      ell(ctx, 0, -9.2, 7.6, 7.4); ctx.fill();
-      ctx.fillStyle = "#FFF2DC";
-      ell(ctx, 0, -8.6, 4.6, 5.2); ctx.fill();
-      // arms
-      ctx.fillStyle = "#E8943A";
-      ell(ctx, -7.5, -10.3 - armSwing * 0.55, 2.4, 2.9); ctx.fill();
-      ell(ctx, 7.5, -10.3 + armSwing * 0.55, 2.4, 2.9); ctx.fill();
-      // terracotta scarf band
-      ctx.fillStyle = "#C95B3C";
-      rr(ctx, -7.6, -15.7, 15.2, 4.3, 2.1); ctx.fill();
-      ctx.fillStyle = "#DB7556";
-      rr(ctx, -6.6, -15.0, 6.2, 1.0, 0.5); ctx.fill();
-      // head
-      ctx.fillStyle = "#E8943A";
-      ell(ctx, 0, -21.9, 8.4, 7.8); ctx.fill();
-      // muzzle
-      ctx.fillStyle = "#FFF2DC";
-      ell(ctx, 0, -18.1, 5.6, 4.1); ctx.fill();
-      ctx.fillStyle = "#4A2C1B";
-      ell(ctx, 0, -19.6, 1.35, 1.0); ctx.fill();
-      ctx.strokeStyle = "#4A2C1B"; ctx.lineWidth = 0.55;
-      ctx.beginPath();
-      ctx.moveTo(-1.9, -18.7); ctx.quadraticCurveTo(-1.0, -17.4, 0, -18.5);
-      ctx.quadraticCurveTo(1.0, -17.4, 1.9, -18.7);
-      ctx.stroke();
-      ctx.fillStyle = "#33200F";
-      ell(ctx, -3.3, -22.6, 1.45, 1.45 * blink); ctx.fill();
-      ell(ctx, 3.3, -22.6, 1.45, 1.45 * blink); ctx.fill();
-      if (blink > 0.5) {
-        ctx.fillStyle = "#FFFFFF";
-        ell(ctx, -2.8, -23.1, 0.5, 0.5); ctx.fill();
-        ell(ctx, 3.8, -23.1, 0.5, 0.5); ctx.fill();
-      }
-      ctx.fillStyle = "rgba(240, 130, 110, 0.45)";
-      ell(ctx, -5.7, -20.0, 1.6, 0.9); ctx.fill();
-      ell(ctx, 5.7, -20.0, 1.6, 0.9); ctx.fill();
-      // scarf knot + tail
-      ctx.fillStyle = "#C95B3C";
-      ell(ctx, 4.2, -13.2, 2.1, 2.0); ctx.fill();
-      ctx.save(); ctx.translate(4.6, -13.0); ctx.rotate(0.14);
-      rr(ctx, -1.9, 0, 3.8, 8.0, 1.8); ctx.fill();
-      ctx.strokeStyle = "#A94729"; ctx.lineWidth = 0.5;
-      ctx.beginPath(); ctx.moveTo(-1.0, 7.0); ctx.lineTo(-1.0, 8.6); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0.8, 7.0); ctx.lineTo(0.8, 8.6); ctx.stroke();
-      ctx.restore();
+    // Fluffy cloud helper: outline pass, then wool fill pass (clean unified silhouette)
+    function cloud(shapes) {
+      ctx.fillStyle = WOOL_EDGE;
+      shapes.forEach(s => { ell(ctx, s[0], s[1], s[2] + 0.8, s[3] + 0.8, s[4] || 0); ctx.fill(); });
+      ctx.fillStyle = WOOL;
+      shapes.forEach(s => { ell(ctx, s[0], s[1], s[2], s[3], s[4] || 0); ctx.fill(); });
     }
+
+    // 1) Little legs + dark rounded hooves (swing while walking)
+    const liftL = footL * 0.45, liftR = footR * 0.45;
+    ctx.fillStyle = "#6B4736";
+    rr(ctx, -5.1, -5.4 - liftL, 3.0, 4.6, 1.4); ctx.fill();
+    rr(ctx, 2.1, -5.4 - liftR, 3.0, 4.6, 1.4); ctx.fill();
+    ctx.fillStyle = "#493328";
+    ell(ctx, -3.6, -0.9 - liftL, 2.05, 1.35); ctx.fill();
+    ell(ctx, 3.6, -0.9 - liftR, 2.05, 1.35); ctx.fill();
+
+    // 2) Fluffy cream-white wool body cloud
+    cloud([
+      [0, -9.2, 7.4, 6.6],
+      [-5.4, -7.4, 3.4, 3.5],
+      [5.4, -7.4, 3.4, 3.5],
+      [-4.4, -12.6, 3.5, 3.4],
+      [4.4, -12.6, 3.5, 3.4],
+      [0, -14.2, 3.8, 3.2],
+      [0, -4.3, 3.6, 2.9],
+      [-3.1, -3.6, 2.9, 2.5],
+      [3.1, -3.6, 2.9, 2.5]
+    ]);
+    // subtle warm shading along the lower wool
+    ctx.fillStyle = WOOL_SHADE;
+    ctx.globalAlpha = 0.55;
+    ell(ctx, 0.6, -5.6, 4.9, 1.7); ctx.fill();
+    ell(ctx, -5.9, -6.3, 1.5, 1.1); ctx.fill();
+    ell(ctx, 5.9, -6.3, 1.5, 1.1); ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // 3) Little wool arms (swing while walking) + tiny hooves
+    cloud([
+      [-8.2, -9.8 - armSwing * 0.55, 2.4, 2.8],
+      [8.2, -9.8 + armSwing * 0.55, 2.4, 2.8]
+    ]);
+    ctx.fillStyle = "#493328";
+    ell(ctx, -8.4, -7.7 - armSwing * 0.55, 1.5, 1.1); ctx.fill();
+    ell(ctx, 8.4, -7.7 + armSwing * 0.55, 1.5, 1.1); ctx.fill();
+
+    // 4) Cute droopy ears (tucked behind the head wool)
+    ctx.save();
+    ctx.translate(-10.0, -21.9); ctx.rotate(-0.36);
+    ctx.fillStyle = WOOL_EDGE; ell(ctx, 0, 0, 4.5, 2.75); ctx.fill();
+    ctx.fillStyle = WOOL; ell(ctx, 0, 0, 3.7, 1.95); ctx.fill();
+    ctx.fillStyle = "#F3C6C0"; ell(ctx, 0.2, 0.1, 2.4, 1.0); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(10.0, -21.9); ctx.rotate(0.36);
+    ctx.fillStyle = WOOL_EDGE; ell(ctx, 0, 0, 4.5, 2.75); ctx.fill();
+    ctx.fillStyle = WOOL; ell(ctx, 0, 0, 3.7, 1.95); ctx.fill();
+    ctx.fillStyle = "#F3C6C0"; ell(ctx, -0.2, 0.1, 2.4, 1.0); ctx.fill();
+    ctx.restore();
+
+    // 5) Champagne-gold curled ram horns
+    [1, -1].forEach(sign => {
+      ctx.save();
+      ctx.scale(sign, 1);
+      ctx.beginPath();
+      ctx.moveTo(4.0, -26.9);
+      ctx.bezierCurveTo(5.0, -31.3, 9.6, -32.4, 10.2, -28.5);
+      ctx.bezierCurveTo(10.4, -27.4, 9.2, -27.2, 8.9, -28.2);
+      ctx.bezierCurveTo(8.5, -29.9, 6.8, -30.1, 6.0, -26.4);
+      ctx.closePath();
+      ctx.fillStyle = CHAMP;
+      ctx.fill();
+      ctx.strokeStyle = CHAMP_EDGE;
+      ctx.lineWidth = 0.55;
+      ctx.stroke();
+      // shading along the lower curl
+      ctx.strokeStyle = CHAMP_DEEP;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(9.8, -28.2);
+      ctx.quadraticCurveTo(9.2, -29.2, 8.3, -29.0);
+      ctx.stroke();
+      // highlight on the upper curve
+      ctx.strokeStyle = "#F8E7BE";
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(5.2, -28.6);
+      ctx.quadraticCurveTo(6.2, -30.6, 8.4, -30.7);
+      ctx.stroke();
+      // horn rings
+      ctx.strokeStyle = CHAMP_EDGE;
+      ctx.lineWidth = 0.45;
+      ctx.beginPath(); ctx.moveTo(6.6, -30.0); ctx.lineTo(7.3, -29.2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(8.1, -30.4); ctx.lineTo(8.5, -29.5); ctx.stroke();
+      ctx.restore();
+    });
+
+    // 6) Fluffy wool head cloud
+    cloud([
+      [0, -22.0, 7.9, 6.9],
+      [-3.5, -27.3, 3.2, 3.0],
+      [0.3, -28.2, 3.5, 3.1],
+      [4.1, -27.2, 3.2, 2.9],
+      [-7.4, -23.8, 2.9, 2.8],
+      [7.4, -23.8, 2.9, 2.8],
+      [-7.0, -20.2, 2.6, 2.5],
+      [7.0, -20.2, 2.6, 2.5],
+      [-4.9, -17.6, 2.8, 2.4],
+      [4.9, -17.6, 2.8, 2.4],
+      [0, -17.0, 3.4, 2.4]
+    ]);
+
+    // 7) Warm cream face, gentle dark eyes, rosy cheeks, tiny nose & smile
+    ctx.fillStyle = "#F8EADB";
+    ell(ctx, 0, -21.0, 5.9, 5.0); ctx.fill();
+    ctx.fillStyle = "#33241A";
+    ell(ctx, -2.75, -22.1, 1.3, 1.3 * blink); ctx.fill();
+    ell(ctx, 2.75, -22.1, 1.3, 1.3 * blink); ctx.fill();
+    if (blink > 0.5) {
+      ctx.fillStyle = "#FFFFFF";
+      ell(ctx, -2.3, -22.6, 0.45, 0.45); ctx.fill();
+      ell(ctx, 3.2, -22.6, 0.45, 0.45); ctx.fill();
+    }
+    ctx.fillStyle = "rgba(236, 128, 120, 0.42)";
+    ell(ctx, -4.35, -19.9, 1.35, 0.78); ctx.fill();
+    ell(ctx, 4.35, -19.9, 1.35, 0.78); ctx.fill();
+    ctx.fillStyle = "#9B6257";
+    ell(ctx, 0, -20.2, 0.92, 0.7); ctx.fill();
+    ctx.strokeStyle = "#8A5B47";
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    ctx.moveTo(-1.55, -19.2);
+    ctx.quadraticCurveTo(-0.8, -18.2, 0, -19.0);
+    ctx.quadraticCurveTo(0.8, -18.2, 1.55, -19.2);
+    ctx.stroke();
+    // little wool forelock curl
+    cloud([
+      [-0.4, -26.6, 2.2, 1.9],
+      [1.4, -26.2, 1.5, 1.3]
+    ]);
+    ctx.strokeStyle = WOOL_SHADE;
+    ctx.lineWidth = 0.55;
+    ctx.beginPath();
+    ctx.arc(-0.4, -26.4, 1.15, 0.35, Math.PI * 1.15);
+    ctx.stroke();
+
+    // 8) Burgundy & champagne-gold muffler scarf
+    // hanging tail (behind the knot)
+    ctx.save();
+    ctx.translate(5.3, -12.6); ctx.rotate(0.16);
+    ctx.fillStyle = BURGUNDY;
+    rr(ctx, -1.9, 0, 3.9, 7.6, 1.5); ctx.fill();
+    ctx.fillStyle = BURGUNDY_HI;
+    rr(ctx, -1.35, 1.2, 1.0, 3.0, 0.5); ctx.fill();
+    ctx.fillStyle = CHAMP;
+    rr(ctx, -1.75, 5.0, 3.5, 1.1, 0.35); ctx.fill();
+    ctx.strokeStyle = CHAMP_DEEP;
+    ctx.lineWidth = 0.55;
+    ctx.beginPath(); ctx.moveTo(-1.1, 7.5); ctx.lineTo(-1.1, 9.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0.1, 7.5); ctx.lineTo(0.1, 9.3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1.3, 7.5); ctx.lineTo(1.3, 9.0); ctx.stroke();
+    ctx.restore();
+    // wrapped band around the neck
+    ctx.fillStyle = BURGUNDY;
+    rr(ctx, -7.6, -15.9, 15.2, 4.5, 2.25); ctx.fill();
+    ctx.fillStyle = BURGUNDY_HI;
+    rr(ctx, -6.4, -15.1, 7.6, 1.05, 0.5); ctx.fill();
+    ctx.fillStyle = CHAMP;
+    rr(ctx, -7.2, -12.95, 14.4, 1.15, 0.55); ctx.fill();
+    ctx.fillStyle = BURGUNDY_LO;
+    ctx.globalAlpha = 0.45;
+    rr(ctx, -7.1, -11.75, 14.2, 0.6, 0.3); ctx.fill();
+    ctx.globalAlpha = 1;
+    // knot with a small gold stitch
+    ctx.fillStyle = BURGUNDY;
+    ell(ctx, 4.9, -12.8, 2.25, 2.05); ctx.fill();
+    ctx.strokeStyle = BURGUNDY_LO;
+    ctx.lineWidth = 0.5;
+    ctx.beginPath(); ctx.arc(4.9, -12.8, 1.35, 0.2, Math.PI * 1.15); ctx.stroke();
+    ctx.fillStyle = CHAMP;
+    ell(ctx, 4.9, -12.8, 0.72, 0.68); ctx.fill();
+
     ctx.restore();
   }
 
@@ -3228,77 +3189,22 @@
     if (nearZoneId) openZone(nearZoneId);
   });
 
-  // Character cards & switching
-  function drawThumb(canvasEl, kind) {
+  // Single 2027 sheep mascot (entry spotlight + map header badge)
+  function drawMascot(canvasEl) {
+    if (!canvasEl) return;
     const c = canvasEl.getContext("2d");
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.clearRect(0, 0, canvasEl.width, canvasEl.height);
-    drawCharacter(c, kind, 68, 136, 3.15, { time: 0.8, dir: 1, moving: false, phase: 0 });
-  }
-  function drawAvatar() {
-    const av = document.getElementById("char-pill-avatar");
-    if (!av) return;
-    const c = av.getContext("2d");
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, av.width, av.height);
-    drawCharacter(c, selectedChar, 20, 44, 1.12, { time: 0.8, dir: 1, moving: false, phase: 0 });
-  }
-  function syncCharCards() {
-    document.querySelectorAll(".char-card").forEach(btn => {
-      const on = btn.dataset.char === selectedChar;
-      btn.classList.toggle("selected", on);
-      btn.setAttribute("aria-checked", on ? "true" : "false");
-    });
-  }
-  function selectCharacter(id) {
-    if (!CHARS[id]) return;
-    selectedChar = id;
-    try { localStorage.setItem(CHAR_KEY, id); } catch (e) {}
-    syncCharCards();
-    drawAvatar();
-    updateMapHeader();
-    if (mapRunning) renderScene(mapTime);
+    if (canvasEl.id === "char-pill-avatar") {
+      drawCharacter(c, "sheep", 24, 43.5, 1.15, { time: 0.8, dir: 1, moving: false, phase: 0 });
+    } else {
+      drawCharacter(c, "sheep", 80, 136.5, 3.3, { time: 0.8, dir: 1, moving: false, phase: 0 });
+    }
   }
   function updateMapHeader() {
     const nameEl = document.getElementById("map-char-name");
     if (nameEl) nameEl.textContent = CHARS[selectedChar].name;
   }
-  function buildCharCards(container) {
-    if (!container) return;
-    container.innerHTML = "";
-    CHAR_IDS.forEach(id => {
-      const info = CHARS[id];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "char-card";
-      btn.dataset.char = id;
-      btn.setAttribute("role", "radio");
-      btn.setAttribute("aria-label", info.name + ", " + info.trait);
-      const cv = document.createElement("canvas");
-      cv.className = "char-thumb";
-      cv.width = 160;
-      cv.height = 150;
-      cv.setAttribute("aria-hidden", "true");
-      const nm = document.createElement("span");
-      nm.className = "char-name";
-      nm.textContent = info.name;
-      const tr = document.createElement("span");
-      tr.className = "char-trait";
-      tr.textContent = info.trait;
-      btn.append(cv, nm, tr);
-      btn.addEventListener("click", () => selectCharacter(id));
-      container.appendChild(btn);
-      drawThumb(cv, id);
-    });
-    syncCharCards();
-  }
-
-  const btnChangeChar = document.getElementById("btn-change-char");
-  const charSwitch = document.getElementById("char-switch");
-  btnChangeChar.addEventListener("click", () => {
-    const nowOpen = charSwitch.classList.toggle("hidden") === false;
-    btnChangeChar.setAttribute("aria-expanded", nowOpen ? "true" : "false");
-  });
 
   function onEnterLounge(room) {
     player.x = SPAWN.x;
@@ -3311,7 +3217,7 @@
     updateNearZone();
     startMap();
     updateMapHeader();
-    drawAvatar();
+    refreshAllCharacterCanvases();
     switchRoom(room || "quiz");
     const z = zoneByRoom(room || "quiz");
     if (z) walkToZone(z.id);
@@ -3320,25 +3226,19 @@
     stopMap();
     moveTarget = null;
     hideActionPill();
-    if (!charSwitch.classList.contains("hidden")) {
-      charSwitch.classList.add("hidden");
-      btnChangeChar.setAttribute("aria-expanded", "false");
-    }
   }
 
-  buildCharCards(document.getElementById("char-grid-entry"));
-  buildCharCards(document.getElementById("char-grid-lounge"));
-  drawAvatar();
   updateMapHeader();
+  refreshAllCharacterCanvases();
   if (window.ResizeObserver) {
     new ResizeObserver(scheduleResize).observe(mapWrap);
   }
   window.addEventListener("resize", scheduleResize);
   function refreshAllCharacterCanvases() {
-    document.querySelectorAll("canvas.char-thumb").forEach(cv => {
-      if (cv.parentElement) drawThumb(cv, cv.parentElement.dataset.char);
-    });
-    drawAvatar();
+    drawMascot(document.getElementById("entry-sheep-canvas"));
+    drawMascot(document.getElementById("char-pill-avatar"));
+    if (!mapRunning) return;
+    renderScene(mapTime);
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
