@@ -2391,7 +2391,10 @@
   const vipMapImg = new Image();
   let vipMapReady = false;
   vipMapImg.onload = () => { vipMapReady = true; if (mapRunning) renderScene(mapTime); };
-  vipMapImg.src = "vip_lounge_map.png";
+  vipMapImg.onerror = () => {
+    if (!vipMapImg.dataset.fallback) { vipMapImg.dataset.fallback = "1"; vipMapImg.src = "vip_lounge_map.png"; }
+  };
+  vipMapImg.src = "vip_lounge_map.png?v=20261228";
 
   /* ---------- 걷기 경로: 가구 풋프린트를 피해 가는 가시성 그래프 ---------- */
   const WALK_OBST = [
