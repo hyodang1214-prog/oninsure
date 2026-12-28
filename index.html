@@ -973,55 +973,6 @@
   .map-action-pill.show { display: inline-flex; }
   .map-action-pill:active { background: linear-gradient(180deg, #A63A24, #8E2F1C); }
   .map-action-pill:focus-visible { outline: 2px solid #FFF7EB; outline-offset: 2px; }
-  .dpad {
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    z-index: 3;
-    display: grid;
-    grid-template-columns: repeat(3, 28px);
-    grid-template-rows: repeat(3, 28px);
-    gap: 2px;
-  }
-  .dpad-btn {
-    appearance: none;
-    padding: 0;
-    border: 1px solid rgba(255, 248, 236, 0.55);
-    background: rgba(45, 28, 14, 0.50);
-    color: #FFF8EC;
-    border-radius: 9px;
-    font-size: 10px;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
-    backdrop-filter: blur(4px);
-    opacity: 0.86;
-    transition: background 100ms ease, transform 80ms ease;
-  }
-  .dpad-btn.pressed, .dpad-btn:active {
-    background: rgba(184, 66, 43, 0.90);
-    transform: scale(0.94);
-    opacity: 1;
-  }
-  .dpad-up { grid-column: 2; grid-row: 1; }
-  .dpad-left { grid-column: 1; grid-row: 2; }
-  .dpad-right { grid-column: 3; grid-row: 2; }
-  .dpad-down { grid-column: 2; grid-row: 3; }
-  @media (max-width: 420px) {
-    .dpad {
-      right: 5px;
-      bottom: 5px;
-      grid-template-columns: repeat(3, 24px);
-      grid-template-rows: repeat(3, 24px);
-    }
-    .dpad-btn { font-size: 8.5px; border-radius: 7px; }
-  }
 
   .hidden { display: none !important; }
   .foot-note {
@@ -1085,7 +1036,7 @@
     <div class="map-head">
       <div class="map-head-text">
         <div class="map-title">☕ 카페 라운지 맵</div>
-        <div class="map-sub"><span id="map-char-name">다정한 여우</span>와 함께 · 탭하거나 방향키·WASD로 이동</div>
+        <div class="map-sub"><span id="map-char-name">다정한 여우</span>와 함께 · 원하는 곳을 터치해 둘러보세요</div>
       </div>
       <button class="char-pill" id="btn-change-char" type="button" aria-expanded="false" aria-controls="char-switch">
         <canvas id="char-pill-avatar" width="48" height="48" aria-hidden="true"></canvas>
@@ -1097,13 +1048,7 @@
       <div class="char-grid" id="char-grid-lounge" role="radiogroup" aria-label="함께 둘러볼 캐릭터 선택"></div>
     </div>
     <div class="map-wrap" id="map-wrap">
-      <canvas id="lounge-map" width="720" height="540" tabindex="0" role="application" aria-label="카페 라운지 맵. 캐릭터를 움직여 다섯 개 공간을 둘러볼 수 있습니다."></canvas>
-      <div class="dpad" id="dpad" role="group" aria-label="캐릭터 이동 방향">
-        <button class="dpad-btn dpad-up" type="button" data-dir="up" aria-label="위로 이동">▲</button>
-        <button class="dpad-btn dpad-left" type="button" data-dir="left" aria-label="왼쪽으로 이동">◀</button>
-        <button class="dpad-btn dpad-right" type="button" data-dir="right" aria-label="오른쪽으로 이동">▶</button>
-        <button class="dpad-btn dpad-down" type="button" data-dir="down" aria-label="아래로 이동">▼</button>
-      </div>
+      <canvas id="lounge-map" width="720" height="540" role="img" aria-label="카페 라운지 맵. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
     </div>
     <div class="map-cta" id="map-cta">
       <span class="map-cta-hint" id="map-cta-hint">공간에 가까이 가면 열 수 있어요</span>
@@ -1902,7 +1847,6 @@
   let mapLastTs = 0;
   let mapTime = 0;
   let resizeRaf = 0;
-  const held = { up: false, down: false, left: false, right: false };
 
   function drawShield(ctx, cx, cy, s, color) {
     ctx.fillStyle = color;
@@ -2481,22 +2425,7 @@
     player.y = Math.max(30, Math.min(LH - 20, player.y));
   }
   function updatePlayer(dt) {
-    let ix = 0, iy = 0;
-    if (held.left) ix -= 1;
-    if (held.right) ix += 1;
-    if (held.up) iy -= 1;
-    if (held.down) iy += 1;
-    if (ix || iy) {
-      moveTarget = null;
-      const len = Math.hypot(ix, iy) || 1;
-      player.x += (ix / len) * WALK_SPEED * dt;
-      player.y += (iy / len) * WALK_SPEED * dt;
-      if (ix > 0) player.dir = 1;
-      else if (ix < 0) player.dir = -1;
-      clampPlayer();
-      player.moving = true;
-      player.phase += dt * 12.5;
-    } else if (moveTarget) {
+    if (moveTarget) {
       const dx = moveTarget.x - player.x;
       const dy = moveTarget.y - player.y;
       const dist = Math.hypot(dx, dy);
@@ -2638,61 +2567,6 @@
     if (nearZoneId) openZone(nearZoneId);
   });
 
-  // On-screen D-pad
-  document.querySelectorAll(".dpad-btn").forEach(btn => {
-    const dir = btn.dataset.dir;
-    const set = (on) => {
-      held[dir] = on;
-      btn.classList.toggle("pressed", on);
-    };
-    btn.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
-      set(true);
-    });
-    const off = () => set(false);
-    btn.addEventListener("pointerup", off);
-    btn.addEventListener("pointercancel", off);
-    btn.addEventListener("lostpointercapture", off);
-    btn.addEventListener("contextmenu", (e) => e.preventDefault());
-  });
-
-  // Keyboard: WASD / Arrow keys + Enter to open near zone
-  const KEY_DIRS = {
-    ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
-    w: "up", s: "down", a: "left", d: "right",
-    W: "up", S: "down", A: "left", D: "right"
-  };
-  window.addEventListener("keydown", (e) => {
-    if (!mapRunning) return;
-    const tag = (e.target && e.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    const mr = mapWrap.getBoundingClientRect();
-    const mapVisible = mr.bottom > 0 && mr.top < (window.innerHeight || document.documentElement.clientHeight);
-    if (!mapVisible) return;
-    if (e.key === "Enter" && nearZoneId) {
-      const activeTag = (document.activeElement && document.activeElement.tagName) || "";
-      if (activeTag !== "BUTTON" && activeTag !== "A") {
-        e.preventDefault();
-        openZone(nearZoneId);
-        return;
-      }
-    }
-    const dir = KEY_DIRS[e.key];
-    if (!dir) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    e.preventDefault();
-    held[dir] = true;
-  });
-  window.addEventListener("keyup", (e) => {
-    const dir = KEY_DIRS[e.key];
-    if (dir) held[dir] = false;
-  });
-  window.addEventListener("blur", () => {
-    held.up = held.down = held.left = held.right = false;
-    document.querySelectorAll(".dpad-btn.pressed").forEach(b => b.classList.remove("pressed"));
-  });
-
   // Character cards & switching
   function drawThumb(canvasEl, kind) {
     const c = canvasEl.getContext("2d");
@@ -2772,7 +2646,6 @@
     player.moving = false;
     player.phase = 0;
     moveTarget = null;
-    held.up = held.down = held.left = held.right = false;
     mapTime = 0;
     updateNearZone();
     startMap();
@@ -2784,7 +2657,6 @@
   }
   function onLeaveLounge() {
     stopMap();
-    held.up = held.down = held.left = held.right = false;
     moveTarget = null;
     hideActionPill();
     if (!charSwitch.classList.contains("hidden")) {
