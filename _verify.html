@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>360px 검증</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101010; }
+  .row { display: flex; gap: 16px; padding: 8px; align-items: flex-start; }
+  .phone { width: 360px; flex: 0 0 360px; background: #000; }
+  iframe { display: block; width: 360px; height: 860px; border: 0; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="phone"><iframe id="f1" src="./?v=8d0f7d3"></iframe></div>
+  <div class="phone"><iframe id="f2" src="./?v=8d0f7d3"></iframe></div>
+</div>
+<script>
+  var f2 = document.getElementById('f2');
+  f2.addEventListener('load', function () {
+    setTimeout(function () {
+      try { f2.contentDocument.getElementById('btn-enter').click(); } catch (e) { document.title = 'ERR ' + e.message; }
+    }, 500);
+  });
+</script>
+</body>
+</html>
