@@ -982,6 +982,9 @@
     line-height: 1.45;
     color: var(--ink-faint);
   }
+  @media (max-width: 380px) {
+    .map-title { font-size: 15px; }
+  }
   .char-pill {
     display: inline-flex;
     align-items: center;
@@ -2351,7 +2354,7 @@
   const WALK_SPEED = 104;
   const SPAWN = { x: 178, y: 146 };
   const ZONES = [
-    { id: "quiz", room: "quiz", emoji: "🧮", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [44, 22, 116, 68], labelY: 34.5, stand: { x: 102, y: 94 }, accent: "#D98A3E" },
+    { id: "quiz", room: "quiz", emoji: "📋", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [44, 22, 116, 68], labelY: 34.5, stand: { x: 102, y: 94 }, accent: "#D98A3E" },
     { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [218, 22, 118, 68], labelY: 34.5, stand: { x: 277, y: 94 }, accent: "#6E9C8B" },
     { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [246, 104, 94, 64], labelY: 115.5, stand: { x: 232, y: 140 }, accent: "#C96F4A" },
     { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [14, 174, 108, 66], labelY: 185.5, stand: { x: 88, y: 166 }, accent: "#C9A24B" },
