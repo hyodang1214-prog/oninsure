@@ -1478,7 +1478,7 @@
     <button class="room-tab" data-room="pillars">🏛️ 4대 보장 안내실</button>
     <button class="room-tab" data-room="qna">💬 보험 Q&A</button>
     <button class="room-tab" data-room="wisdom">🕊️ 오늘의 보장 한마디</button>
-    <button class="room-tab" data-room="ask">💬 팀장님께 물어보기</button>
+    <button class="room-tab" data-room="ask">☕ 차 한잔 하실래요?</button>
     <button class="room-tab" data-room="fortune">🍀 오늘·신년 운세</button>
   </nav>
 
@@ -2359,16 +2359,16 @@
   /* ---------- 🥂 VIP 다크 골드 일러스트 라운지 맵 ---------- */
   const LW = 360, LH = 270;
   const MAP_FONT = '700 14px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
-  const CHAR_SCALE = 1.0;
+  const CHAR_SCALE = 1.16;
   const WALK_SPEED = 104;
-  const SPAWN = { x: 282, y: 135 };
+  const SPAWN = { x: 252, y: 136 };
   const ZONES = [
-    { id: "quiz", room: "quiz", emoji: "📋", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [112, 72, 56, 55], labelCX: 140, labelY: 44, stand: { x: 163, y: 131 } },
-    { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [223, 33, 90, 88], labelCX: 268, labelY: 24, stand: { x: 262, y: 118 } },
-    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [46, 79, 42, 44], labelCX: 67, labelY: 70, stand: { x: 142, y: 134 } },
-    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [174, 98, 80, 60], labelCX: 214, labelY: 87, stand: { x: 207, y: 146 } },
-    { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [80, 124, 129, 85], labelCX: 145, labelY: 215, stand: { x: 158, y: 195 } },
-    { id: "fortune", room: "fortune", emoji: "🍀", label: "행운 운세", action: "오늘·신년 운세 열기", rect: [246, 148, 58, 51], labelCX: 272, labelY: 213, stand: { x: 228, y: 186 } }
+    { id: "quiz", room: "quiz", emoji: "📋", label: "1분 자가진단", action: "1분 자가진단 열기", rect: [141, 88, 78, 60], labelCX: 180, labelY: 13, stand: { x: 186, y: 153 } },
+    { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [276, 20, 80, 100], labelCX: 312, labelY: 13, stand: { x: 311, y: 132 } },
+    { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [22, 28, 56, 52], labelCX: 59.5, labelY: 13, stand: { x: 51, y: 136 } },
+    { id: "ask", room: "ask", emoji: "☕", label: "차 한잔 하실래요?", action: "차 한잔 하실래요? 열기", rect: [118, 171, 128, 71], labelCX: 196, labelY: 155, stand: { x: 236, y: 238 } },
+    { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [8, 140, 110, 88], labelCX: 72, labelY: 240, stand: { x: 86, y: 228 } },
+    { id: "fortune", room: "fortune", emoji: "🍀", label: "행운 운세", action: "오늘·신년 운세 열기", rect: [270, 148, 70, 74], labelCX: 296, labelY: 236, stand: { x: 261, y: 207 } }
   ];
 
   const canvas = document.getElementById("lounge-map");
@@ -2395,26 +2395,24 @@
 
   /* ---------- 걷기 경로: 가구 풋프린트를 피해 가는 가시성 그래프 ---------- */
   const WALK_OBST = [
-    { k: "r", x: 112, y: 72, w: 56, h: 55 },                         // 1분 자가진단 월넛 데스크·체어
-    { k: "e", cx: 110.5, cy: 143, rx: 24, ry: 17 },                  // Q&A 암체어(위)
-    { k: "p", pts: [[127, 152], [153, 146], [181, 170], [154, 187]] }, // Q&A 낮은 티테이블
-    { k: "r", x: 78, y: 156, w: 75, h: 53 },                         // Q&A 체스터필드 소파
-    { k: "e", cx: 187, cy: 185, rx: 23, ry: 23 },                    // Q&A 암체어(아래)
-    { k: "e", cx: 219, cy: 115.5, rx: 27, ry: 13.5 },                // 팀장님 상담 테이블 상판
-    { k: "r", x: 211, y: 122, w: 21, h: 23 },                        // 상담 테이블 받침
-    { k: "e", cx: 193, cy: 117, rx: 19, ry: 21 },                    // 상담 체어(왼쪽)
-    { k: "e", cx: 241, cy: 141, rx: 19, ry: 17 },                    // 상담 체어(오른쪽)
-    { k: "p", pts: [[265, 152], [292, 155], [293, 186], [276, 197], [262, 184], [262, 164]] }, // 행운 운세 테이블
-    { k: "e", cx: 257, cy: 186, rx: 11.5, ry: 12.5 },                // 운세 스툴(왼쪽)
-    { k: "e", cx: 295, cy: 168, rx: 9.5, ry: 11.5 },                 // 운세 스툴(오른쪽)
-    { k: "p", pts: [[223, 0], [360, 0], [360, 122], [313, 122], [223, 90]] } // 4대 보장 책장
+    { k: "r", x: 141, y: 88, w: 76, h: 52 },                          // 1분 자가진단 월넛 책상
+    { k: "e", cx: 186, cy: 124, rx: 20, ry: 25 },                     // 자가진단 책상 의자
+    { k: "p", pts: [[36, 142], [76, 145], [78, 158], [68, 178], [58, 198], [50, 221], [12, 219], [8, 196], [14, 174], [24, 154]] }, // Q&A 체스터필드 소파
+    { k: "p", pts: [[62, 170], [98, 163], [108, 178], [106, 202], [96, 214], [64, 214], [58, 192]] }, // Q&A 티테이블
+    { k: "e", cx: 138, cy: 210, rx: 23, ry: 32 },                     // 팀장님 상담 체어(왼쪽)
+    { k: "e", cx: 182, cy: 202, rx: 30, ry: 19 },                     // 상담 테이블 상판
+    { k: "e", cx: 183, cy: 234, rx: 20, ry: 10 },                     // 상담 테이블 받침
+    { k: "e", cx: 218, cy: 208, rx: 22, ry: 28 },                     // 상담 체어(오른쪽 · 손님 자리)
+    { k: "e", cx: 306, cy: 186, rx: 34, ry: 36 },                     // 행운 운세 테이블
+    { k: "r", x: 276, y: 20, w: 80, h: 102 }                           // 4대 보장 책장
   ];
   const WALK_NODES = [
-    { x: 163, y: 131 }, { x: 262, y: 118 }, { x: 142, y: 134 }, { x: 158, y: 195 }, { x: 207, y: 146 }, { x: 228, y: 186 },
-    { x: 282, y: 135 }, { x: 264, y: 150 }, { x: 255, y: 167 }, { x: 220, y: 167 }, { x: 187, y: 143 }, { x: 170, y: 212 }, { x: 212, y: 212 }
+    { x: 70, y: 132 }, { x: 112, y: 140 }, { x: 126, y: 162 }, { x: 178, y: 162 }, { x: 233, y: 138 },
+    { x: 311, y: 132 }, { x: 256, y: 190 }, { x: 290, y: 245 }, { x: 186, y: 250 }, { x: 74, y: 244 }
   ];
-  /* 클릭으로 걸어갈 수 있는 라운지 바닥 영역 (벽·배경 밖은 무시) */
-  const FLOOR_POLY = [[30, 143], [195, 100], [223, 90], [313, 122], [338, 172], [176, 247], [52, 180]];
+  /* 클릭으로 걸어갈 수 있는 라운지 바닥 영역 (벽 위·방 밖은 무시) */
+  const FLOOR_POLY = [[6, 126], [354, 126], [354, 262], [6, 262]];
+  const WALK_BOUNDS = { x0: 10, y0: 128, x1: 350, y1: 258 };
   const WALK_PAD = 1.2;
 
   function walkPointBlocked(x, y, pad) {
@@ -2695,8 +2693,8 @@
   }
 
   function clampPlayer() {
-    player.x = Math.max(18, Math.min(LW - 18, player.x));
-    player.y = Math.max(30, Math.min(LH - 20, player.y));
+    player.x = Math.max(WALK_BOUNDS.x0, Math.min(WALK_BOUNDS.x1, player.x));
+    player.y = Math.max(WALK_BOUNDS.y0, Math.min(WALK_BOUNDS.y1, player.y));
   }
   function updatePlayer(dt) {
     if (moveTarget) {
@@ -2817,8 +2815,8 @@
     }
   }
   function walkToPoint(x, y, onArrive) {
-    x = Math.max(18, Math.min(LW - 18, x));
-    y = Math.max(30, Math.min(LH - 20, y));
+    x = Math.max(WALK_BOUNDS.x0, Math.min(WALK_BOUNDS.x1, x));
+    y = Math.max(WALK_BOUNDS.y0, Math.min(WALK_BOUNDS.y1, y));
     startWalking(x, y, onArrive);
   }
   function walkToZone(zoneId, onArrive) {
@@ -2860,7 +2858,7 @@
       }
       return;
     }
-    if (pointInPoly(FLOOR_POLY, lx, ly)) walkToPoint(lx, ly);
+    if (pointInPoly(FLOOR_POLY, lx, ly) && !walkPointBlocked(lx, ly, WALK_PAD)) walkToPoint(lx, ly);
   });
 
   // Hover highlight (desktop pointer) — champagne gold glow follows the cursor
