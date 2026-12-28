@@ -35,6 +35,9 @@
     --gold-deep: #C9A45C;
     --gold-dark: #9C7A3C;
     --gold-grad: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
+    --soft-yellow-grad: linear-gradient(180deg, #FFF5C0 0%, #FDED9F 48%, #FCE27C 100%);
+    --soft-yellow-border: rgba(255, 240, 170, 0.78);
+    --on-soft-yellow: #1d170b;
     --on-gold: #1C160C;
     --accent: #E6C687;
     --accent-soft: rgba(230, 198, 135, 0.20);
@@ -299,22 +302,22 @@
     max-width: 240px;
     min-height: 50px;
     border-radius: 14px;
-    background: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
-    border: 1px solid rgba(255, 242, 210, 0.80);
-    color: #1C160C;
+    background: var(--soft-yellow-grad);
+    border: 1.5px solid var(--soft-yellow-border);
+    color: var(--on-soft-yellow);
     font: inherit;
     font-size: 16.5px;
     font-weight: 800;
     letter-spacing: 0.08em;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(230, 198, 135, 0.28), inset 0 1px 0 rgba(255, 250, 235, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 236, 160, 0.42), inset 0 1px 0 rgba(255, 255, 246, 0.75);
     transition: transform 120ms ease, opacity 120ms ease, box-shadow 140ms ease;
   }
   .btn-enter:hover {
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 30px rgba(230, 198, 135, 0.40), inset 0 1px 0 rgba(255, 250, 235, 0.60);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 32px rgba(255, 236, 160, 0.55), inset 0 1px 0 rgba(255, 255, 246, 0.80);
   }
   .btn-enter:active { transform: scale(0.97); }
-  .btn-enter:focus-visible { outline: 2px solid #F4DEAE; outline-offset: 3px; }
+  .btn-enter:focus-visible { outline: 2px solid #FFF5C0; outline-offset: 3px; }
   .btn-enter-sub {
     appearance: none;
     border: 1px solid rgba(230, 198, 135, 0.42);
@@ -472,11 +475,11 @@
     transition: all 140ms ease;
   }
   .room-tab.active {
-    background: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
-    border-color: #F4DEAE;
-    color: #1C160C;
-    font-weight: 700;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(230, 198, 135, 0.22);
+    background: var(--soft-yellow-grad);
+    border-color: rgba(255, 240, 170, 0.85);
+    color: var(--on-soft-yellow);
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 236, 160, 0.38);
   }
 
   /* Glass Card */
@@ -842,14 +845,14 @@
     font-weight: 600;
   }
   .btn-seal {
-    background: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
-    border: 1px solid rgba(255, 242, 210, 0.78);
-    color: #1C160C;
+    background: var(--soft-yellow-grad);
+    border: 1px solid var(--soft-yellow-border);
+    color: var(--on-soft-yellow);
     font-weight: 800;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30), 0 0 18px rgba(230, 198, 135, 0.20), inset 0 1px 0 rgba(255, 250, 235, 0.50);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30), 0 0 20px rgba(255, 236, 160, 0.40), inset 0 1px 0 rgba(255, 255, 246, 0.72);
   }
   .btn-seal:active { transform: translateY(1px); }
-  .btn-seal:focus-visible { outline: 2px solid #F4DEAE; outline-offset: 2px; }
+  .btn-seal:focus-visible { outline: 2px solid #FFF5C0; outline-offset: 2px; }
   .btn-soft {
     background: rgba(34, 29, 23, 0.72);
     border: 1px solid rgba(230, 198, 135, 0.34);
@@ -1122,16 +1125,16 @@
     display: none;
     align-items: center;
     justify-content: center;
-    border: 1.5px solid #F4DEAE;
-    background: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
-    color: #1C160C;
+    border: 1.5px solid rgba(255, 240, 170, 0.85);
+    background: var(--soft-yellow-grad);
+    color: var(--on-soft-yellow);
     font: inherit;
     font-size: 13.5px;
     font-weight: 800;
     min-height: 40px;
     padding: 0 16px;
     border-radius: 999px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(230, 198, 135, 0.22);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 236, 160, 0.42), inset 0 1px 0 rgba(255, 255, 246, 0.65);
     white-space: nowrap;
     max-width: 100%;
     overflow: hidden;
@@ -1139,8 +1142,8 @@
     cursor: pointer;
   }
   .map-action-pill.show { display: inline-flex; }
-  .map-action-pill:active { background: linear-gradient(180deg, #E6C687 0%, #C9A45C 60%, #B48E48 100%); }
-  .map-action-pill:focus-visible { outline: 2px solid #FFF3D6; outline-offset: 2px; }
+  .map-action-pill:active { background: linear-gradient(180deg, #FDED9F 0%, #FCE27C 60%, #F3D45E 100%); }
+  .map-action-pill:focus-visible { outline: 2px solid #FFF5C0; outline-offset: 2px; }
 
   /* Fortune Room */
   .fortune-picker {
@@ -1262,10 +1265,10 @@
     transition: background 140ms ease, color 140ms ease;
   }
   .fortune-tab.active {
-    background: linear-gradient(180deg, #F4DEAE 0%, #E6C687 46%, #C9A45C 100%);
-    color: #1C160C;
+    background: var(--soft-yellow-grad);
+    color: var(--on-soft-yellow);
     font-weight: 800;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.30), 0 0 12px rgba(230, 198, 135, 0.20);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.30), 0 0 12px rgba(255, 236, 160, 0.34);
   }
   .fortune-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 
