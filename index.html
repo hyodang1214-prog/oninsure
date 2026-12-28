@@ -975,6 +975,7 @@
     font-size: 17px;
     font-weight: 600;
     line-height: 1.3;
+    white-space: nowrap;
   }
   .map-sub {
     margin-top: 2px;
@@ -982,8 +983,16 @@
     line-height: 1.45;
     color: var(--ink-faint);
   }
-  @media (max-width: 380px) {
+  @media (max-width: 400px) {
     .map-title { font-size: 15px; letter-spacing: -0.02em; }
+  }
+  @media (max-width: 365px) {
+    .map-title { font-size: 14px; }
+  }
+  @media (max-width: 345px) {
+    .map-head { flex-wrap: wrap; row-gap: 6px; }
+    .map-head-text { flex: 1 1 100%; }
+    .char-pill { margin-left: auto; }
   }
   .char-pill {
     display: inline-flex;
@@ -1445,10 +1454,10 @@
   </header>
 
   <!-- Interactive 2D Cafe Lounge Map -->
-  <section class="card map-card" aria-label="온인슈어 라운지">
+  <section class="card map-card" aria-label="이효정의 온인슈어 라운지">
     <div class="map-head">
       <div class="map-head-text">
-        <div class="map-title">☕ 온인슈어 라운지</div>
+        <div class="map-title">☕ 이효정의 온인슈어 라운지</div>
         <div class="map-sub"><span id="map-char-name">복슬양</span>과 함께 · 원하는 곳을 터치해 둘러보세요</div>
       </div>
       <div class="char-pill" id="char-badge" aria-label="2027 복슬양 동행 중">
@@ -1457,7 +1466,7 @@
       </div>
     </div>
     <div class="map-wrap" id="map-wrap">
-      <canvas id="lounge-map" width="720" height="540" role="img" aria-label="온인슈어 라운지. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
+      <canvas id="lounge-map" width="720" height="540" role="img" aria-label="이효정의 온인슈어 라운지. 원하는 곳을 터치하면 캐릭터가 걸어가고, 공간에 가까이 가면 열 수 있습니다."></canvas>
     </div>
     <div class="map-cta" id="map-cta">
       <span class="map-cta-hint" id="map-cta-hint">공간에 가까이 가면 열 수 있어요</span>
@@ -1465,7 +1474,7 @@
     </div>
   </section>
 
-  <nav class="room-nav" aria-label="온인슈어 라운지 메뉴">
+  <nav class="room-nav" aria-label="이효정의 온인슈어 라운지 메뉴">
     <button class="room-tab active" data-room="quiz">🧭 1분 자가진단</button>
     <button class="room-tab" data-room="pillars">🏛️ 4대 보장 안내실</button>
     <button class="room-tab" data-room="qna">💬 Q&A 게시판</button>
