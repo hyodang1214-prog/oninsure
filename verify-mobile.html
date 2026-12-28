@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>verify-mobile</title>
+<style>
+  body { margin: 0; background: #333; display: flex; gap: 16px; padding: 10px; font-family: sans-serif; color: #fff; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  iframe { border: 2px solid #f0f; background: #fff; display: block; }
+  pre { margin: 0; font-size: 11px; white-space: pre-wrap; max-width: 380px; }
+</style>
+</head>
+<body>
+  <div class="col"><div>360 x 780</div><iframe id="f1" src="index.html?v=clean2" width="360" height="780"></iframe></div>
+  <div class="col"><div>320 x 640</div><iframe id="f2" src="index.html?v=clean2" width="320" height="640"></iframe></div>
+  <pre id="out">measuring...</pre>
+  <script>
+    window.__report = () => {
+      const res = {};
+      for (const id of ["f1", "f2"]) {
+        try {
+          const frame = document.getElementById(id);
+          const d = frame.contentDocument;
+          const w = frame.contentWindow;
+          const de = d.documentElement;
+          const els = [...d.querySelectorAll("body *")].filter(el => {
+            const r = el.getBoundingClientRect();
+            const cs = w.getComputedStyle(el);
+            if (cs.position === "fixed") return false;
+            return r.right > w.innerWidth + 1 && r.width > 0;
+          }).slice(0, 10).map(el => el.tagName + "." + el.className + " right=" + Math.round(el.getBoundingClientRect().right));
+          const txt = d.body.innerText;
+          res[id] = {
+            clientW: de.clientWidth, innerW: w.innerWidth, scrollW: de.scrollWidth, overflow: de.scrollWidth > de.clientWidth, offRight: els,
+            dpad: d.querySelectorAll(".dpad, .dpad-btn").length,
+            hasWASD: txt.includes("WASD"), hasArrowWord: txt.includes("방향키"),
+            mapSub: (d.querySelector(".map-sub") || {}).textContent || null,
+            canvasRole: (d.getElementById("lounge-map") || {getAttribute:()=>null}).getAttribute("role"),
+            canvasTabindex: (d.getElementById("lounge-map") || {getAttribute:()=>null}).getAttribute("tabindex"),
+            canvasRect: (() => { const c = d.getElementById("lounge-map"); if (!c) return null; const r = c.getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height)}; })(),
+            navOverflowX: (() => { const n = d.querySelector(".room-nav"); return n ? n.scrollWidth > n.clientWidth : null; })(),
+            errs: (w.__errs || []).slice()
+          };
+        } catch (e) { res[id] = String(e); }
+      }
+      return res;
+    };
+    window.addEventListener("load", () => setTimeout(() => {
+      // install error listeners inside both frames
+      for (const id of ["f1", "f2"]) {
+        try {
+          const w = document.getElementById(id).contentWindow;
+          w.__errs = [];
+          w.addEventListener("error", e => w.__errs.push(String(e.message || e.error)));
+          w.addEventListener("unhandledrejection", e => w.__errs.push("rej:" + String(e.reason)));
+        } catch (e) {}
+      }
+      document.getElementById("out").textContent = JSON.stringify(window.__report(), null, 1);
+    }, 900));
+  </script>
+</body>
+</html>
