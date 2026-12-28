@@ -1440,6 +1440,182 @@
     text-align: center;
   }
 
+  /* Private Guestbook Room */
+  .gb-head { min-width: 0; }
+  .gb-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gb-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(244, 222, 174, 0.22) 0%, rgba(201, 164, 92, 0.14) 100%);
+    border: 1px solid rgba(230, 198, 135, 0.55);
+    color: var(--gold-light);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.20);
+  }
+  .gb-count-badge b { font-weight: 800; }
+  .gb-privacy {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .gb-counter {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(230, 198, 135, 0.20) 0%, rgba(230, 198, 135, 0) 55%),
+      linear-gradient(180deg, rgba(38, 32, 24, 0.92) 0%, rgba(20, 17, 13, 0.92) 100%);
+    border: 1px solid rgba(230, 198, 135, 0.44);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 240, 205, 0.14);
+    min-width: 0;
+  }
+  .gb-counter-num {
+    flex-shrink: 0;
+    min-width: 44px;
+    text-align: center;
+    font-family: Hahmlet, serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold-light);
+    text-shadow: 0 0 20px rgba(230, 198, 135, 0.35);
+  }
+  .gb-counter-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    word-break: keep-all;
+  }
+  .gb-counter-text strong {
+    color: var(--gold-light);
+    font-weight: 800;
+    font-size: 16px;
+    margin: 0 1px;
+  }
+  .gb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .gb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .gb-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .gb-optional {
+    font-weight: 500;
+    color: var(--ink-faint);
+    font-size: 12px;
+  }
+  .gb-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    border: 1px solid rgba(230, 198, 135, 0.36);
+    background: linear-gradient(180deg, rgba(30, 26, 20, 0.86) 0%, rgba(19, 16, 13, 0.86) 100%);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.06);
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  .gb-input::placeholder { color: var(--ink-faint); }
+  .gb-input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(230, 198, 135, 0.18);
+  }
+  .gb-textarea {
+    min-height: 104px;
+    resize: vertical;
+  }
+  .gb-submit { width: 100%; }
+  .gb-submit:disabled { opacity: 0.72; cursor: default; }
+  .gb-status {
+    margin: 0;
+    min-height: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--gold);
+  }
+  .gb-status.err { color: var(--warn); }
+  .gb-done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 16px;
+    border-radius: 18px;
+    text-align: center;
+    background:
+      radial-gradient(120% 160% at 50% 0%, rgba(230, 198, 135, 0.18) 0%, rgba(230, 198, 135, 0) 60%),
+      linear-gradient(180deg, rgba(38, 32, 24, 0.92) 0%, rgba(20, 17, 13, 0.92) 100%);
+    border: 1px solid rgba(230, 198, 135, 0.44);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 240, 205, 0.14);
+    min-width: 0;
+  }
+  .gb-done-icon { font-size: 30px; line-height: 1; }
+  .gb-done-title {
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFF7EB;
+  }
+  .gb-done-text {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .gb-done .btn { width: 100%; }
+  .gb-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px dashed rgba(230, 198, 135, 0.5);
+    background: rgba(255, 255, 255, 0.04);
+    min-width: 0;
+  }
+  .gb-fallback-text {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    text-align: center;
+    word-break: keep-all;
+  }
+  .gb-fallback .btn { width: 100%; }
+
   .hidden { display: none !important; }
   .foot-note {
     text-align: center;
@@ -1550,6 +1726,7 @@
     <button class="room-tab" data-room="wisdom">🕊️ 오늘의 보장 한마디</button>
     <button class="room-tab" data-room="ask">☕ 편하게 대화 나눠요</button>
     <button class="room-tab" data-room="fortune">🍀 건강운</button>
+    <button class="room-tab" data-room="guestbook">✍️ 방명록</button>
   </nav>
 
   <!-- Room 1: 1-Min Self Checkup -->
@@ -1850,6 +2027,47 @@
     <p class="fortune-source">건강운은 재미와 일상 건강 관리를 응원하기 위한 참고용이에요.</p>
   </section>
 
+  <!-- Room 7: Private Guestbook (only 이효정 can read messages) -->
+  <section class="card hidden" id="room-guestbook">
+    <div class="gb-head">
+      <div class="gb-title-row">
+        <h2 class="sec-serif" style="margin:0;">✍️ 방명록</h2>
+        <span class="gb-count-badge" id="gb-count-badge">총 <b id="gb-count-badge-num">0</b>건</span>
+      </div>
+      <p class="gb-privacy">남겨 주신 글은 이효정 님만 볼 수 있어요 🔒</p>
+    </div>
+
+    <div class="gb-counter" aria-label="방명록 참여 수">
+      <div class="gb-counter-num" id="gb-count" aria-hidden="true">0</div>
+      <div class="gb-counter-text" aria-live="polite">지금까지 <strong id="gb-count-inline">0</strong>분이 방명록을 남겼어요</div>
+    </div>
+
+    <form class="gb-form" id="gb-form" novalidate autocomplete="off">
+      <label class="gb-field" for="gb-name">
+        <span class="gb-label">이름 또는 별명 <span class="gb-optional">(선택)</span></span>
+        <input class="gb-input" id="gb-name" name="gb-name" type="text" maxlength="20" autocomplete="nickname" placeholder="예: 따뜻한 이웃">
+      </label>
+      <label class="gb-field" for="gb-message">
+        <span class="gb-label">따뜻한 한마디</span>
+        <textarea class="gb-input gb-textarea" id="gb-message" name="gb-message" maxlength="400" rows="3" placeholder="이효정 팀장님께 전하고 싶은 한마디를 남겨 주세요" required></textarea>
+      </label>
+      <button class="btn btn-seal gb-submit" id="gb-submit" type="submit">✍️ 방명록 남기기</button>
+      <p class="gb-status" id="gb-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="gb-fallback hidden" id="gb-fallback">
+      <p class="gb-fallback-text">지금은 이 화면에서 바로 남기기가 어려워요.<br>아래 버튼으로 방명록을 열어 남겨 주세요.</p>
+      <a class="btn btn-seal" id="gb-fallback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScxhXCrZGfOLaYTTZeAEdx7fsNpV7utVsiMI057FJJcrkvsdQ/viewform" target="_blank" rel="noopener">✍️ 방명록 작성 화면 열기</a>
+    </div>
+
+    <div class="gb-done hidden" id="gb-done">
+      <div class="gb-done-icon" aria-hidden="true">💌</div>
+      <div class="gb-done-title">방명록을 남겨 주셔서 고마워요</div>
+      <p class="gb-done-text">남겨 주신 마음은 <strong style="color:#F4DEAE;">이효정 님만</strong> 확인해요 🔒</p>
+      <button class="btn btn-soft" id="gb-again" type="button">한마디 더 남기기</button>
+    </div>
+  </section>
+
   <!-- Persistent Consultant CTA -->
   <section class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
@@ -1985,7 +2203,7 @@
   // Room switching
   const roomTabs = document.querySelectorAll(".room-tab");
   const roomNav = document.querySelector(".room-nav");
-  const rooms = ["quiz", "pillars", "qna", "wisdom", "ask", "fortune"];
+  const rooms = ["quiz", "pillars", "qna", "wisdom", "ask", "fortune", "guestbook"];
   function centerActiveTab() {
     const active = roomNav.querySelector(".room-tab.active");
     if (!active || roomNav.scrollWidth <= roomNav.clientWidth) return;
@@ -3454,6 +3672,182 @@
       if (z) { fortuneZodiac = z; syncZodiacButtons(); renderFortune(); }
     }
   }
+
+  /* =========================================================
+     ✍️ 비공개 방명록 + 공개 카운터
+     - 남긴 글은 구글 폼(이효정 계정 전용)에만 저장되고 페이지에는 보이지 않아요.
+     - 페이지에는 개수만 공개돼요(구글 시트 'count' 탭 A1 셀 = 숫자 하나).
+     ========================================================= */
+  const GUESTBOOK = {
+    formAction: "https://docs.google.com/forms/d/e/1FAIpQLScxhXCrZGfOLaYTTZeAEdx7fsNpV7utVsiMI057FJJcrkvsdQ/formResponse",
+    viewUrl: "https://docs.google.com/forms/d/e/1FAIpQLScxhXCrZGfOLaYTTZeAEdx7fsNpV7utVsiMI057FJJcrkvsdQ/viewform",
+    entryName: "entry.882025185",
+    entryMessage: "entry.1621790437",
+    sheetId: "1L-lbnPH1-hh_enn_168pUQ2D8GO2ys-A4Lwq4sUbF-A",
+    sheetTab: "count",
+    baseCount: 0
+  };
+  const GB_STORED_COUNT_KEY = "oninsure_guestbook_count";
+  const GB_PENDING_KEY = "oninsure_guestbook_pending";
+  let gbLiveCount = null;
+  let gbSubmitting = false;
+
+  function gbToCount(v) {
+    const n = parseInt(v, 10);
+    return isFinite(n) && n >= 0 ? n : 0;
+  }
+  function gbReadPending() {
+    try {
+      const raw = localStorage.getItem(GB_PENDING_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (p && typeof p.base === "number") return p;
+    } catch (e) {}
+    return null;
+  }
+  function gbWritePending(p) {
+    try {
+      if (p) localStorage.setItem(GB_PENDING_KEY, JSON.stringify(p));
+      else localStorage.removeItem(GB_PENDING_KEY);
+    } catch (e) {}
+  }
+  function gbStoredCount() {
+    try { return gbToCount(localStorage.getItem(GB_STORED_COUNT_KEY)); } catch (e) { return 0; }
+  }
+  function gbCurrentCount() {
+    let base = gbLiveCount !== null ? gbLiveCount : Math.max(GUESTBOOK.baseCount, gbStoredCount());
+    const pending = gbReadPending();
+    if (pending) {
+      if (gbLiveCount !== null && gbLiveCount > pending.base) {
+        gbWritePending(null);
+      } else {
+        base += 1;
+      }
+    }
+    return base;
+  }
+  function renderGuestbookCount() {
+    const n = String(gbCurrentCount());
+    ["gb-count", "gb-count-inline", "gb-count-badge-num"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = n;
+    });
+  }
+  function loadGuestbookCount() {
+    try {
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function(resp) {
+        try {
+          const rows = resp && resp.table && resp.table.rows;
+          if (rows && rows.length && rows[0].c && rows[0].c[0]) {
+            const v = rows[0].c[0].v;
+            const n = typeof v === "number" ? v : gbToCount(v);
+            if (isFinite(n) && n >= 0) {
+              gbLiveCount = Math.floor(n);
+              renderGuestbookCount();
+            }
+          }
+        } catch (e) {}
+      };
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://docs.google.com/spreadsheets/d/" + GUESTBOOK.sheetId +
+        "/gviz/tq?tqx=out:json&sheet=" + encodeURIComponent(GUESTBOOK.sheetTab) + "&t=" + Date.now();
+      s.onerror = function() { try { s.remove(); } catch (e) {} };
+      document.head.appendChild(s);
+    } catch (e) {}
+  }
+
+  const gbForm = document.getElementById("gb-form");
+  const gbNameInput = document.getElementById("gb-name");
+  const gbMessageInput = document.getElementById("gb-message");
+  const gbSubmitBtn = document.getElementById("gb-submit");
+  const gbStatus = document.getElementById("gb-status");
+  const gbDone = document.getElementById("gb-done");
+  const gbFallback = document.getElementById("gb-fallback");
+  const gbFallbackLink = document.getElementById("gb-fallback-link");
+
+  function gbSetStatus(msg, isError) {
+    if (!gbStatus) return;
+    gbStatus.textContent = msg || "";
+    gbStatus.classList.toggle("err", !!isError);
+  }
+  function gbShowFallback(name, message) {
+    if (gbFallbackLink) {
+      let href = GUESTBOOK.viewUrl + "?usp=pp_url";
+      if (name) href += "&" + GUESTBOOK.entryName + "=" + encodeURIComponent(name);
+      if (message) href += "&" + GUESTBOOK.entryMessage + "=" + encodeURIComponent(message);
+      gbFallbackLink.href = href;
+    }
+    if (gbFallback) gbFallback.classList.remove("hidden");
+    gbSetStatus("지금은 바로 보내기가 어려워요. 아래 버튼으로 방명록을 열어 남겨 주세요.", true);
+  }
+  if (gbForm) {
+    gbForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (gbSubmitting) return;
+      const name = ((gbNameInput && gbNameInput.value) || "").trim().slice(0, 20);
+      const message = ((gbMessageInput && gbMessageInput.value) || "").trim();
+      if (!message) {
+        gbSetStatus("따뜻한 한마디를 적어 주세요 🙂", true);
+        try { gbMessageInput.focus(); } catch (err) {}
+        return;
+      }
+      gbSubmitting = true;
+      if (gbFallback) gbFallback.classList.add("hidden");
+      if (gbSubmitBtn) { gbSubmitBtn.disabled = true; gbSubmitBtn.textContent = "남기는 중…"; }
+      gbSetStatus("방명록을 남기고 있어요…", false);
+      const fd = new FormData();
+      fd.append(GUESTBOOK.entryName, name);
+      fd.append(GUESTBOOK.entryMessage, message);
+      let ok = false;
+      let ctl = null;
+      try { if (typeof AbortController !== "undefined") ctl = new AbortController(); } catch (err) {}
+      const timer = setTimeout(() => { if (ctl) { try { ctl.abort(); } catch (err) {} } }, 8000);
+      try {
+        await fetch(GUESTBOOK.formAction, {
+          method: "POST",
+          mode: "no-cors",
+          body: fd,
+          signal: ctl ? ctl.signal : undefined
+        });
+        ok = true;
+      } catch (err) {
+        ok = false;
+      }
+      clearTimeout(timer);
+      gbSubmitting = false;
+      if (gbSubmitBtn) { gbSubmitBtn.disabled = false; gbSubmitBtn.textContent = "✍️ 방명록 남기기"; }
+      if (ok) {
+        const baseBefore = gbLiveCount !== null ? gbLiveCount : Math.max(GUESTBOOK.baseCount, gbStoredCount());
+        gbWritePending({ base: baseBefore });
+        renderGuestbookCount();
+        if (gbForm) gbForm.classList.add("hidden");
+        if (gbFallback) gbFallback.classList.add("hidden");
+        if (gbDone) gbDone.classList.remove("hidden");
+        gbSetStatus("", false);
+        if (gbNameInput) gbNameInput.value = "";
+        if (gbMessageInput) gbMessageInput.value = "";
+      } else {
+        gbShowFallback(name, message);
+      }
+    });
+  }
+  const gbAgainBtn = document.getElementById("gb-again");
+  if (gbAgainBtn) {
+    gbAgainBtn.addEventListener("click", () => {
+      if (gbDone) gbDone.classList.add("hidden");
+      if (gbForm) gbForm.classList.remove("hidden");
+      gbSetStatus("", false);
+      try { gbMessageInput.focus(); } catch (e) {}
+    });
+  }
+  const gbTabBtn = document.querySelector('.room-tab[data-room="guestbook"]');
+  if (gbTabBtn) gbTabBtn.addEventListener("click", () => { loadGuestbookCount(); renderGuestbookCount(); });
+  renderGuestbookCount();
+  loadGuestbookCount();
 
   // Share & copy link
   const SHARE_URL = "https://hyodang1214-prog.github.io/oninsure/";
