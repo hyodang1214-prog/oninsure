@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>verify-mobile-fortune</title>
+<style>
+  body { margin: 0; background: #333; display: flex; gap: 14px; padding: 10px; font-family: sans-serif; color: #fff; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 6px; }
+  iframe { border: 2px solid #f0f; background: #fff; display: block; }
+  pre { margin: 0; font-size: 11px; white-space: pre-wrap; max-width: 520px; }
+</style>
+</head>
+<body>
+  <div class="col"><div>360 x 900</div><iframe id="f1" src="index.html?v=fortune1" width="360" height="900"></iframe></div>
+  <div class="col"><div>320 x 640</div><iframe id="f2" src="index.html?v=fortune1" width="320" height="640"></iframe></div>
+  <pre id="out">measuring...</pre>
+  <script>
+    function setup(id) {
+      const frame = document.getElementById(id);
+      const d = frame.contentDocument;
+      const w = frame.contentWindow;
+      w.__errs = [];
+      w.addEventListener("error", e => w.__errs.push(String(e.message || e.error)));
+      w.addEventListener("unhandledrejection", e => w.__errs.push("rej:" + String(e.reason)));
+      // enter lounge
+      d.getElementById("btn-enter").click();
+      return new Promise(r => setTimeout(r, 500));
+    }
+    function openFortune(id) {
+      const frame = document.getElementById(id);
+      const d = frame.contentDocument;
+      d.querySelector('.room-tab[data-room="fortune"]').click();
+      const inp = d.getElementById("fortune-year");
+      inp.value = "1980";
+      inp.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
+      return new Promise(r => setTimeout(r, 600));
+    }
+    function measure(id) {
+      const frame = document.getElementById(id);
+      const d = frame.contentDocument;
+      const w = frame.contentWindow;
+      const de = d.documentElement;
+      const off = [...d.querySelectorAll("body *")].filter(el => {
+        const r = el.getBoundingClientRect();
+        const cs = w.getComputedStyle(el);
+        if (cs.position === "fixed" || r.width === 0) return false;
+        return r.right > w.innerWidth + 1;
+      }).slice(0, 8).map(el => el.tagName + "." + (el.className || "") + " right=" + Math.round(el.getBoundingClientRect().right));
+      const c = d.createElement("canvas"); const ctx = c.getContext("2d");
+      ctx.font = '700 14px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
+      const zones = [
+        ["🧮 1분 자가진단", 44,22,116,68, 34.5],
+        ["🏛️ 4대 보장", 218,22,118,68, 34.5],
+        ["💬 보험 Q&A", 246,104,94,64, 115.5],
+        ["🕊️ 오늘의 한마디", 14,174,108,66, 185.5],
+        ["☕ 팀장님 상담석", 141,184,108,68, 194.5],
+        ["🍀 행운 운세", 256,174,94,66, 185.5]
+      ];
+      const boxes = zones.map(([t,x,y,ww,hh,ly]) => {
+        const tw = ctx.measureText(t).width; const pw = tw + 16, ph = 21;
+        const cx = x + ww/2;
+        return { t, x1: +(cx-pw/2).toFixed(1), x2: +(cx+pw/2).toFixed(1), y1: +(ly-ph/2).toFixed(1), y2: +(ly+ph/2).toFixed(1) };
+      });
+      const overlaps = [];
+      for (let i=0;i<boxes.length;i++) for (let j=i+1;j<boxes.length;j++) {
+        const a=boxes[i], b=boxes[j];
+        if (a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2) overlaps.push([a.t,b.t]);
+      }
+      const oob = boxes.filter(b => b.x1 < 0 || b.x2 > 360 || b.y1 < 0 || b.y2 > 270).map(b => b.t);
+      const map = d.getElementById("lounge-map").getBoundingClientRect();
+      const grid = d.getElementById("fortune-zodiac-grid").getBoundingClientRect();
+      const firstZ = d.querySelector(".fortune-zodiac").getBoundingClientRect();
+      const tabs = [...d.querySelectorAll(".fortune-tab")].map(b => ({t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), h: Math.round(b.getBoundingClientRect().height), scrollW: b.scrollWidth}));
+      const panel = d.getElementById("fortune-panel-today").getBoundingClientRect();
+      const lucky = [...d.querySelectorAll(".fortune-lucky-item")].map(el => Math.round(el.getBoundingClientRect().width));
+      const roomNav = d.querySelector(".room-nav");
+      return {
+        innerW: w.innerWidth, clientW: de.clientWidth, scrollW: de.scrollWidth, overflow: de.scrollWidth > de.clientWidth,
+        offRight: off,
+        map: { w: Math.round(map.width), h: Math.round(map.height) },
+        labelOverlaps: overlaps, labelOob: oob,
+        zodiacBtns: d.querySelectorAll(".fortune-zodiac").length,
+        zodiacBtn: { w: Math.round(firstZ.width), h: Math.round(firstZ.height) },
+        gridW: Math.round(grid.width),
+        tabs, panelW: Math.round(panel.width), luckyW: lucky,
+        selected: (d.querySelector(".fortune-zodiac.selected") || {}).textContent,
+        yearNote: d.getElementById("fortune-year-note").textContent,
+        date: d.getElementById("fortune-today-date").textContent,
+        kw: d.getElementById("fortune-kw").textContent,
+        total: d.getElementById("fortune-total").textContent,
+        color: d.getElementById("fortune-color").textContent,
+        num: d.getElementById("fortune-num-value").textContent,
+        navScrolls: roomNav.scrollWidth > roomNav.clientWidth,
+        roomTabs: [...d.querySelectorAll(".room-tab")].map(b => b.textContent.trim()),
+        errs: (w.__errs || []).slice()
+      };
+    }
+    window.__report = () => ({ f1: measure("f1"), f2: measure("f2") });
+    window.__report2027 = () => {
+      const out = {};
+      for (const id of ["f1", "f2"]) {
+        const d = document.getElementById(id).contentDocument;
+        d.getElementById("ftab-2027").click();
+        out[id] = {
+          title: d.getElementById("fortune-2027-title").textContent,
+          samjae: d.getElementById("fortune-samjae").textContent.slice(0, 30),
+          summary: d.getElementById("fortune-2027-summary").textContent.slice(0, 24),
+          errs: (document.getElementById(id).contentWindow.__errs || []).slice()
+        };
+      }
+      return out;
+    };
+    window.addEventListener("load", () => setTimeout(async () => {
+      await setup("f1"); await setup("f2");
+      await openFortune("f1"); await openFortune("f2");
+      document.getElementById("out").textContent = JSON.stringify(window.__report(), null, 1);
+    }, 700));
+  </script>
+</body>
+</html>
