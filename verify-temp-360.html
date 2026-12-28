@@ -21,6 +21,8 @@
 </div>
 <script>
   var f = document.getElementById("f1");
+  var hp = new URLSearchParams(location.search).get("h");
+  if (hp) f.style.height = hp + "px";
   function tick() {
     try {
       var d = f.contentDocument;
@@ -42,7 +44,7 @@
         });
       }
       document.getElementById("status").textContent =
-        "cw=" + cw + " sw=" + sw + " ovf=" + (overflowEls.slice(0, 4).join(",") || "none") +
+        "cw=" + cw + " sw=" + sw + " ih=" + f.clientHeight + " ovf=" + (overflowEls.slice(0, 4).join(",") || "none") +
         "\nentryHidden=" + entryHidden + " loungeHidden=" + loungeHidden + " active=" + (active ? active.textContent.trim() : "-") +
         "\nchar=" + localStorage.getItem("oninsure_character_v1") +
         " spotlight=" + d.querySelectorAll(".char-spotlight").length +
