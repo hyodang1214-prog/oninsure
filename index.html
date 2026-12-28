@@ -367,10 +367,14 @@
     font-weight: 600;
     letter-spacing: 0.04em;
   }
+  .brand-row > div:last-child { min-width: 0; }
   .brand-sub {
     font-size: 12px;
     color: var(--ink-faint);
     margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .btn-ghost {
     appearance: none;
@@ -1473,7 +1477,7 @@
       <div class="seal seal-sm" aria-hidden="true">保</div>
       <div>
         <div class="brand-name">온인슈어</div>
-        <div class="brand-sub">한 번의 인연, 평생의 든든함 · 이효정 팀장</div>
+        <div class="brand-sub">이효정 팀장 · 라이프 보장 디렉터</div>
       </div>
     </div>
     <button class="btn-ghost" id="btn-back-entry">첫 화면</button>
