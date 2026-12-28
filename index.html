@@ -974,6 +974,311 @@
   .map-action-pill:active { background: linear-gradient(180deg, #A63A24, #8E2F1C); }
   .map-action-pill:focus-visible { outline: 2px solid #FFF7EB; outline-offset: 2px; }
 
+  /* Fortune Room */
+  .fortune-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fortune-zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .fortune-zodiac {
+    position: relative;
+    appearance: none;
+    min-height: 52px;
+    padding: 5px 2px 6px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 120ms ease, background 140ms ease, border-color 140ms ease;
+  }
+  .fortune-zodiac:active { transform: scale(0.96); }
+  .fortune-zodiac:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .fortune-zodiac .fz-emoji { font-size: 18px; line-height: 1.05; }
+  .fortune-zodiac.selected {
+    background: rgba(229, 185, 118, 0.22);
+    border-color: var(--gold);
+    box-shadow: 0 4px 14px rgba(229, 185, 118, 0.22);
+  }
+  .fortune-zodiac.selected::after {
+    content: "✓";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #3B2412;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 15px;
+    text-align: center;
+  }
+  .fortune-year-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .fortune-year-row label {
+    flex-shrink: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  #fortune-year {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.55);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #fortune-year::placeholder { color: var(--ink-faint); font-weight: 400; }
+  #fortune-year:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .fortune-year-note {
+    margin: 0;
+    min-height: 16px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-faint);
+  }
+  .fortune-year-note.warn { color: var(--warn); }
+
+  .fortune-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .fortune-tab {
+    appearance: none;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 140ms ease, color 140ms ease;
+  }
+  .fortune-tab.active {
+    background: var(--seal);
+    color: #FFF7EB;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  }
+  .fortune-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  .fortune-empty {
+    padding: 22px 16px;
+    border-radius: 16px;
+    border: 1px dashed rgba(229, 185, 118, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+  .fortune-card {
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(229, 185, 118, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+  }
+  .fortune-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-faint);
+  }
+  .fortune-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(229, 185, 118, 0.16);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .fortune-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fortune-kw {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .fortune-clover {
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .fortune-clover .off { opacity: 0.22; filter: grayscale(0.7); }
+  .fortune-total {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 17px;
+    line-height: 1.62;
+    color: #FFF7EB;
+  }
+  .fortune-2027-title {
+    margin: 0;
+    font-family: Hahmlet, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #FFF7EB;
+  }
+  .fortune-samjae {
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+  .fortune-samjae.has {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border: 1px solid rgba(251, 191, 36, 0.30);
+  }
+  .fortune-samjae.none {
+    background: var(--good-soft);
+    color: var(--good);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+  }
+  .fortune-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .fortune-row-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .fortune-row-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .fortune-lucky {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .fortune-lucky-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    min-width: 0;
+  }
+  .fortune-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+  .fortune-lucky-icon {
+    width: 24px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    line-height: 1;
+  }
+  .fortune-lucky-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-faint);
+    line-height: 1.35;
+  }
+  .fortune-lucky-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .fortune-cta {
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    min-width: 0;
+  }
+  .fortune-cta p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .fortune-cta .btn { width: 100%; }
+  .fortune-source {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+
   .hidden { display: none !important; }
   .foot-note {
     text-align: center;
@@ -1062,6 +1367,7 @@
     <button class="room-tab" data-room="qna">💬 보험 Q&A</button>
     <button class="room-tab" data-room="wisdom">🕊️ 오늘의 보장 한마디</button>
     <button class="room-tab" data-room="ask">💬 팀장님께 물어보기</button>
+    <button class="room-tab" data-room="fortune">🍀 오늘·신년 운세</button>
   </nav>
 
   <!-- Room 1: 1-Min Self Checkup -->
@@ -1260,6 +1566,98 @@
     </div>
   </section>
 
+  <!-- Room 6: Today & 2027 New Year Fortune -->
+  <section class="card hidden" id="room-fortune">
+    <div>
+      <h2 class="sec-serif">🍀 오늘·신년 운세</h2>
+      <p class="sec-desc">오늘 하루의 작은 기운과 2027 정미년의 흐름을 재미로 살펴보는 쉼터예요. 띠를 고르거나 출생연도를 넣어 보세요.</p>
+    </div>
+
+    <div class="fortune-picker">
+      <div class="fortune-zodiac-grid" id="fortune-zodiac-grid" role="radiogroup" aria-label="띠 선택"></div>
+      <div class="fortune-year-row">
+        <label for="fortune-year">출생연도로 찾기</label>
+        <input id="fortune-year" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="예: 1980">
+      </div>
+      <p class="fortune-year-note" id="fortune-year-note" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="fortune-tabs" role="tablist" aria-label="운세 종류">
+      <button class="fortune-tab active" id="ftab-today" type="button" role="tab" aria-selected="true" aria-controls="fortune-panel-today">☀️ 오늘의 운세</button>
+      <button class="fortune-tab" id="ftab-2027" type="button" role="tab" aria-selected="false" aria-controls="fortune-panel-2027">🌅 2027 신년운세</button>
+    </div>
+
+    <div class="fortune-empty" id="fortune-empty">🍀 위에서 띠를 고르거나 출생연도를 입력하면<br>오늘의 운세와 2027 신년운세가 여기 펼쳐져요.</div>
+
+    <div class="fortune-card hidden" id="fortune-panel-today" role="tabpanel" aria-labelledby="ftab-today" tabindex="0">
+      <div class="fortune-meta">
+        <span id="fortune-today-date"></span>
+        <span class="fortune-badge" id="fortune-today-zodiac"></span>
+      </div>
+      <div class="fortune-sub">
+        <span class="fortune-kw" id="fortune-kw"></span>
+        <span class="fortune-clover" id="fortune-clover" role="img"></span>
+      </div>
+      <p class="fortune-total" id="fortune-total"></p>
+      <div class="fortune-row">
+        <div class="fortune-row-label">💰 금전·일</div>
+        <div class="fortune-row-text" id="fortune-work"></div>
+      </div>
+      <div class="fortune-row">
+        <div class="fortune-row-label">🤝 대인·건강</div>
+        <div class="fortune-row-text" id="fortune-people"></div>
+      </div>
+      <div class="fortune-lucky">
+        <div class="fortune-lucky-item">
+          <span class="fortune-swatch" id="fortune-color-swatch" aria-hidden="true"></span>
+          <div>
+            <div class="fortune-lucky-label">행운의 색</div>
+            <div class="fortune-lucky-value" id="fortune-color"></div>
+          </div>
+        </div>
+        <div class="fortune-lucky-item">
+          <span class="fortune-lucky-icon" aria-hidden="true">🔢</span>
+          <div>
+            <div class="fortune-lucky-label">행운의 숫자</div>
+            <div class="fortune-lucky-value" id="fortune-num-value"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fortune-card hidden" id="fortune-panel-2027" role="tabpanel" aria-labelledby="ftab-2027" tabindex="0">
+      <div class="fortune-meta">
+        <span>🌅 2027 정미년 · 붉은 양의 해</span>
+        <span class="fortune-badge" id="fortune-2027-zodiac"></span>
+      </div>
+      <h3 class="fortune-2027-title" id="fortune-2027-title"></h3>
+      <div class="fortune-samjae none" id="fortune-samjae"></div>
+      <p class="fortune-total" id="fortune-2027-summary"></p>
+      <div class="fortune-row">
+        <div class="fortune-row-label">💼 일</div>
+        <div class="fortune-row-text" id="fortune-2027-work"></div>
+      </div>
+      <div class="fortune-row">
+        <div class="fortune-row-label">💰 재물</div>
+        <div class="fortune-row-text" id="fortune-2027-money"></div>
+      </div>
+      <div class="fortune-row">
+        <div class="fortune-row-label">🌿 건강</div>
+        <div class="fortune-row-text" id="fortune-2027-health"></div>
+      </div>
+      <div class="fortune-row">
+        <div class="fortune-row-label">🏠 가족</div>
+        <div class="fortune-row-text" id="fortune-2027-family"></div>
+      </div>
+    </div>
+
+    <div class="fortune-cta">
+      <p>2027년 새해, 나와 가족의 건강 보장도 함께 점검해 볼까요?</p>
+      <button class="btn btn-seal" id="btn-fortune-to-quiz" type="button">1분 자가진단 해보기</button>
+    </div>
+    <p class="fortune-source">운세는 재미와 응원을 위한 참고용이에요. 실제 삶은 오늘의 선택으로 채워집니다.</p>
+  </section>
+
   <!-- Persistent Consultant CTA -->
   <section class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
@@ -1323,7 +1721,7 @@
   // Room switching
   const roomTabs = document.querySelectorAll(".room-tab");
   const roomNav = document.querySelector(".room-nav");
-  const rooms = ["quiz", "pillars", "qna", "wisdom", "ask"];
+  const rooms = ["quiz", "pillars", "qna", "wisdom", "ask", "fortune"];
   function centerActiveTab() {
     const active = roomNav.querySelector(".room-tab.active");
     if (!active || roomNav.scrollWidth <= roomNav.clientWidth) return;
@@ -1832,7 +2230,8 @@
     { id: "pillars", room: "pillars", emoji: "🏛️", label: "4대 보장", action: "4대 보장 열기", rect: [218, 22, 118, 68], labelY: 34.5, stand: { x: 277, y: 94 }, accent: "#6E9C8B" },
     { id: "qna", room: "qna", emoji: "💬", label: "보험 Q&A", action: "보험 Q&A 열기", rect: [246, 104, 94, 64], labelY: 115.5, stand: { x: 232, y: 140 }, accent: "#C96F4A" },
     { id: "wisdom", room: "wisdom", emoji: "🕊️", label: "오늘의 한마디", action: "오늘의 한마디 열기", rect: [14, 174, 108, 66], labelY: 185.5, stand: { x: 88, y: 166 }, accent: "#C9A24B" },
-    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [141, 184, 108, 68], labelY: 194.5, stand: { x: 132, y: 178 }, accent: "#B8422B" }
+    { id: "ask", room: "ask", emoji: "☕", label: "팀장님 상담석", action: "팀장님 상담석 열기", rect: [141, 184, 108, 68], labelY: 194.5, stand: { x: 132, y: 178 }, accent: "#B8422B" },
+    { id: "fortune", room: "fortune", emoji: "🍀", label: "행운 운세", action: "오늘·신년 운세 열기", rect: [256, 174, 94, 66], labelY: 185.5, stand: { x: 302, y: 248 }, accent: "#5E9E6F" }
   ];
 
   const canvas = document.getElementById("lounge-map");
@@ -2220,6 +2619,121 @@
       ctx.fillStyle = "#8C5A33";
       ell(ctx, cx, 227.6, 2.8, 0.9); ctx.fill();
     });
+
+    // Z6: 🍀 오늘·신년 운세 corner (clover pot + crystal ball table, center 303)
+    ctx.fillStyle = "rgba(72, 42, 16, 0.15)";
+    ell(ctx, 303, 236.5, 28, 4.6); ctx.fill();
+    // floor clover pot (left of the table)
+    ctx.fillStyle = "rgba(72, 42, 16, 0.14)";
+    ell(ctx, 266, 236, 8.5, 2.2); ctx.fill();
+    ctx.fillStyle = "#C46B47";
+    ctx.beginPath();
+    ctx.moveTo(259.5, 226.5);
+    ctx.lineTo(272.5, 226.5);
+    ctx.lineTo(270.5, 236);
+    ctx.lineTo(261.5, 236);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#A4532F";
+    rr(ctx, 258.6, 224.4, 14.8, 3.4, 1.5); ctx.fill();
+    ctx.strokeStyle = "#4E8C60"; ctx.lineWidth = 1.1; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(266, 224.2); ctx.lineTo(266, 213.5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(266, 223.6); ctx.lineTo(262.4, 217.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(266, 223.6); ctx.lineTo(269.8, 218.2); ctx.stroke();
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(d => {
+      ctx.fillStyle = "#5E9E6F";
+      ell(ctx, 266 + d[0] * 1.9, 210.2 + d[1] * 1.9, 2.5, 2.5); ctx.fill();
+    });
+    ctx.fillStyle = "#9AD0A6";
+    ell(ctx, 266, 210.2, 1.1, 1.1); ctx.fill();
+    ctx.fillStyle = "#7DB98A";
+    ell(ctx, 262.0, 215.8, 2.1, 1.4, -0.55); ctx.fill();
+    ell(ctx, 270.0, 216.6, 2.1, 1.4, 0.55); ctx.fill();
+    // round velvet fortune table
+    ctx.fillStyle = "#4A3B69";
+    ctx.beginPath();
+    ctx.moveTo(278, 213);
+    ctx.lineTo(278, 229.5);
+    ctx.quadraticCurveTo(303, 240.5, 328, 229.5);
+    ctx.lineTo(328, 213);
+    ctx.closePath(); ctx.fill();
+    // gold hem
+    ctx.strokeStyle = "#E5B976"; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(279.6, 227.8);
+    ctx.quadraticCurveTo(303, 238.2, 326.4, 227.8);
+    ctx.stroke();
+    // table top
+    ctx.fillStyle = "#6A578C";
+    ell(ctx, 303, 213, 25, 10.2); ctx.fill();
+    ctx.strokeStyle = "#3E3159"; ctx.lineWidth = 1.1;
+    ell(ctx, 303, 213, 25, 10.2); ctx.stroke();
+    ctx.strokeStyle = "rgba(229, 185, 118, 0.85)"; ctx.lineWidth = 0.9;
+    ell(ctx, 303, 213, 21.2, 8.1); ctx.stroke();
+    // crystal ball glow
+    const ballGlow = ctx.createRadialGradient(291, 199.5, 2, 291, 199.5, 17);
+    ballGlow.addColorStop(0, "rgba(206, 244, 238, 0.55)");
+    ballGlow.addColorStop(1, "rgba(206, 244, 238, 0)");
+    ctx.fillStyle = ballGlow;
+    ell(ctx, 291, 199.5, 17, 16); ctx.fill();
+    // gold stand
+    ctx.fillStyle = "#D9A441";
+    ell(ctx, 291, 206.4, 6.4, 2.5); ctx.fill();
+    ctx.fillStyle = "#B67F2E";
+    rr(ctx, 288.6, 203.8, 4.8, 3.4, 1.2); ctx.fill();
+    // crystal ball
+    const ballGrad = ctx.createRadialGradient(288.3, 197.0, 1.2, 291, 199.6, 8);
+    ballGrad.addColorStop(0, "#FFFFFF");
+    ballGrad.addColorStop(0.45, "#C8EFEA");
+    ballGrad.addColorStop(1, "#5E9DB0");
+    ctx.fillStyle = ballGrad;
+    ell(ctx, 291, 199.6, 7.4, 7.4); ctx.fill();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)"; ctx.lineWidth = 0.7;
+    ell(ctx, 291, 199.6, 7.4, 7.4); ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+    ell(ctx, 288.4, 196.8, 1.8, 1.1, -0.6); ctx.fill();
+    // little sparkles
+    const drawSpark = (sx, sy, sz) => {
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - sz);
+      ctx.lineTo(sx + sz * 0.3, sy - sz * 0.3);
+      ctx.lineTo(sx + sz, sy);
+      ctx.lineTo(sx + sz * 0.3, sy + sz * 0.3);
+      ctx.lineTo(sx, sy + sz);
+      ctx.lineTo(sx - sz * 0.3, sy + sz * 0.3);
+      ctx.lineTo(sx - sz, sy);
+      ctx.lineTo(sx - sz * 0.3, sy - sz * 0.3);
+      ctx.closePath(); ctx.fill();
+    };
+    ctx.fillStyle = "#F7DE9B";
+    drawSpark(280.5, 191.5, 2.3);
+    drawSpark(302, 188.5, 1.9);
+    drawSpark(305.5, 200.5, 1.5);
+    // tarot cards on the table
+    ctx.save();
+    ctx.translate(311.5, 208.5); ctx.rotate(-0.16);
+    ctx.fillStyle = "#FFF8EC";
+    rr(ctx, -4.6, -6.5, 9.2, 13, 1.6); ctx.fill();
+    ctx.strokeStyle = "#C9A24B"; ctx.lineWidth = 0.7;
+    rr(ctx, -4.6, -6.5, 9.2, 13, 1.6); ctx.stroke();
+    ctx.fillStyle = "#D98A3E";
+    ell(ctx, -0.4, -0.4, 2.2, 2.2); ctx.fill();
+    ctx.fillStyle = "#FFF8EC";
+    ell(ctx, 0.5, -1.1, 1.7, 1.7); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(320.5, 211); ctx.rotate(0.14);
+    ctx.fillStyle = "#FFF8EC";
+    rr(ctx, -4.6, -6.5, 9.2, 13, 1.6); ctx.fill();
+    ctx.strokeStyle = "#C9A24B"; ctx.lineWidth = 0.7;
+    rr(ctx, -4.6, -6.5, 9.2, 13, 1.6); ctx.stroke();
+    ctx.fillStyle = "#6E9C8B";
+    ctx.beginPath();
+    ctx.moveTo(0, -3.2);
+    ctx.lineTo(2.4, 0);
+    ctx.lineTo(0, 3.2);
+    ctx.lineTo(-2.4, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
   }
 
   function bakeBackground() {
@@ -2691,6 +3205,335 @@
       if (mapRunning) { bakeBackground(); renderScene(mapTime); }
     }, 350);
   });
+
+  /* =========================================================
+     🍀 오늘·신년 운세
+     ========================================================= */
+  const ZODIACS = [
+    { id: "rat", emoji: "🐭", name: "쥐", ri: "쥐띠", kw: "차곡차곡 쌓이는 해",
+      summary: "2027 정미년은 쥐띠에게 새로운 기회가 차분히 자리 잡는 해예요. 서두르기보다 하나씩 챙겨 나가면 연말에 든든한 결실을 볼 수 있어요.",
+      work: "맡은 일을 정리하고 기록해 두면 실력이 그대로 쌓여요.",
+      money: "작은 지출을 점검하면 새는 돈을 막고 알뜰히 모을 수 있어요.",
+      health: "수면 시간을 챙기고 목·어깨 스트레칭을 자주 해 주세요.",
+      family: "가족과의 식사 자리에서 평소 고마웠던 마음을 전해 보세요.",
+      samjae: false },
+    { id: "ox", emoji: "🐮", name: "소", ri: "소띠", kw: "묵직하게 익어가는 해",
+      summary: "정미년은 소띠에게 꾸준함이 빛을 발하는 해예요. 급하게 바꾸기보다 잘해 온 길을 다져 나가면 믿음과 성과가 함께 따라와요.",
+      work: "오래 걸리는 일도 꾸준히 이어가면 주변의 신뢰가 커져요.",
+      money: "큰 지출 전에 하루만 더 생각해 보면 현명한 선택을 할 수 있어요.",
+      health: "소화가 잘 되도록 천천히 먹고 식후 산책을 습관으로 삼아 보세요.",
+      family: "부모님이나 형제와 안부를 자주 나누면 마음이 한결 든든해요.",
+      samjae: false },
+    { id: "tiger", emoji: "🐯", name: "호랑이", ri: "호랑이띠", kw: "활기차게 도약하는 해",
+      summary: "2027 정미년은 호랑이띠의 활동 에너지가 살아나는 해예요. 배우고 도전하는 일에 열정을 쏟으면 좋은 기회가 눈앞에 나타나요.",
+      work: "새로운 업무나 자격증에 도전해 보기 좋은 한 해예요.",
+      money: "들인 노력만큼 성과가 따라오니 계획을 세워 움직여 보세요.",
+      health: "활동량이 늘면 무릎과 허리 보호를 위해 준비 운동을 잊지 마세요.",
+      family: "가족과의 짧은 여행이나 나들이가 좋은 추억이 될 거예요.",
+      samjae: false },
+    { id: "rabbit", emoji: "🐰", name: "토끼", ri: "토끼띠", kw: "내실을 다지는 해",
+      summary: "정미년은 토끼띠에게 삼재의 마지막 해예요. 큰 변화보다 조용히 내실을 다지고 주변을 잘 살피면, 이듬해부터 더 편안한 흐름이 열려요.",
+      work: "서두르지 말고 맡은 일을 꼼꼼히 마무리하면 신뢰를 얻어요.",
+      money: "무리한 투자나 보증은 피하고 저축으로 안정을 챙기세요.",
+      health: "환절기 감기와 컨디션 저하에 신경 쓰고 규칙적으로 쉬어 주세요.",
+      family: "가족과의 대화에서 한 박자 여유를 두면 사이가 더 다정해져요.",
+      samjae: true },
+    { id: "dragon", emoji: "🐲", name: "용", ri: "용띠", kw: "구름 위로 오르는 해",
+      summary: "2027 정미년은 용띠에게 자신감과 추진력이 살아나는 해예요. 그동안 준비해 온 일을 펼치면 주변의 응원과 함께 성장할 수 있어요.",
+      work: "리더십을 발휘할 기회가 와요. 동료의 의견도 함께 들으면 더 좋아요.",
+      money: "들어오는 돈을 잘 관리하면 저축과 경험을 함께 챙길 수 있어요.",
+      health: "일이 많아질수록 짧게라도 휴식을 챙겨 에너지를 지켜 주세요.",
+      family: "가족에게 작은 선물이나 감사 인사를 건네면 기쁨이 돌아와요.",
+      samjae: false },
+    { id: "snake", emoji: "🐍", name: "뱀", ri: "뱀띠", kw: "지혜가 반짝이는 해",
+      summary: "정미년은 뱀띠에게 통찰력이 빛나는 해예요. 차분히 관찰하고 때를 기다릴 줄 알면 중요한 순간에 달콤한 성과를 거둘 수 있어요.",
+      work: "중요한 결정 전에 충분히 따져 보면 실수 없이 좋은 결과를 내요.",
+      money: "작은 소득도 꼼꼼히 챙기면 알찬 살림이 만들어져요.",
+      health: "목과 어깨가 굳지 않도록 스트레칭과 수분 섭취에 신경 써요.",
+      family: "가까운 사람에게 마음을 솔직하게 표현하면 정이 더 깊어져요.",
+      samjae: false },
+    { id: "horse", emoji: "🐴", name: "말", ri: "말띠", kw: "힘차게 달리는 해",
+      summary: "2027 정미년은 말띠에게 열정과 추진력이 넘치는 해예요. 하고 싶었던 일에 용기 내어 시작하면 활기찬 흐름이 이어져요.",
+      work: "행동으로 옮기면 기회가 따라와요. 지치지 않게 속도 조절도 잊지 마세요.",
+      money: "활동이 많아지는 만큼 지출 내역을 확인하면 알뜰히 모을 수 있어요.",
+      health: "심혈관과 컨디션 관리에 신경 쓰고 가벼운 유산소 운동이 좋아요.",
+      family: "바쁜 와중에도 가족과의 저녁 시간을 소중히 챙겨 보세요.",
+      samjae: false },
+    { id: "sheep", emoji: "🐑", name: "양", ri: "양띠", kw: "차분히 정리하는 해",
+      summary: "정미년은 양띠에게 삼재의 마지막 해이자 해의 주인공인 해예요. 무리하지 않고 차분히 정리하면, 내년부터 새 출발을 위한 좋은 토대가 마련돼요.",
+      work: "새 일을 벌이기보다 해 오던 일을 정돈하면 안정감이 커져요.",
+      money: "큰 투자보다 현금 흐름을 안정적으로 관리하는 게 좋아요.",
+      health: "소화기와 체력 관리에 신경 쓰고 무리한 일정은 줄여 주세요.",
+      family: "가족과 집 안을 정리하는 시간이 마음의 여유를 가져다줘요.",
+      samjae: true },
+    { id: "monkey", emoji: "🐵", name: "원숭이", ri: "원숭이띠", kw: "재치가 빛나는 해",
+      summary: "2027 정미년은 원숭이띠에게 머리 회전이 빠르게 일하는 해예요. 아이디어와 재치를 살려 유연하게 대처하면 어려운 일도 즐겁게 풀어가요.",
+      work: "새로운 방식을 시도해 보면 효율이 쑥 올라가요.",
+      money: "여러 정보를 비교해 보고 결정하면 실속 있는 선택을 할 수 있어요.",
+      health: "생각이 많아질 때는 산책과 스트레칭으로 머리와 몸을 함께 쉬게 해 주세요.",
+      family: "가족과 유쾌한 대화를 나누면 좋은 아이디어와 웃음이 함께 와요.",
+      samjae: false },
+    { id: "rooster", emoji: "🐔", name: "닭", ri: "닭띠", kw: "정확하게 빛나는 해",
+      summary: "정미년은 닭띠에게 세심함과 성실함이 돋보이는 해예요. 계획을 차분히 세우고 하나씩 실천하면 주변의 신뢰가 차곡차곡 쌓여요.",
+      work: "꼼꼼하게 마무리한 일이 좋은 평가로 돌아와요.",
+      money: "가계부를 정리하고 새는 돈을 막으면 알찬 한 해가 돼요.",
+      health: "목과 호흡기 건강에 신경 쓰고 꾸준한 운동과 영양 관리를 해 주세요.",
+      family: "가족과의 약속을 지키는 작은 성실함이 큰 믿음이 돼요.",
+      samjae: false },
+    { id: "dog", emoji: "🐶", name: "개", ri: "개띠", kw: "믿음이 깊어지는 해",
+      summary: "2027 정미년은 개띠에게 따뜻한 인연과 신뢰가 깊어지는 해예요. 주변을 챙기는 마음이 좋은 기회와 든든한 사람으로 돌아와요.",
+      work: "동료를 돕고 함께 성장하면 일의 성과가 더 커져요.",
+      money: "서두르지 않고 계획대로 모으면 안정적인 저축을 이룰 수 있어요.",
+      health: "무리한 운동보다 규칙적인 식사와 충분한 휴식이 좋아요.",
+      family: "가족과의 시간이 가장 큰 힘이 되는 한 해예요.",
+      samjae: false },
+    { id: "pig", emoji: "🐷", name: "돼지", ri: "돼지띠", kw: "느긋하게 채우는 해",
+      summary: "정미년은 돼지띠에게 삼재의 마지막 해예요. 조급해하지 않고 주변을 살피며 건강과 일상을 잘 챙기면, 이듬해부터 편안하고 풍요로운 흐름이 열려요.",
+      work: "욕심을 내려놓고 맡은 일에 집중하면 오히려 성과가 잘 따라와요.",
+      money: "큰 지출보다 알뜰한 살림으로 안정을 챙기는 게 좋아요.",
+      health: "체중 관리와 규칙적인 수면, 소화기 건강에 신경 써 주세요.",
+      family: "가족과의 소소한 식사가 마음을 채워 주는 한 해예요.",
+      samjae: true }
+  ];
+  const FORTUNE_KEY = "oninsure_zodiac_v1";
+  const TODAY_KEYWORDS = [
+    "가벼운 발걸음", "차분한 정리", "따뜻한 인연", "작은 성취", "느긋한 숨 고르기", "반짝이는 아이디어",
+    "단단한 중심", "기분 좋은 변화", "한결같은 마음", "솔직한 대화", "알찬 하루", "행운의 씨앗",
+    "마음의 여유", "용기 한 스푼", "감사 한 줄", "새로운 시작"
+  ];
+  const TODAY_TOTALS = [
+    "오늘은 평소보다 마음이 한결 가볍게 느껴지는 날이에요. 미뤄 둔 작은 일 하나를 해결하면 기분 좋은 여운이 이어져요.",
+    "주변의 좋은 기운이 은근히 곁을 지켜주는 날이에요. 서두르지 않고 차분히 움직이면 일이 술술 풀려요.",
+    "작은 선택 하나가 좋은 흐름을 만들어 주는 날이에요. 감사한 마음을 한 번 더 표현해 보면 운이 더 가까워져요.",
+    "기대하지 않았던 곳에서 반가운 소식이 들릴 수 있는 날이에요. 귀를 열고 주변 이야기를 잘 들어 보세요.",
+    "오늘은 나를 위한 시간을 조금 챙겨 주면 좋은 날이에요. 따뜻한 차 한 잔의 여유가 큰 힘이 되어줘요.",
+    "일의 흐름이 자연스럽게 이어지는 날이에요. 욕심을 살짝 내려놓으면 오히려 좋은 결과가 따라와요.",
+    "마음먹은 일이 생각보다 순조롭게 진행되는 날이에요. 자신감을 갖고 첫걸음을 내디뎌 보세요.",
+    "조금 느리더라도 꾸준함이 빛을 보는 날이에요. 오늘 해 둔 정리는 나중에 큰 여유로 돌아와요.",
+    "사람들과의 대화에서 따뜻한 기운을 얻는 날이에요. 웃으며 건넨 인사 한마디가 좋은 인연을 이어 줘요.",
+    "오늘은 몸과 마음의 리듬을 맞추기 좋은 날이에요. 잠깐이라도 산책하면 생각이 맑아져요.",
+    "평소보다 직관이 잘 작동하는 날이에요. 마음이 끌리는 쪽을 살짝 믿어 봐도 좋아요.",
+    "작은 행운이 이어지는 하루예요. 지나가는 행운을 놓치지 않도록 마음을 열고 주변을 살펴보세요.",
+    "차분히 집중하면 능률이 쑥 올라가는 날이에요. 중요한 일은 오전에 먼저 챙기면 좋아요.",
+    "누군가에게 힘이 되어 주는 말을 건네기 좋은 날이에요. 그 따뜻함이 고스란히 나에게도 돌아와요."
+  ];
+  const TODAY_WORKS = [
+    "작은 지출을 점검해 보면 새는 돈을 막을 수 있어요. 오늘 한 건만 아껴도 기분이 좋아요.",
+    "맡은 일은 순서대로 정리하면 차분히 마무리할 수 있어요.",
+    "미뤄 둔 서류나 연락 하나를 처리하면 마음이 한결 가벼워져요.",
+    "돈이 나갈 일이 있다면 한 번 더 비교해 보고 결정하면 알뜰한 선택이 돼요.",
+    "동료나 가족에게 도움을 요청하면 생각보다 쉽게 풀려요.",
+    "기록을 조금만 더 꼼꼼히 남겨 두면 나중에 큰 도움이 돼요.",
+    "새로운 아이디어는 메모해 두세요. 작은 메모가 큰 기회로 이어질 수 있어요.",
+    "오늘 들어온 돈은 계획 없이 쓰기보다 잠시 보류해 두는 게 좋아요.",
+    "중요한 결정은 서두르지 말고 하루만 더 생각해 보세요.",
+    "해 오던 일에 작은 개선을 하나 더해 보면 성과가 쑥 올라가요.",
+    "주변의 도움에 감사를 표현하면 일의 흐름이 더 좋아져요.",
+    "지출 계획을 세워 두면 예상치 못한 일도 차분히 대처할 수 있어요."
+  ];
+  const TODAY_PEOPLE = [
+    "따뜻한 말 한마디가 사람 사이를 더 가깝게 해요. 가족과 통화해 보세요.",
+    "목과 어깨가 굳지 않도록 스트레칭을 자주 해 주세요.",
+    "물을 충분히 마시고 잠깐이라도 바깥 공기를 쐬면 기운이 나요.",
+    "오늘은 늦은 밤보다 조금 일찍 쉬는 게 몸에 좋아요.",
+    "기분이 가라앉을 땐 좋아하는 노래 한 곡이 큰 위로가 돼요.",
+    "오래 만나지 못한 지인에게 안부를 전하면 반가운 답이 올 수 있어요.",
+    "소화가 잘 되도록 천천히 먹고 식후에 가볍게 걸어 보세요.",
+    "눈이 피곤하지 않게 화면을 잠깐씩 멀리 봐 주세요.",
+    "솔직하게 마음을 표현하면 오해가 풀리고 사이가 더 좋아져요.",
+    "가벼운 목·허리 스트레칭으로 몸의 긴장을 풀어 주세요.",
+    "주변 사람의 이야기를 끝까지 들어 주면 신뢰가 쌓여요.",
+    "몸이 보내는 작은 피로 신호를 무시하지 말고 잠깐 쉬어 주세요."
+  ];
+  const LUCKY_COLORS = [
+    { name: "클로버 그린", hex: "#6FB37F" },
+    { name: "골드 옐로", hex: "#E5B976" },
+    { name: "코랄 핑크", hex: "#F08A7A" },
+    { name: "하늘 블루", hex: "#7FB8E0" },
+    { name: "라벤더 퍼플", hex: "#A690D8" },
+    { name: "테라코타 오렌지", hex: "#D98A3E" },
+    { name: "민트 티", hex: "#8FCFC0" },
+    { name: "로즈 레드", hex: "#C96F7A" },
+    { name: "네이비 블루", hex: "#5B7FA6" },
+    { name: "웜 아이보리", hex: "#F3E4C8" }
+  ];
+  const FORTUNE_WEEKDAYS = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+
+  function fortuneHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function fortunePick(arr, seed) { return arr[seed % arr.length]; }
+  function fortuneDateStr(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fortuneKoreanDate(d) {
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + FORTUNE_WEEKDAYS[d.getDay()];
+  }
+  function zodiacByYear(year) {
+    if (year < 1900 || year > 2026) return null;
+    return ZODIACS[((year - 1900) % 12 + 12) % 12];
+  }
+
+  let fortuneZodiac = null;
+  let fortuneTab = "today";
+  const fortuneGrid = document.getElementById("fortune-zodiac-grid");
+  const fortuneYearInput = document.getElementById("fortune-year");
+  const fortuneYearNote = document.getElementById("fortune-year-note");
+  const fortuneEmpty = document.getElementById("fortune-empty");
+  const fortuneTodayPanel = document.getElementById("fortune-panel-today");
+  const fortune2027Panel = document.getElementById("fortune-panel-2027");
+  const fortuneTabToday = document.getElementById("ftab-today");
+  const fortuneTab2027 = document.getElementById("ftab-2027");
+
+  function buildZodiacGrid() {
+    if (!fortuneGrid) return;
+    fortuneGrid.innerHTML = "";
+    ZODIACS.forEach(z => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fortune-zodiac";
+      btn.dataset.zodiac = z.id;
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+      btn.setAttribute("aria-label", z.emoji + " " + z.name + " " + z.ri);
+      const em = document.createElement("span");
+      em.className = "fz-emoji";
+      em.setAttribute("aria-hidden", "true");
+      em.textContent = z.emoji;
+      const nm = document.createElement("span");
+      nm.textContent = z.name;
+      btn.append(em, nm);
+      btn.addEventListener("click", () => selectZodiac(z.id, false));
+      fortuneGrid.appendChild(btn);
+    });
+  }
+  function syncZodiacButtons() {
+    if (!fortuneGrid) return;
+    fortuneGrid.querySelectorAll(".fortune-zodiac").forEach(btn => {
+      const on = !!fortuneZodiac && btn.dataset.zodiac === fortuneZodiac.id;
+      btn.classList.toggle("selected", on);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  function applyFortuneVisibility() {
+    const has = !!fortuneZodiac;
+    fortuneEmpty.classList.toggle("hidden", has);
+    fortuneTodayPanel.classList.toggle("hidden", !has || fortuneTab !== "today");
+    fortune2027Panel.classList.toggle("hidden", !has || fortuneTab !== "2027");
+  }
+  function syncFortuneTabs() {
+    const isToday = fortuneTab === "today";
+    fortuneTabToday.classList.toggle("active", isToday);
+    fortuneTab2027.classList.toggle("active", !isToday);
+    fortuneTabToday.setAttribute("aria-selected", isToday ? "true" : "false");
+    fortuneTab2027.setAttribute("aria-selected", !isToday ? "true" : "false");
+  }
+  function renderFortune() {
+    if (!fortuneZodiac) { applyFortuneVisibility(); return; }
+    const z = fortuneZodiac;
+    const now = new Date();
+    const dateStr = fortuneDateStr(now);
+    const seedBase = dateStr + "|" + z.id + "|";
+    const kw = fortunePick(TODAY_KEYWORDS, fortuneHash(seedBase + "kw"));
+    const total = fortunePick(TODAY_TOTALS, fortuneHash(seedBase + "total"));
+    const work = fortunePick(TODAY_WORKS, fortuneHash(seedBase + "work"));
+    const people = fortunePick(TODAY_PEOPLE, fortuneHash(seedBase + "people"));
+    const color = fortunePick(LUCKY_COLORS, fortuneHash(seedBase + "color"));
+    const luckyNum = (fortuneHash(seedBase + "num") % 99) + 1;
+    const score = 3 + (fortuneHash(seedBase + "score") % 3);
+
+    document.getElementById("fortune-today-date").textContent = fortuneKoreanDate(now);
+    document.getElementById("fortune-today-zodiac").textContent = z.emoji + " " + z.ri;
+    document.getElementById("fortune-kw").textContent = "오늘의 키워드 · " + kw;
+    const clover = document.getElementById("fortune-clover");
+    clover.innerHTML = "";
+    for (let i = 0; i < 5; i++) {
+      const sp = document.createElement("span");
+      sp.textContent = "🍀";
+      if (i >= score) sp.className = "off";
+      clover.appendChild(sp);
+    }
+    clover.setAttribute("aria-label", "오늘의 기운 " + score + " / 5");
+    document.getElementById("fortune-total").textContent = total;
+    document.getElementById("fortune-work").textContent = work;
+    document.getElementById("fortune-people").textContent = people;
+    document.getElementById("fortune-color-swatch").style.background = color.hex;
+    document.getElementById("fortune-color").textContent = color.name;
+    document.getElementById("fortune-num-value").textContent = String(luckyNum);
+
+    document.getElementById("fortune-2027-zodiac").textContent = z.emoji + " " + z.ri;
+    document.getElementById("fortune-2027-title").textContent = z.kw;
+    const samjaeEl = document.getElementById("fortune-samjae");
+    if (z.samjae) {
+      samjaeEl.className = "fortune-samjae has";
+      samjaeEl.textContent = "🍂 삼재 해당 · 돼지·토끼·양띠는 2025~2027년이 삼재예요. 2027년은 마지막 해(날삼재)라, 큰 걱정보다 차분히 정리하며 보내면 좋아요.";
+    } else {
+      samjaeEl.className = "fortune-samjae none";
+      samjaeEl.textContent = "🍃 삼재 없음 · 2027 정미년 삼재띠(돼지·토끼·양)에 해당하지 않아요.";
+    }
+    document.getElementById("fortune-2027-summary").textContent = z.summary;
+    document.getElementById("fortune-2027-work").textContent = z.work;
+    document.getElementById("fortune-2027-money").textContent = z.money;
+    document.getElementById("fortune-2027-health").textContent = z.health;
+    document.getElementById("fortune-2027-family").textContent = z.family;
+    applyFortuneVisibility();
+  }
+  function selectZodiac(id, keepYearInput) {
+    const z = ZODIACS.find(item => item.id === id);
+    if (!z) return;
+    fortuneZodiac = z;
+    try { localStorage.setItem(FORTUNE_KEY, z.id); } catch (e) {}
+    syncZodiacButtons();
+    renderFortune();
+    if (!keepYearInput) {
+      fortuneYearInput.value = "";
+      fortuneYearNote.textContent = "";
+      fortuneYearNote.classList.remove("warn");
+    }
+  }
+  if (fortuneGrid) {
+    buildZodiacGrid();
+    fortuneYearInput.addEventListener("input", () => {
+      const digits = fortuneYearInput.value.replace(/[^0-9]/g, "").slice(0, 4);
+      if (digits !== fortuneYearInput.value) fortuneYearInput.value = digits;
+      if (digits.length < 4) {
+        fortuneYearNote.textContent = digits.length ? "4자리를 모두 입력하면 띠를 찾아 드려요." : "";
+        fortuneYearNote.classList.remove("warn");
+        return;
+      }
+      const yr = parseInt(digits, 10);
+      const z = zodiacByYear(yr);
+      if (z) {
+        selectZodiac(z.id, true);
+        fortuneYearNote.textContent = digits + "년생은 " + z.emoji + " " + z.ri + "예요. 아래에 운세를 펼쳐 두었어요.";
+        fortuneYearNote.classList.remove("warn");
+      } else {
+        fortuneYearNote.textContent = "1900년부터 2026년 사이의 출생연도를 넣어 주세요.";
+        fortuneYearNote.classList.add("warn");
+      }
+    });
+    fortuneTabToday.addEventListener("click", () => { fortuneTab = "today"; syncFortuneTabs(); applyFortuneVisibility(); });
+    fortuneTab2027.addEventListener("click", () => { fortuneTab = "2027"; syncFortuneTabs(); applyFortuneVisibility(); });
+    document.getElementById("btn-fortune-to-quiz").addEventListener("click", () => {
+      switchRoom("quiz");
+      const qz = zoneByRoom("quiz");
+      if (qz) walkToZone(qz.id);
+      revealRoom("quiz");
+    });
+    const fortuneTabBtn = document.querySelector('.room-tab[data-room="fortune"]');
+    if (fortuneTabBtn) fortuneTabBtn.addEventListener("click", () => { if (fortuneZodiac) renderFortune(); });
+    let savedZodiac = null;
+    try { savedZodiac = localStorage.getItem(FORTUNE_KEY); } catch (e) {}
+    if (savedZodiac) {
+      const z = ZODIACS.find(item => item.id === savedZodiac);
+      if (z) { fortuneZodiac = z; syncZodiacButtons(); renderFortune(); }
+    }
+  }
 
   // Share & copy link
   const SHARE_URL = "https://hyodang1214-prog.github.io/oninsure/";
